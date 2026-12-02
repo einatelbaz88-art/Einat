@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הבית הסודי של שומרי המיחזור | מסע ההצלה</title>
+<style>
+:root{--ink:#0d0b08;--bg:#171310;--panel:#211b15;--gold:#c9a227;--gold2:#8a6d1f;--parch:#e8d9b5;--txt:#e9e2d4;--dim:#a99f8c;--orange:#e87522;--danger:#b03a2e}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{font-size:17px}
+body{background:var(--ink);color:var(--txt);font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;background:rgba(13,11,8,.92);border-bottom:1px solid var(--gold2);padding:8px 16px;display:flex;align-items:center;gap:14px;backdrop-filter:blur(4px)}
+header .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--gold)}
+header .brand img{height:30px;background:#fff;border-radius:4px;padding:2px 6px}
+#bag{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--dim)}
+#bag .bagbox{display:flex;gap:4px;flex-wrap:wrap;max-width:340px}
+#bag .bagitem{width:26px;height:26px;border:1px solid var(--gold2);border-radius:6px;background:var(--panel);display:grid;place-items:center;overflow:hidden;font-size:.6rem;color:var(--parch);text-align:center}
+#bag .bagitem img{width:100%;height:100%;object-fit:contain}
+#score{color:var(--gold);font-weight:700;white-space:nowrap}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--gold2);background-size:cover;background-position:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.scene::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.55),rgba(10,8,6,.78));pointer-events:none}
+.scene>*{position:relative;z-index:1}
+.pad{padding:44px 30px}
+h1{font-size:2.1rem;color:var(--gold);letter-spacing:.5px;margin-bottom:14px;text-shadow:0 2px 12px #000}
+h2{font-size:1.45rem;color:var(--gold);margin-bottom:10px;text-shadow:0 2px 8px #000}
+p{margin:10px 0;line-height:1.65;text-shadow:0 1px 4px #000}
+button{font-family:inherit;font-size:1.05rem;font-weight:700;color:var(--ink);background:linear-gradient(180deg,#d9b549,#b08a20);border:none;border-radius:10px;padding:13px 30px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.6)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.dangerbtn{background:linear-gradient(180deg,#c44,#a33);color:#fff}
+.tag{display:inline-block;background:rgba(201,162,39,.16);border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:3px 14px;font-size:.8rem;margin-bottom:10px}
+/* video overlay */
+.tvscene{position:relative;width:100%;max-width:1280px;margin:0 auto;aspect-ratio:16/9;background-size:cover;background-position:center;border-radius:14px;overflow:hidden}
+.tvcap{position:absolute;top:2%;right:3%;text-align:right;z-index:2;max-width:28%}
+.tvcap h2{margin:.3em 0;font-size:clamp(14px,2.2vw,28px)}
+.tvscreen{position:absolute;left:31.1%;width:36.4%;top:21.1%;height:46%;background:#000;border-radius:8%/10%;overflow:hidden}
+.tvscreen video{width:100%;height:100%;object-fit:contain;background:#000}
+.tvplay{position:absolute;inset:0;margin:auto;width:80%;height:2.6em;font-size:clamp(11px,1.6vw,20px)}
+@media(max-width:700px){.tvcap{display:none}.tvscene{aspect-ratio:16/9}}
+#dock{position:fixed;bottom:10px;left:10px;z-index:50;display:flex;align-items:center;gap:6px;background:rgba(20,14,8,.92);border:1px solid var(--gold2);border-radius:14px;padding:6px 8px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+#dock .dl{font-size:.7rem;color:var(--dim);margin-inline-end:2px}
+#dock button{width:46px;height:46px;border-radius:10px;border:1px solid var(--gold2);background:var(--panel);color:var(--parch);font-size:1.3rem;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+#dock button small{display:block;font-size:.5rem;margin-top:1px}
+#dock button.on{background:var(--gold2);color:#1a1208}
+.tpanel{position:fixed;bottom:70px;left:10px;z-index:55;width:260px;max-width:calc(100vw - 20px);background:#1b140c;border:1px solid var(--gold2);border-radius:12px;padding:10px;box-shadow:0 10px 26px rgba(0,0,0,.7)}
+.tpanel h4{margin:0 0 6px;color:var(--gold);font-size:.9rem;display:flex;justify-content:space-between}
+.tpanel h4 span{cursor:pointer}
+.tpanel textarea{width:100%;height:150px;box-sizing:border-box;background:#efe3c4;color:#2a1d0c;border:0;border-radius:6px;padding:8px;font:inherit;font-size:.85rem;direction:rtl}
+.cdisp{background:#0a0805;color:#9ff29f;font:1.4rem monospace;text-align:left;direction:ltr;padding:8px;border-radius:6px;margin-bottom:6px;min-height:1.6em;overflow:hidden}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;direction:ltr}
+.cgrid button{min-width:0;padding:0;height:38px;border-radius:6px;border:1px solid var(--gold2);background:var(--panel);color:var(--parch);font-size:1rem;cursor:pointer}
+#flash{position:fixed;inset:0;z-index:45;pointer-events:none;background:radial-gradient(circle 190px at var(--lx,50%) var(--ly,50%),rgba(255,240,190,0) 0,rgba(255,240,190,.06) 110px,rgba(4,3,2,.9) 230px)}
+body{padding-bottom:70px}
+.vscreen{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center}
+.vscreen video{width:100%;height:100%;object-fit:contain}
+.vtitle{position:absolute;top:14px;right:18px;z-index:3;color:var(--gold);font-weight:700;text-shadow:0 1px 6px #000}
+.vskip{position:absolute;bottom:18px;left:18px;z-index:3;background:rgba(0,0,0,.55);border:1px solid var(--gold2);color:var(--gold);box-shadow:none;font-size:.95rem;padding:9px 18px}
+.vcont{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-size:1.2rem;padding:15px 36px;animation:pop .5s}
+.vplay{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;font-size:42px;display:grid;place-items:center;z-index:3;background:rgba(201,162,39,.92)}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+/* quest map */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.doorcard{position:relative;border-radius:12px;border:1px solid var(--gold2);background:rgba(0,0,0,.45);padding:26px 16px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
+.doorcard:hover:not(.locked){transform:translateY(-4px);border-color:var(--gold)}
+.doorcard .glyph{font-size:2rem;color:var(--gold)}
+.doorcard h3{margin:8px 0 4px;color:var(--parch)}
+.doorcard small{color:var(--dim)}
+.doorcard.locked{opacity:.55;cursor:not-allowed}
+.doorcard.opened{border-color:#6a5}
+.doorcard .lock{position:absolute;top:10px;left:10px;font-size:.8rem;color:var(--dim);border:1px solid var(--gold2);border-radius:999px;padding:2px 10px;background:rgba(0,0,0,.5)}
+.doorcard.opened .lock{color:#9c6;border-color:#6a5}
+/* riddle plaque */
+.plaque{max-width:640px;margin:20px auto;background:linear-gradient(180deg,#2a2119,#1c1610);border:2px solid var(--gold2);border-radius:14px;padding:34px 30px;box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 14px 40px rgba(0,0,0,.5)}
+.plaque .riddle{font-size:1.3rem;line-height:2;color:var(--parch);text-align:center}
+.plaque .blanks{text-align:center;letter-spacing:8px;color:var(--gold);font-size:1.3rem;margin-top:14px;min-height:2rem}
+.ansrow{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+/* hidden object room */
+.hunt{position:relative;height:540px;border-radius:12px;overflow:hidden;background-size:cover;background-position:center;border:1px solid var(--gold2);cursor:none;touch-action:none}
+.hunt .dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 170px at var(--fx,50%) var(--fy,45%),rgba(0,0,0,0) 0,rgba(0,0,0,.18) 95px,rgba(5,4,3,.965) 200px)}
+.hunt .hot{position:absolute;width:110px;height:110px;transform:translate(50%,-50%);background:none;border:0;padding:0;cursor:none}
+.hunt .glint{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff8dc 0,rgba(255,240,180,.85) 30%,rgba(255,240,180,0) 70%);opacity:0;transition:opacity .25s;pointer-events:none;animation:twinkle 2.6s infinite}
+.hunt .hot.lit .glint,.hunt.showall .hot .glint{opacity:1}
+.hunt .hot.found{width:118px;height:88px;cursor:default}
+.hunt .hot.found .glint{display:none}
+.hunt .hot.found img{width:100%;height:100%;object-fit:cover;border:3px solid #f4ead2;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.6);transform:rotate(-3deg);filter:sepia(.35)}
+@keyframes twinkle{0%,100%{transform:translate(-50%,-50%) scale(.55)}50%{transform:translate(-50%,-50%) scale(1.25)}}
+.ftray{display:flex;gap:10px;justify-content:center;margin:14px 0;min-height:70px;flex-wrap:wrap}
+.ftray .fph{position:relative;width:96px;height:70px;border-radius:4px;border:3px solid #f4ead2;box-shadow:0 4px 10px rgba(0,0,0,.5);overflow:hidden;animation:fadeUp .4s}
+.ftray .fph img{width:100%;height:100%;object-fit:cover;filter:sepia(.35)}
+.ftray .fph span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#f4ead2;font-size:.62rem;padding:1px 2px;text-align:center}
+.hunt{--hw:96px;--hh:92px}
+.hobj{transform:rotate(var(--rot,0deg))}
+.hobj{position:absolute;width:88px;padding:6px;background:rgba(20,16,12,.88);border:1px solid #3a3128;border-radius:10px;cursor:pointer;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.5);font-size:.7rem;font-weight:400;color:var(--dim)}
+.hobj img{width:100%;height:52px;object-fit:contain;filter:brightness(.92)}
+.hobj:hover{transform:rotate(var(--rot,0deg)) scale(1.12);border-color:var(--gold);z-index:4;box-shadow:0 8px 22px rgba(0,0,0,.7)}
+.hobj span{display:block;margin-top:3px;line-height:1.2}
+.hobj.got{border-color:#6a5;opacity:.35;pointer-events:none}
+.hobj.bad{animation:shake .4s;border-color:var(--danger)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.huntbar{display:flex;align-items:center;gap:14px;margin:14px 0;flex-wrap:wrap}
+.timerwrap{flex:1;min-width:180px;height:14px;background:#000;border:1px solid var(--gold2);border-radius:999px;overflow:hidden}
+#tbar{height:100%;width:100%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width 1s linear}
+#tbar.low{background:linear-gradient(90deg,#c0392b,#e74c3c)}
+.binzone{display:flex;align-items:center;gap:10px;background:rgba(232,117,34,.14);border:1px dashed var(--orange);border-radius:12px;padding:10px 16px}
+.binzone b{color:var(--orange)}
+/* voicemail */
+.machine{max-width:560px;margin:16px auto;background:linear-gradient(180deg,#241c14,#17120d);border:2px solid var(--gold2);border-radius:16px;padding:22px;box-shadow:inset 0 0 30px #000}
+.machinetop{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:700}
+.led{width:12px;height:12px;border-radius:50%;background:#c0392b;box-shadow:0 0 10px #c0392b;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.counter{margin-inline-start:auto;font-size:.85rem;color:var(--dim)}
+.tape{display:flex;align-items:center;gap:10px;margin:16px 0}
+.reel{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold2);background:radial-gradient(circle,#000 30%,#33291d 32%);animation:spin 3s linear infinite}
+.reel.paused{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tapewin{flex:1;height:34px;background:#000;border:1px solid #3a3128;border-radius:6px}
+.machine audio{width:100%;margin-top:4px;filter:sepia(.3) saturate(1.4)}
+.machine .from{margin-top:12px;color:var(--dim);font-size:.9rem;text-align:center}
+.qcard{background:rgba(0,0,0,.4);border:1px solid #3a3128;border-radius:12px;padding:18px;margin:14px 0}
+.qcard .from{color:var(--dim);font-size:.85rem}
+.qcard .q{font-size:1.2rem;color:var(--parch);margin:6px 0 12px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.qbtn{background:rgba(201,162,39,.12);color:var(--txt);border:1px solid var(--gold2);font-weight:400;font-size:1rem;padding:12px}
+.qbtn:hover:not(:disabled){border-color:var(--gold);transform:none}
+.qbtn.right{background:rgba(80,140,60,.3);border-color:#6a5;color:#cfd}
+.qbtn.wrong{background:rgba(176,58,46,.25);border-color:var(--danger)}
+.ansrow input{background:#171310;border:1px solid var(--gold2);border-radius:10px;color:var(--parch);padding:12px 16px;font-size:1.1rem;text-align:center;min-width:220px;font-family:inherit}
+details{background:rgba(0,0,0,.35);border:1px solid #3a3128;border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;color:var(--gold);font-weight:700}
+.journalpage{background:linear-gradient(180deg,#e8d9b5,#d9c79e);color:#3a2e1c;border-radius:8px;padding:18px;margin-top:10px;font-family:David,'Times New Roman',serif;font-size:1.1rem;line-height:1.7;box-shadow:inset 0 0 30px rgba(120,90,40,.35)}
+.journalpage p{text-shadow:none}
+/* hidden photos */
+.hunt .photo{position:absolute;width:74px;height:74px;border-radius:8px;background:rgba(0,0,0,.75);border:1px solid var(--gold2);color:var(--gold);font-size:1.4rem;display:grid;place-items:center;cursor:pointer;animation:pulse 2s infinite;padding:0}
+@keyframes pulse{50%{box-shadow:0 0 18px rgba(201,162,39,.5)}}
+.hunt .photo.found{animation:none;border-color:#6a5;background:#111;overflow:hidden}
+.hunt .photo.found img{width:100%;height:100%;object-fit:cover}
+/* sorting board */
+.sscene{position:relative;border-radius:12px;overflow:hidden;background-size:cover;background-position:center top;border:1px solid var(--gold2);padding:18px 14px}
+.sboard{position:relative;width:min(96%,920px);margin:0 auto;background:linear-gradient(160deg,#7d5c38,#63472a 60%,#553b21);border:12px solid #4a3319;outline:2px solid #2e1f0d;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.65),inset 0 0 60px rgba(0,0,0,.35);padding:14px 12px 18px}
+.btitle{text-align:center;color:#f4e6c0;font-weight:700;font-size:1.5rem;font-family:David,'Times New Roman',serif;text-shadow:0 2px 3px rgba(0,0,0,.6);margin-bottom:2px}
+.bsubtitle{text-align:center;color:#e3cfa4;font-size:.8rem;margin-bottom:12px}
+.brow{display:flex;align-items:stretch;justify-content:center;gap:8px;margin-bottom:10px}
+.bslot{position:relative;flex:1;max-width:280px;background:transparent;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.bstage{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:.75rem;border-radius:20px;padding:2px 12px;margin-bottom:6px;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.bph{position:relative;width:86%;height:96px;margin:0 auto 8px;border:2px dashed rgba(244,234,210,.75);border-radius:6px;display:grid;place-items:center;color:rgba(244,234,210,.85);font-size:.78rem;background:rgba(0,0,0,.18)}
+.bph img{width:100%;height:100%;object-fit:cover;border-radius:4px;filter:sepia(.35)}
+.bslot.done .bph{border-style:solid;border-color:#f4ead2;background:#111}
+.bslot.done .bph::before{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);width:56px;height:16px;background:rgba(240,230,200,.55);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bdef{width:96%;margin:0 auto;background:linear-gradient(180deg,#efe2bd,#dcc99c);color:#3a2e1c;border-radius:5px;padding:8px 9px;font-family:David,'Times New Roman',serif;font-size:.92rem;line-height:1.45;box-shadow:0 3px 8px rgba(0,0,0,.45);text-align:right;min-height:86px}
+.bslot.bad{animation:shake .4s}
+.garrow{align-self:center;color:var(--gold);font-size:1.3rem;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+.ptray{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.pcard{width:140px;background:#efe2bd;color:#3a2e1c;border:2px solid #b99f6b;border-radius:6px;padding:8px;text-align:center;cursor:pointer;font-weight:400;font-size:.85rem;box-shadow:0 4px 10px rgba(0,0,0,.45);font-family:David,'Times New Roman',serif}
+.pcard img{width:100%;height:80px;object-fit:cover;border-radius:4px;border:1px solid #8a6f45;filter:sepia(.35)}
+.pcard:hover:not(.done){transform:translateY(-3px);border-color:var(--gold)}
+.pcard.sel{border-color:var(--gold);box-shadow:0 0 18px rgba(201,162,39,.55)}
+.pcard.done{opacity:.25;pointer-events:none}
+/* toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:70;background:rgba(20,16,12,.95);border:1px solid var(--gold2);color:var(--parch);border-radius:12px;padding:12px 22px;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:88vw;text-align:center}
+/* alarm */
+.alarm{animation:alarm 1s infinite}
+@keyframes alarm{50%{box-shadow:0 0 0 3px rgba(192,57,43,.8),0 0 34px rgba(192,57,43,.5)}}
+footer{border-top:1px solid #2a2119;padding:16px;text-align:center;color:var(--dim);font-size:.8rem}
+footer img{height:26px;vertical-align:middle;margin:0 6px;background:#fff;border-radius:4px;padding:1px 5px}
+.confetti{position:fixed;top:-10px;width:10px;height:16px;z-index:65;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.fadeUp{animation:fadeUp .5s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+@media(min-width:900px){html{font-size:19px}.hunt{height:560px}}
+@media(max-width:520px){.hunt{--hw:66px;--hh:72px}.hobj{width:62px;padding:4px}.hobj img{height:38px}.hobj span{font-size:.55rem}.map{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr}.hunt{height:480px}main{padding:18px 12px 50px}.pcard{width:44%}.sscene{padding:12px 8px}.btitle{font-size:1.2rem}.bph{height:62px}.bdef{font-size:.78rem;min-height:118px;padding:6px 7px}.bstage{font-size:.65rem}.garrow{font-size:1rem}.sboard{border-width:8px;padding:10px 8px 12px}.ftray .fph{width:80px;height:58px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="assets/logo_tamir.png" alt="תמיר"> הבית הסודי של שומרי המיחזור</div>
+  <div id="bag"><span>תיק החקירות:</span><span class="bagbox" id="bagbox"></span></div>
+  <div id="score">ניקוד: 0</div>
+</header>
+<main id="stage" class="fadeUp"></main>
+<footer>
+  <img src="assets/logo_tamir.png" alt="תמיר תאגיד המיחזור"><img src="assets/logo_secret.png" alt="הבית הסודי"><br>
+  לומדה אינטראקטיבית בעקבות משדר המיחזור של תמיר • גרסה 12.4
+</footer>
+<script>
+'use strict';
+/* ====== data ====== */
+const riddles=[
+ ['האריזה מהחומר שמככב בסופר בקניות, שנשארת על האדמה למשך דורות, ומותירה נזק תהומי, נוצרת מחומר המופק מנפט גולמי','פלסטיק','_ _ _ _ _ _'],
+ ['האריזה מהחומר אותו עמוק בסלע חצבו, ריסקו, חיממו, זיקקו. אריזה אטומה שיכולה לשמור מזון לאורך זמן, שמשמיעה צליל בכל נקישה, ויכולה להפוך שוב ושוב לחדשה','מתכת','_ _ _ _ _'],
+ ['האריזה ששומרת נוזל לבן וקר, שמבחוץ נראית כמו נייר, אך יש לה עוד שתי שכבות מבפנים: פלסטיק, וגם מתכת לפעמים','קרטון משקה','_ _ _ _ _   _ _ _ _']
+];
+const hints=['מתחיל באות פ','מתחיל באות מ','שתי מילים: קרטון ...'];
+const PROD={yogurt:['prod_yogurt.jpg','גביע יוגורט'],shampoo:['prod_shampoo.jpg','בקבוק שמפו'],hatif:['prod_hatif.jpg','שקית חטיפים'],shkikot:['prod_shkikot.jpg','שקיות פלסטיק'],ketchup:['prod_ketchup.jpg','בקבוק קטשופ'],dganim:['prod_dganim.jpg','אריזת דגני בוקר'],iton:['prod_iton.jpg','עיתון'],riva:['prod_riva.jpg','צנצנת ריבה מזכוכית'],migvon:['prod_migvon.jpg','מגבון משומש'],tapuah:['prod_tapuah.jpg','תפוח אכול'],banana:['prod_banana.jpg','קליפת בננה'],beitzim:['prod_beitzim.jpg','קרטון ביצים'],mashke:['prod_mashke.jpg','קרטון משקה'],tuna:['prod_tuna.jpg','קופסת שימורים'],alum:['prod_alum.jpg','מגש אלומיניום'],tea:['prod_tea.jpg','קופסת מתכת של תה'],milk:['prod_milk.jpg','קרטון חלב'],juice:['prod_juice.jpg','קרטון מיץ'],tiras:['prod_tiras.jpg','קופסת תירס'],shokolad:['prod_shokolad.jpg','חבילת שוקולד'],abaka:['prod_abaka.jpg','קופסת אבקת כביסה']};
+const rooms=[
+ {name:'חדר הפלסטיק',bg:'bg_room1',correct:['yogurt','shampoo','hatif','shkikot','ketchup','shokolad'],seed:7},
+ {name:'חדר המתכת',bg:'bg_room2',correct:['tuna','alum','tea','tiras'],seed:23},
+ {name:'חדר קרטון המשקה',bg:'bg_room3',correct:['mashke','milk','juice'],seed:41}
+];
+const messages=[
+ {from:'מיאל סולטן, תלמידה',audio:'m1_hatif.mp3',
+  q:'רציתי לשאול: יש לי שקית חטיף משנת 2026. מתי היא תתכלה אם היא לא תמוחזר?',
+  answer:'בשנת 2526',opts:['שנת 2126','בשנת 2526','שנת 2027','שנת 3026'],correct:1,why:'פלסטיק לא מתכלה כמו חומרים טבעיים. הוא נשאר באדמה עד 500 שנה: 2026 ועוד 500 יוצא 2526.',
+  journal:'זמני התכלות באדמה: קליפת פרי, שבועות עד חודשים. נייר וקרטון, חודשים עד שנה. קופסת שימורים, עשרות שנים. זכוכית, מאות עד אלפי שנים. פלסטיק, עד 500 שנה.'},
+ {from:'יאיר בן חמו',audio:'m2_teba.mp3',
+  q:'שמעתי שכל האריזות עשויות מחומרים שמקורם במשאבי טבע. מאיזה משאב טבע מיוצר רוב הפלסטיק?',
+  answer:'מנפט',opts:['מחול','ממים','מנפט','מאבן'],correct:2,why:'פלסטיק מיוצר מנפט, משאב טבע מתכלה, ולכן מיחזור כל כך חשוב.',
+  journal:'וואו, גיליתי היום דבר מדהים! הפלסטיק עשוי מחומר שבאמצעותו נוסעים רכבים...'},
+ {from:'ים אופק',audio:'m3_glass.mp3',
+  q:'בבית נגמרה לי צנצנת הדבש מזכוכית. לאן צריך להשליך אותה?',
+  answer:'לפח הסגול',opts:['לפח הכתום','לפח הסגול','לפח הירוק הרגיל','לפח החום'],correct:1,why:'זכוכית מושלכת לפח הסגול, ואפשר למחזר אותה שוב ושוב.',
+  journal:'רשימת המוצרים שמשליכים לפח הסגול: בקבוקי שמן זית, יין ובירה ללא פיקדון, בקבוקי בושם. צנצנות של ריבה, דבש, קפה נמס, רטבים ומזון לתינוקות. כלי הגשה מזכוכית או זכוכית שנשברה.'},
+ {from:'דדי החתול',audio:'m4_driver.mp3',
+  q:'מה המצב משפחה? כל היום אני בין הפחים הכתומים. איך אני יודע מתי להגיע לאסוף את הפח הכתום?',
+  answer:'חיישן חכם בתוך הפח',opts:['מנחש לפי הריח','חיישן חכם בתוך הפח שמודד ושולח התראה','מגיע פעם בשנה','שומרי המיחזור מתקשרים אליו'],correct:1,why:'חיישנים בפח מודדים את כמות הפסולת ומתריעים למשאית מתי להגיע, לאיסוף חכם ויעיל יותר.',
+  journal:'שמתי לב שב-32 פחים כתומים בארץ, לפני שהפח מתמלא לגמרי הוא כבר "יודע" שמשהו משתנה. כאילו יש בתוכו עין קטנה שמודדת ומדווחת.'},
+ {from:'שי-לי אליהו',audio:'m5_magnet.mp3',
+  q:'קראתי שמשתמשים בתחנת המיון בטכנולוגיות מדהימות להפרדת חומרים שונים. מה מפריד את אריזות המתכת המכילות ברזל?',
+  answer:'מגנט חזק',opts:['מים רותחים','מגנט חזק','רוח חזקה','אור סגול'],correct:1,why:'מגנט חזק מושך אליו רק אריזות מתכת שמכילות ברזל ומפריד אותן משאר הפסולת.',
+  journal:'גלאי המתכת מזהה ומושך רק אריזות העשויות ממתכת, כמו קופסאות שימורים, דאודורנט ותרסיס נגד חרקים.'}
+];
+const stages=[['מיון בבית','אנחנו זורקים כל אריזה לפח המתאים: כתום, סגול או רגיל. זה השלב שבו הכול מתחיל.','stage_girl.jpg'],['איסוף חכם מהפחים','פחים (לעיתים חכמים) מודדים מתי הם מתמלאים, ומתריעים למשאית המיחזור מתי להגיע.','sensor.jpg'],['הובלה לתחנת המיון','המשאית מעבירה את הפסולת שנאספה לתחנות מיון ייעודיות.','stage_truck.jpg'],['מיון לפי חומרים','במיון מפרידים בין פלסטיק, מתכת, נייר וזכוכית בעזרת אנשים, מכונות ומגנטים.','stage_bales.jpg'],['עיבוד ושימוש מחדש','החומרים עוברים עיבוד והופכים לחומרי גלם שמהם מייצרים מוצרים חדשים.','stage_planters.jpg']];
+/* ====== state ====== */
+let score=0,door=0,msg=0,found=[],bagItems=[];
+let selP=null,placed=0,roomPicks=[];
+const done=new Set();
+let vEl=null,vnext=null,timerId=null,timeLeft=0;
+const $=id=>document.getElementById(id);
+function shuffle(a,seed){let x=seed,r=[...a];for(let i=r.length-1;i>0;i--){x=(x*9301+49297)%233280;let j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function toast(t,bad){let d=document.createElement('div');d.id='toast';d.textContent=t;if(bad)d.style.borderColor='var(--danger)';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function addScore(n){score=Math.max(0,score+n);$('score').textContent='ניקוד: '+score}
+function undoRoomPicks(){roomPicks.forEach(k=>{let i=bagItems.lastIndexOf(k);if(i>=0)bagItems.splice(i,1);let els=$('bagbox').querySelectorAll('[data-k="'+k+'"]');if(els.length)els[els.length-1].remove();addScore(-5)});roomPicks=[]}
+function bagAdd(k){bagItems.push(k);let p=PROD[k];let s=document.createElement('span');s.className='bagitem';s.dataset.k=k;s.title=p[1];s.innerHTML=p[0]?`<img src="assets/${p[0]}" alt="${p[1]}">`:p[1].slice(0,4);$('bagbox').appendChild(s)}
+function show(html){let m=$('stage');m.classList.remove('fadeUp');void m.offsetWidth;m.innerHTML=html;m.classList.add('fadeUp')}
+function scene(bg,inner){return `<div class="scene" style="background-image:url('assets/${bg}.jpg')"><div class="pad">${inner}</div></div>`}
+/* ====== timer ====== */
+function startTimer(sec,onEnd){clearInterval(timerId);timeLeft=sec;drawTimer(sec);
+ timerId=setInterval(()=>{timeLeft--;drawTimer(sec);if(timeLeft<=0){clearInterval(timerId);onEnd()}},1000)}
+function drawTimer(total){let b=$('tbar');if(!b)return;b.style.width=Math.max(0,timeLeft/total*100)+'%';b.classList.toggle('low',timeLeft<=15);let t=$('tnum');if(t)t.textContent=timeLeft}
+function stopTimer(){clearInterval(timerId)}
+/* ====== video ====== */
+function vfail(){let e=$('verr');if(e)e.hidden=false;let b=$('vplay');if(b)b.hidden=false}
+function playClip(file,title,next){vnext=next;let d=document.createElement('div');d.className='vscreen';d.id='vscreen';d.innerHTML=`<video playsinline preload="auto" onerror="vfail()" src="clips/${file}"></video><div id="verr" hidden style="position:absolute;top:64px;right:0;left:0;text-align:center;color:#ffe9b8;background:rgba(0,0,0,.72);padding:8px;font-size:15px;z-index:6">הסרטון לא נטען. אפשר לדלג ולהמשיך במשחק.</div><button class="vskip" id="vskip" onclick="vend()">דילוג</button><button class="vplay" id="vplay" hidden onclick="vstart()">▶</button><button class="vcont" id="vcont" hidden onclick="vend()">המשך</button>`;document.body.appendChild(d);vEl=d.querySelector('video');vEl.addEventListener('ended',()=>{$('vskip').hidden=true;$('vcont').hidden=false});vstart()}
+function vstart(){let p=vEl.play();$('vplay').hidden=true;if(p&&p.catch)p.catch(()=>{$('vplay').hidden=false})}
+function vend(){let d=$('vscreen');if(vEl){vEl.pause()}if(d)d.remove();vEl=null;let f=vnext;vnext=null;if(f)f()}
+/* ====== screens ====== */
+function intro(){show(scene('bg_forest',`
+ <span class="tag">פרק 1 מתוך 6 • הקריאה להצלה</span>
+ <h1>הבית הסודי של שומרי המיחזור</h1>
+ <p style="max-width:640px">בלב היער העתיק מסתתר בית שבו נשמרו סודות המיחזור במשך מאות שנים. הבית מיועד להריסה, והידע שבו עלול להיעלם לנצח. פרופסור מוסריצ׳י צריך צוות חוקרים שיעזור לו להציל את הסודות בזמן.</p>
+ <p style="max-width:640px;color:var(--dim)">בתיק החקירות שלכם: מחברת ועט, מחשבון ופנס. הם זמינים בכל שלב, בפינה השמאלית התחתונה.</p><p style="max-width:640px;color:var(--dim)">במשחק: דלתות נעולות, חידות, חפצים נסתרים, משיבון מסתורי ותהליך שצריך לשחזר לפני שהדחפורים מגיעים.</p>
+ <button onclick="playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))">יוצאים למשימה</button>`))}
+function esther(){show(`<div class="tvscene" style="background-image:url('assets/bg_tv.jpg')">
+ <div class="tvcap"><span class="tag">פרק 1 • ההודעה של אסתר</span><h2>הטלוויזיה בסלון נדלקת</h2></div>
+ <div class="tvscreen"><video id="tvv" playsinline preload="auto" controls controlsList="nofullscreen" src="clips/c3_tv.mp4"></video>
+ <button class="tvplay" id="tvplay" onclick="tvStart()">▶ להדליק את הטלוויזיה</button></div></div>
+ <div id="tverr" hidden style="text-align:center;color:#ffe9b8;margin-top:10px">הסרטון לא נטען. אפשר לדלג ולהמשיך במשחק.</div>
+ <div style="text-align:center;margin-top:12px"><button class="ghost" onclick="tvDone()">דילוג</button></div>`);
+ let v=$('tvv');v.onended=tvDone;/* c4_riddles removed: Esther already says the one-minute rule */v.onerror=()=>{$('tverr').hidden=false;$('tvplay').hidden=true}}
+function tvDone(){let v=$('tvv');if(!v)return;v.pause();v.onended=null;mapScreen()}
+function tvStart(){let v=$('tvv');$('tvplay').hidden=true;let p=v.play();if(p&&p.catch)p.catch(()=>{$('tvplay').hidden=false})}
+function mapScreen(){let opened=[0,1,2].filter(i=>done.has('room'+i)).length;
+ let cards=rooms.map((r,i)=>{
+  let st=done.has('room'+i)?'opened':'';
+  let lock=done.has('room'+i)?'פתוח':'נעול';
+  return `<div class="doorcard ${st}" onclick="doorGo(${i})"><span class="lock">${lock}</span><div class="glyph">${done.has('room'+i)?'✓':'◈'}</div><h3>דלת ${i+1}</h3><small>${done.has('room'+i)?r.name.replace('חדר','דלת'):'חידה חרוטה על הדלת'}</small></div>`}).join('');
+ let next=opened===3?`<div style="margin-top:26px"><button onclick="phoneChapter()">המשיכו למסדרון, משהו מצלצל</button></div>`
+  :`<p style="color:var(--dim);margin-top:18px">פתחו את שלוש הדלתות: על כל דלת חרוטה חידה, ומאחוריה מחכה חדר עם אריזות נסתרות לאיסוף.</p>`;
+ show(scene('bg_lobby',`<span class="tag">פרק 2 • מפת הבית</span><h2>מסדרון הדלתות</h2><p>אספו אריזות: ${bagItems.length} • דלתות שנפתחו: ${opened} מתוך 3</p><div class="map">${cards}</div>${next}`))}
+function doorGo(i){if(done.has('room'+i)){toast('החדר הזה כבר נוקה מאריזות');return}door=i;riddle()}
+function riddle(){let r=riddles[door];show(scene('bg_door',`
+ <span class="tag">פרק 2 • דלת ${door+1} נעולה</span>
+ <h2>החידה על הדלת</h2>
+ <div class="plaque"><div class="riddle">${r[0]}</div>
+ <div class="blanks" id="blanks">${r[2]}</div>
+ <div class="ansrow"><input id="answer" type="text" placeholder="כתבו את הפתרון" autocomplete="off"> <button onclick="checkRiddle()">פתיחת הדלת</button> <button class="ghost" onclick="toast('רמז: ${hints[door]}')">רמז</button></div></div>
+ <p><button class="ghost" onclick="mapScreen()">חזרה למפה</button></p>`));
+ let a=$('answer');a.focus();a.addEventListener('keydown',e=>{if(e.key==='Enter')checkRiddle()})}
+function norm(s){return s.replace(/[\u200e\u200f\s]+/g,'')}
+function checkRiddle(){let v=norm($('answer').value);let ok=norm(riddles[door][1]);
+ if(v===ok){addScore(15);let b=$('blanks');b.textContent=riddles[door][1];toast('החידה נפתרה: '+riddles[door][1]);setTimeout(room,1000)}
+ else{addScore(-2);toast('לא בדיוק. נסו שוב או קחו רמז',true);$('answer').select()}}
+function room(){undoRoomPicks();let r=rooms[door];let allKeys=shuffle(Object.keys(PROD),r.seed);
+ let pos=shuffle([[6,8],[26,5],[47,9],[68,6],[80,10],[10,30],[32,28],[55,30],[78,30],[84,34],[5,52],[24,54],[45,50],[66,54],[81,56],[12,74],[38,74],[60,72],[82,74],[20,83],[50,83],[74,81]],r.seed+3);
+ let items=allKeys.map((k,i)=>{let p=PROD[k];let img=p[0]?`<img src="assets/${p[0]}" alt="${p[1]}">`:`<span style="display:block;padding:14px 4px;color:var(--parch);font-size:.75rem">${p[1]}</span>`;
+  return `<button class="hobj" data-k="${k}" style="right:calc((100% - var(--hw)) * ${pos[i][0]/86});top:calc((100% - var(--hh)) * ${pos[i][1]/85});--rot:${(i%5-2)*3}deg" onclick="pickItem('${k}',this)">${img}${p[0]?`<span>${p[1]}</span>`:''}</button>`}).join('');
+ show(`<span class="tag">פרק 2 • ${r.name}</span><h2>${r.name}</h2>
+ <p>הדלת נפתחה לדקה אחת בלבד. מצאו את <b>${r.correct.length}</b> האריזות המתאימות לחומר של החדר והעבירו אותן לפח הכתום. אריזה שגויה עולה ב־5 שניות.</p>
+ <div class="huntbar"><div class="timerwrap"><div id="tbar"></div></div><span id="tnum">60</span><span>שניות</span>
+ <div class="binzone"><b>הפח הכתום</b><span id="bincount">0 / ${r.correct.length}</span></div></div>
+ <div class="hunt" style="background-image:url('assets/${r.bg}.jpg')">${items}</div>`);
+ startTimer(60,roomTimeout)}
+function pickItem(k,el){let r=rooms[door];
+ if(r.correct.includes(k)){el.classList.add('got');addScore(5);bagAdd(k);roomPicks.push(k);
+  let got=document.querySelectorAll('.hobj.got').length;
+  $('bincount').textContent=got+' / '+r.correct.length;
+  if(got===r.correct.length){stopTimer();addScore(20+timeLeft);done.add('room'+door);roomPicks=[];
+   toast('החדר נוקה! +'+(20+timeLeft)+' נקודות');
+   setTimeout(mapScreen,1300)}}
+ else{el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),450);addScore(-2);timeLeft=Math.max(1,timeLeft-5);toast('האריזה הזאת לא שייכת לפח הכתום של החדר הזה. מינוס 5 שניות',true)}}
+function roomTimeout(){stopTimer();score=Math.max(0,score-5);$('score').textContent='ניקוד: '+score;
+ show(scene('bg_door',`<span class="tag">הדלת נטרקה</span><h2>הדלת נסגרה לפני שהספקתם</h2>
+ <p>אסתר הזהירה: דקה אחת בלבד לכל חדר. אבל דדי החתול מכיר את הדרכים הסודיות, ומוכן לפתוח לכם את הדלת פעם אחת נוספת, במחיר של 5 נקודות.</p>
+ <button onclick="room()">עוד ניסיון, בזכות דדי</button> <button class="ghost" onclick="mapScreen()">חזרה למפה</button>`))}
+/* phone + voicemail */
+function phoneChapter(){show(scene('bg_phone',`
+ <span class="tag">פרק 3 • הטלפון המסתורי</span>
+ <h2>צלצול מחדר הספרייה</h2>
+ <p>בחדר הספרייה מצלצל טלפון עתיק. מי מעז להתקשר אל הבית הסודי אחרי כל השנים האלה?</p>
+ <button class="alarm" onclick="playClip('c6_phone.mp4','הטלפון המסתורי',voicemailIntro)">עונים לטלפון</button>`))}
+function voicemailIntro(){show(scene('bg_phone',`
+ <span class="tag">פרק 3 • המשיבון הסודי</span>
+ <h2>1854 הודעות מחכות במשיבון</h2>
+ <p>שומרי המיחזור ענו במשך שנים לשאלות של תלמידים מכל הארץ. עכשיו תורכם: לחצו על ניגון, הקשיבו לכל הודעה, וענו נכון על השאלה. היומן של סבא סמואל יכול לעזור עם רמז.</p>
+ <button onclick="msg=0;voicemail()">מאזינים להודעה הראשונה</button>`))}
+function voicemail(){let m=messages[msg];
+ show(`<span class="tag">פרק 3 • הודעה ${msg+1} מתוך 5</span><h2>המשיבון הסודי</h2>
+ <div class="machine"><div class="machinetop"><span class="led"></span><b>משיבון הבית הסודי</b><span class="counter">0${msg+1} / 05</span></div>
+ <div class="tape"><div class="reel paused" id="reel1"></div><div class="tapewin"></div><div class="reel paused" id="reel2"></div></div>
+ <audio id="maudio" controls preload="auto" src="assets/${m.audio}"></audio>
+ <div class="from">מתקשר: ${m.from}</div></div>
+ <details><summary>תמליל ההודעה (אם אי אפשר לשמוע)</summary><div class="journalpage"><p>${m.q}</p></div></details>
+ <div class="qcard"><div class="from">השאלה בהודעה:</div><div class="q">${m.q}</div>
+ <div class="qgrid">${m.opts.map((v,i)=>`<button class="qbtn" onclick="reply(${i},this)">${v}</button>`).join('')}</div></div>
+ <details><summary>היומן של סבא סמואל (רמז)</summary><div class="journalpage"><p>${m.journal}</p></div></details>
+ <div style="text-align:center"><button id="nextq" disabled onclick="msgNext()">${msg===4?'סיום ההאזנה':'ההודעה הבאה'}</button></div>`);
+ let au=$('maudio');
+ au.addEventListener('play',()=>{$('reel1').classList.remove('paused');$('reel2').classList.remove('paused')});
+ au.addEventListener('pause',()=>{$('reel1').classList.add('paused');$('reel2').classList.add('paused')});
+ au.addEventListener('error',()=>toast('ההקלטה לא נטענה. אפשר לקרוא את תמליל ההודעה למטה',true))}
+function reply(i,el){let m=messages[msg];document.querySelectorAll('.qbtn').forEach(b=>b.disabled=true);
+ if(i===m.correct){el.classList.add('right');addScore(12);toast('תשובה נכונה. '+m.why)}
+ else{el.classList.add('wrong');document.querySelectorAll('.qbtn')[m.correct].classList.add('right');addScore(-2);toast('התשובה הנכונה: '+m.answer+'. '+m.why,true)}
+ $('nextq').disabled=false}
+function msgNext(){msg++;if(msg===5)menasheChapter();else voicemail()}
+/* menashe + photos task */
+function menasheChapter(){show(scene('bg_study',`
+ <span class="tag">פרק 4 • החדר של מנשה</span>
+ <h2>צלם המשפחה</h2>
+ <p>מנשה, צלם המשפחה, תיעד את תהליך המיחזור בתמונות. בכורסה שלו מוטמן פתק, ודדי החתול כבר מחכה שם.</p>
+ <button onclick="playClip('c7_menashe.mp4','הסוד של מנשה',noteScreen)">נכנסים לחדר של מנשה</button>`))}
+function noteScreen(){show(scene('bg_study',`
+ <span class="tag">פרק 4 • ההנחיות למשימה</span>
+ <h2>הפתק של מנשה</h2>
+ <div class="journalpage" style="max-width:640px;margin:16px auto;font-size:1.2rem">
+ <p>ברוכים הבאים לחדר שלי.</p>
+ <p>לאורך השנים צילמתי אלפי תמונות, אבל שרדו רק 5 תמונות שמתעדות את תהליך המיחזור. דדי תמיד עושה בלאגן, וכל התמונות התבלבלו והתפזרו ברחבי החדר.</p>
+ <p>נסו לסדר את הבלאגן של דדי: קודם מצאו את 5 התמונות המוחבאות בחדר, ואז סדרו אותן לפי הסדר הנכון בלוח התלוי בסלון.</p>
+ <p style="text-align:left;font-weight:700">מנשה, צלם המשפחה</p></div>
+ <button onclick="alarmChapter()">קיבלנו את המשימה</button>`))}
+function alarmChapter(){show(scene('bg_hall',`
+ <span class="tag">פרק 4 • אזעקה</span>
+ <h2 style="color:var(--danger)">הדחפורים בדרך</h2>
+ <p>מגפון מחוץ לבית מכריז: הנכס מיועד להריסה, יש לפנות תוך עשר דקות. חייבים למצוא את התמונות ולשחזר את התהליך לפני הסוף.</p>
+ <button class="dangerbtn alarm" onclick="playClip('c8_bulldozer.mp4','אזעקת הפינוי',photoHunt)">ממהרים לחפש</button>`))}
+function photoHunt(){found=[];
+ let spots=[[45,31],[46,60],[52,80],[92,26],[9,40]];
+ let hot=spots.map((p,i)=>`<button class="hot" id="ph${i}" style="left:${p[0]}%;top:${p[1]}%" onclick="findPhoto(${i},this)"><span class="glint" style="animation-delay:${i*.55}s"></span></button>`).join('');
+ show(`<span class="tag">פרק 4 • שלב 1: מוצאים את התמונות</span><h2>החדר של מנשה</h2>
+ <p>החדר חשוך. הזיזו את הפנס עם העכבר או האצבע כדי לראות: כשהאור מתקרב לתמונה מוחבאת מופיע נצנוץ, ולחיצה עליו חושפת את התמונה.</p>
+ <div class="huntbar"><span id="count"><b>נמצאו 0 מתוך 5</b></span><button class="mini" onclick="hintGlints()">רמז: איפה מנצנץ</button></div>
+ <div class="hunt" id="hunt" style="background-image:url('assets/room_menashe.jpg')" onpointermove="beam(event)" onpointerdown="beam(event)">${hot}<div class="dark"></div></div>
+ <div class="ftray" id="ftray"></div>
+ <div style="text-align:center"><button id="sort" disabled onclick="sortingMatch()">עוברים ללוח בסלון</button></div>`)}
+function beam(e){let h=$('hunt');if(!h)return;let r=h.getBoundingClientRect();
+ let x=e.clientX-r.left,y=e.clientY-r.top;
+ h.style.setProperty('--fx',x+'px');h.style.setProperty('--fy',y+'px');
+ for(let i=0;i<5;i++){let b=$('ph'+i);if(!b||b.classList.contains('found'))continue;
+  let br=b.getBoundingClientRect(),cx=br.left+br.width/2-r.left,cy=br.top+br.height/2-r.top;
+  b.classList.toggle('lit',Math.hypot(cx-x,cy-y)<195)}}
+function hintGlints(){let h=$('hunt');h.classList.add('showall');setTimeout(()=>h.classList.remove('showall'),2600)}
+function findPhoto(i,b){if(found.includes(i))return;found.push(i);b.classList.add('found');b.classList.remove('lit');b.innerHTML=`<img src="assets/${stages[i][2]}" alt="${stages[i][0]}">`;
+ $('ftray').innerHTML+=`<div class="fph"><img src="assets/${stages[i][2]}" alt="${stages[i][0]}"><span>${stages[i][0]}</span></div>`;
+ $('count').innerHTML=`<b>נמצאו ${found.length} מתוך 5</b>`;addScore(4);
+ if(found.length===5){$('sort').disabled=false;toast('כל התמונות נמצאו')}}
+function sortingMatch(){selP=null;placed=0;let sh=shuffle([0,1,2,3,4],99);
+ let slot=(s,i)=>`<button class="bslot" id="slot${i}" onclick="slotGo(${i})"><span class="bstage">שלב ${i+1}</span><div class="bph" id="slotph${i}">תמונה</div><div class="bdef">${s[1]}</div></button>`;
+ let top=stages.slice(0,3).map((s,i)=>slot(s,i)).join('<div class="garrow">⬅</div>');
+ let bot=stages.slice(3).map((s,i)=>slot(s,i+3)).join('<div class="garrow">⬅</div>');
+ let photos=sh.map(i=>`<button class="pcard" id="pc${i}" onclick="pickPhoto(${i})"><img src="assets/${stages[i][2]}" alt="${stages[i][0]}"><div>${stages[i][0]}</div></button>`).join('');
+ show(`<span class="tag">פרק 5 • שלב 2: משחזרים את התהליך</span><h2>הלוח בסלון</h2>
+ <p>על הלוח בסלון רשומות 5 ההגדרות של שלבי תהליך המיחזור, אבל התמונות חסרות. בחרו תמונה מהתמונות שמצאתם בחדר, ואז לחצו על המקום המתאים לה בלוח.</p>
+ <div class="sscene" style="background-image:url('assets/salon_wall.jpg')">
+  <div class="sboard">
+   <div class="btitle">תהליך המיחזור</div>
+   <div class="bsubtitle">התמונה של כל שלב מוצמדת מעל ההגדרה שלו</div>
+   <div class="brow">${top}</div>
+   <div class="brow" style="justify-content:center;max-width:640px;margin:0 auto 10px">${bot}</div>
+  </div>
+ </div>
+ <div class="ptray">${photos}</div>
+ <div style="text-align:center"><button id="finish" disabled onclick="playClip('c10_ending.mp4','הצלת הסודות',finale)">מצילים את הסודות</button></div>`)}
+function pickPhoto(i){if($('pc'+i).classList.contains('done'))return;document.querySelectorAll('.pcard').forEach(p=>p.classList.remove('sel'));$('pc'+i).classList.add('sel');selP=i}
+function slotGo(i){if($('slot'+i).classList.contains('done'))return;
+ if(selP===null){toast('קודם בחרו תמונה מהתמונות שמצאתם');return}
+ if(selP===i){$('slotph'+i).innerHTML=`<img src="assets/${stages[i][2]}" alt="${stages[i][0]}">`;
+  $('pc'+i).classList.add('done');$('pc'+i).classList.remove('sel');selP=null;placed++;addScore(6);$('slot'+i).classList.add('done');
+  if(placed===5){addScore(15);$('finish').disabled=false;toast('התהליך שוחזר במלואו')}}
+ else{$('slot'+i).classList.add('bad');setTimeout(()=>$('slot'+i).classList.remove('bad'),450);toast('התמונה הזאת לא מתאימה להגדרה הזאת. נסו שוב',true)}}
+function finale(){confetti();show(scene('bg_outside',`
+ <span class="tag">פרק 6 • ההצלחה</span>
+ <h1>סודות המיחזור ניצלו</h1>
+ <p style="max-width:640px"><b>הסוד הגדול ביותר:</b> אם בבית לא נפריד את הפסולת ונזרוק לפחי המיחזור, תהליך המיחזור לא יוכל להתקיים. הידע כבר לא אבוד, ועכשיו גם אתם שגרירי מיחזור.</p>
+ <p><img src="assets/logo_secret.png" alt="מדליית שומרי המיחזור" style="width:130px"></p>
+ <h2>הניקוד שלכם: ${score}</h2>
+ <p>אריזות שאספתם: ${bagItems.length} • הודעות שפוענחו: ${messages.length}</p>
+ <button onclick="playClip('c11_twist.mp4','מי הוא בעצם פרופסור מוסריצ׳י?',credits)">רגע, נשאר עוד סוד אחד</button>`))}
+function credits(){show(scene('bg_forest',`
+ <span class="tag">סיום • הטוויסט</span>
+ <h2>הסוד האחרון נחשף</h2>
+ <p style="max-width:620px">שומרי המיחזור השאירו את כל הסודות אצל הילד הקטן שלהם לפני שנעלמו. אותו ילד גדל, ונהיה פרופסור מוסריצ׳י, שהקדיש את חייו לשמור על סודות המשפחה ולהעביר אותם הלאה. הסוד נשאר במשפחה.</p>
+ <p style="max-width:620px">אם גם אתם תמשיכו לפעול לפי כללי המיחזור ותעבירו את הידע הלאה, למשפחה, לחברים ולשכנים, סודות שומרי המיחזור ייחשפו לכל העולם.</p>
+ <h2>ניקוד סופי: ${score}</h2>
+ <button onclick="location.hash='';location.reload()">משחק חדש</button>`))}
+function confetti(){let colors=['#c9a227','#e87522','#e8d9b5','#6aa84f'];for(let i=0;i<60;i++){let c=document.createElement('div');c.className='confetti';c.style.right=Math.random()*100+'vw';c.style.background=colors[i%4];c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
+/* hash routing for screenshots */
+const routes={'#intro':intro,'#map':mapScreen,'#riddle':riddle,'#room':room,'#phone':phoneChapter,'#voicemail':voicemailIntro,'#vm':voicemail,'#note':noteScreen,'#photos':photoHunt,'#sorting':sortingMatch,'#end':finale,'#vtest':()=>playClip('c1_intro.mp4','בדיקה',intro)};
+/* dev-only: jump to a screen with ?dev#room etc. Players always start at the intro */
+const DEV=/[?&]dev\b/.test(location.search);
+function route(){let h=location.hash;if(DEV&&routes[h])routes[h]();else intro()}
+window.addEventListener('load',route);if(DEV)window.addEventListener('hashchange',route);
+</script>
+<div id="dock"><span class="dl">תיק החקירות</span>
+ <button id="bNote" onclick="toolToggle('note')" title="מחברת ועט"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></svg><small>מחברת</small></button>
+ <button id="bCalc" onclick="toolToggle('calc')" title="מחשבון"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3"/><path d="M8.5 13h1M11.5 13h1M14.5 13h1M8.5 17h1M11.5 17h1M14.5 17h1" stroke-width="2.2" stroke-linecap="round"/></svg><small>מחשבון</small></button>
+ <button id="bFlash" onclick="flashToggle()" title="פנס"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l-2 5H9z"/><rect x="9" y="8" width="6" height="13" rx="1.5"/><path d="M12 3V1M4 5L2.5 4M20 5l1.5-1"/></svg><small>פנס</small></button></div>
+<div id="tpanel" class="tpanel" hidden></div><div id="flash" hidden></div>
+<script>
+var notes='',calc={a:'',op:'',cur:'0',fresh:true},curTool=null;
+function toolToggle(k){let p=document.getElementById('tpanel');['bNote','bCalc'].forEach(i=>document.getElementById(i).classList.remove('on'));
+ if(curTool===k){curTool=null;p.hidden=true;return}
+ curTool=k;p.hidden=false;document.getElementById(k==='note'?'bNote':'bCalc').classList.add('on');
+ if(k==='note'){p.innerHTML='<h4>המחברת והעט שלי <span onclick="toolToggle(\'note\')">✕</span></h4><textarea id="notes" placeholder="כתבו כאן רשימות, חישובים ורמזים...">'+notes.replace(/</g,'&lt;')+'</textarea>';document.getElementById('notes').oninput=function(){notes=this.value}}
+ else{let keys=['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];p.innerHTML='<h4>מחשבון <span onclick="toolToggle(\'calc\')">✕</span></h4><div class="cdisp" id="cd"></div><div class="cgrid">'+keys.map(x=>'<button onclick="calcKey(\''+x+'\')">'+x+'</button>').join('')+'</div>';calcShow()}}
+function calcShow(){let e=document.getElementById('cd');if(e)e.textContent=calc.cur}
+function calcDo(){let a=parseFloat(calc.a),b=parseFloat(calc.cur);if(isNaN(a)||!calc.op)return;let r=calc.op==='+'?a+b:calc.op==='−'?a-b:calc.op==='×'?a*b:(b===0?NaN:a/b);calc.cur=isNaN(r)?'שגיאה':String(Math.round(r*1e9)/1e9)}
+function calcKey(k){if(calc.cur==='שגיאה'&&k!=='C'){return}
+ if(/[0-9]/.test(k)){calc.cur=(calc.fresh||calc.cur==='0')?k:calc.cur+k;calc.fresh=false}
+ else if(k==='.'){if(calc.fresh){calc.cur='0.';calc.fresh=false}else if(calc.cur.indexOf('.')<0)calc.cur+='.'}
+ else if(k==='C'){calc={a:'',op:'',cur:'0',fresh:true}}
+ else if(k==='⌫'){calc.cur=calc.cur.length>1&&!calc.fresh?calc.cur.slice(0,-1):'0'}
+ else if(k==='±'){calc.cur=String(-parseFloat(calc.cur)||0)}
+ else if(k==='%'){calc.cur=String(parseFloat(calc.cur)/100)}
+ else if(k==='='){calcDo();calc.a='';calc.op='';calc.fresh=true}
+ else{if(calc.op&&!calc.fresh)calcDo();calc.a=calc.cur;calc.op=k;calc.fresh=true}
+ calcShow()}
+function flashToggle(){let f=document.getElementById('flash'),b=document.getElementById('bFlash');f.hidden=!f.hidden;b.classList.toggle('on',!f.hidden)}
+function flashMove(x,y){let f=document.getElementById('flash');f.style.setProperty('--lx',x+'px');f.style.setProperty('--ly',y+'px')}
+addEventListener('pointermove',e=>flashMove(e.clientX,e.clientY));
+addEventListener('touchmove',e=>{let t=e.touches[0];if(t)flashMove(t.clientX,t.clientY)},{passive:true});
+addEventListener('touchstart',e=>{let t=e.touches[0];if(t)flashMove(t.clientX,t.clientY)},{passive:true});
+</script>
+</body>
+</html>

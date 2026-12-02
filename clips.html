@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+<title>סרטוני הבית הסודי</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Suez+One&display=swap">
+<style>
+/* Layout: one column of numbered clips, in the order they play in the game. */
+:root{color-scheme:dark;--ink:#110c08;--panel:#1f170f;--line:#5c4626;--brass:#d6aa4f;--txt:#f1e8d6;--dim:#ad9d80;--orange:#f2832a;
+ --f-d:'Suez One',Georgia,serif;--f-b:'Assistant','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--txt);font-family:var(--f-b);line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-block:32px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-d);font-weight:400;color:var(--brass);font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--dim);margin:0 0 28px;max-width:62ch}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+.hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.n{font-family:var(--f-d);color:var(--ink);background:var(--brass);border-radius:999px;min-width:2em;text-align:center;padding:0 8px}
+.hd b{font-size:1.1rem}
+.hd span{color:var(--dim);font-size:.9rem}
+.note{color:var(--orange);font-size:.9rem}
+video{width:100%;max-width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
+.pair{display:grid;gap:8px}
+.pair small{color:var(--dim)}
+</style>
+<div class="wrap" dir="rtl" lang="he">
+ <h1>סרטוני הבית הסודי</h1>
+ <p class="sub">כל הסרטונים של חדר הבריחה, לפי הסדר שבו הם מופיעים במשחק. אפשר לצפות בכל אחד בנפרד בלי לשחק.</p>
+ <ol id="list"></ol>
+</div>
+<script>
+document.documentElement.lang='he';document.documentElement.dir='rtl';
+const CLIPS=[
+ ['c1_intro.mp4','האגדה על הבית הסודי','פתיחת המשחק'],
+ ['c2_welcome.mp4','גיוס צוות החוקרים','מיד אחרי הפתיחה'],
+ ['c3_tv.mp4','ההודעה של אסתר','הטלוויזיה בסלון'],
+ ['c5_doors_done.mp4','כל הדלתות נפרצו','אחרי הדלת השלישית'],
+ ['c6_phone.mp4','הטלפון המסתורי','הספרייה'],
+ ['c7_vm_done.mp4','סיכום המשיבון','אחרי ההודעה האחרונה במשיבון'],
+ ['c7_menashe.mp4','הסוד של מנשה','החדר של מנשה'],
+ ['c8_bulldozer.mp4','אזעקת הפינוי','מיד אחרי מנשה, לפני החיפוש בחושך'],
+ ['c10_ending.mp4','הצלת הסודות','אחרי פתיחת הכספת'],
+ ['c11_twist.mp4','מי הוא בעצם פרופסור מוסריצ׳י?','הסיום']
+];
+document.getElementById('list').innerHTML=CLIPS.map((c,i)=>`<li><div class="hd"><span class="n">${i+1}</span><b>${c[1]}</b><span>${c[2]}</span></div>`+
+ (c[3]?`<div class="pair"><video controls preload="metadata" playsinline src="clips/${c[0]}"></video><small>המשך ההסבר (במשחק הוא מתנגן מיד אחרי החלק הראשון, בלי הפסקה):</small><video controls preload="metadata" playsinline src="clips/${c[3].file}#t=${c[3].start},${c[3].end}" data-end="${c[3].end}" data-start="${c[3].start}"></video></div><div class="note">ההמשך הזה נוסף כדי שההסבר לא ייקטע באמצע.</div>`
+ :`<video controls preload="metadata" playsinline src="clips/${c[0]}${c[4]?'#t='+c[4]:''}"${c[4]?` data-start="${c[4]}" data-end="99999"`:''}></video>`)+`</li>`).join('');
+/* keep the continuation inside its range even if the browser ignores the #t fragment */
+document.querySelectorAll('video[data-end]').forEach(v=>{const s=+v.dataset.start,e=+v.dataset.end;
+ v.addEventListener('loadedmetadata',()=>{if(v.currentTime<s)v.currentTime=s});
+ v.addEventListener('play',()=>{if(v.currentTime<s||v.currentTime>=e)v.currentTime=s});
+ v.addEventListener('timeupdate',()=>{if(v.currentTime>=e){v.pause();v.currentTime=e}})});
+/* only one clip plays at a time */
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+</script>
+</html>
