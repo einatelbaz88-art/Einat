@@ -418,6 +418,45 @@ main,footer{position:relative;z-index:2}
 #dock{background:linear-gradient(180deg,rgba(24,38,36,.96),rgba(11,18,17,.96));border-color:var(--brass-lo)}
 #dock button{background:linear-gradient(180deg,#1f302d,#121c1a);border-color:var(--line);color:var(--brass-hi)}
 footer{border-top-color:rgba(140,111,52,.5)}
+/* ---- room route: a wide broadcast frame you can drag to look around ---- */
+.explore{opacity:0;transition:opacity .45s ease}
+.explore.in{opacity:1}
+.exhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 18px;flex-wrap:wrap;margin-bottom:12px}
+.exhead h2{margin:6px 0 0}
+.exinfo{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.exinfo .nextup{margin:0}
+.view{position:relative;height:clamp(300px,62vh,620px);overflow:hidden;border-radius:18px;border:1px solid var(--brass-lo);
+ box-shadow:0 0 0 5px rgba(6,10,9,.92),0 0 0 6px rgba(216,180,106,.38),0 30px 70px rgba(0,0,0,.7);background:#050908;
+ cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.view.grab{cursor:grabbing}
+.pano{position:absolute;top:0;left:0;right:auto;height:100%;will-change:transform}
+.pano img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
+ filter:grayscale(.8) sepia(.4) hue-rotate(115deg) saturate(.9) brightness(.82) contrast(1.1)}
+.view::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 20px rgba(3,7,6,.85);border-radius:inherit}
+/* hotspots */
+.hs{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--txt);font:inherit;z-index:2}
+.hs i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,rgba(20,34,31,.9),rgba(8,14,13,.85));border:2px solid var(--brass);box-shadow:0 0 0 4px rgba(216,180,106,.18),0 6px 16px rgba(0,0,0,.6);color:var(--brass-hi);transition:transform .2s}
+.hs i svg{width:22px;height:22px}
+.hs span{background:rgba(8,14,13,.82);border:1px solid rgba(216,180,106,.5);border-radius:10px;padding:3px 10px;font-weight:700;font-size:.92rem;white-space:nowrap;text-align:center;line-height:1.25;display:flex;flex-direction:column}
+.hs span small{font-weight:400;color:var(--dim);font-size:.78rem}
+.hs:hover i,.hs:focus-visible i{transform:scale(1.12)}
+.hs.locked i{border-color:#6a6a62;color:#9a9a90;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.hs.locked span{opacity:.75}
+.hs.done i{border-color:#7fc8a0;color:#9fe0bc}
+.hs.next i{animation:hsPulse 1.6s ease-in-out infinite;background:radial-gradient(circle,rgba(244,223,166,.35),rgba(20,34,31,.9))}
+.hs.next span{border-color:var(--brass-hi);color:var(--brass-hi)}
+@keyframes hsPulse{0%,100%{box-shadow:0 0 0 4px rgba(244,223,166,.25),0 0 18px 4px rgba(244,223,166,.35)}50%{box-shadow:0 0 0 12px rgba(244,223,166,0),0 0 34px 10px rgba(244,223,166,.55)}}
+@media(prefers-reduced-motion:reduce){.hs.next i{animation:none;box-shadow:0 0 0 5px rgba(244,223,166,.45)}}
+/* look-around arrows */
+.panbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:64px;border-radius:12px;border:1px solid var(--brass);background:rgba(8,14,13,.7);color:var(--brass-hi);font-size:2rem;line-height:1;cursor:pointer}
+.panbtn.l{left:10px}.panbtn.r{right:10px}
+.view.atl .panbtn.l,.view.atr .panbtn.r{opacity:0;pointer-events:none}
+.draghint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(8,14,13,.8);border:1px solid rgba(216,180,106,.5);color:var(--paper);border-radius:999px;padding:4px 14px;font-size:.9rem;pointer-events:none;transition:opacity .5s;animation:dhOut .6s ease 4s forwards}
+@keyframes dhOut{to{opacity:0}}
+.draghint.gone{opacity:0}
+.walkfade{position:absolute;inset:0;z-index:4;background:#050908;opacity:0;pointer-events:none;transition:opacity .6s ease-in}
+.walkfade.on{opacity:1}
+@media(max-width:560px){.hs i{width:40px;height:40px}.hs span{font-size:.82rem;padding:2px 8px}.view{height:clamp(280px,58vh,520px)}}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -538,7 +577,50 @@ const SFX={
  fanfare(){[523,659,784,1046].forEach((f,i)=>tone(f,.4,'triangle',.13,i*.14))}
 };
 function drawMute(){$('mutebtn').innerHTML=muted?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/></svg>';$('mutebtn').setAttribute('aria-pressed',muted)}
-function toggleMute(){muted=!muted;try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}drawMute();if(!muted)SFX.pick()}
+function toggleMute(){muted=!muted;if(muted)ambStop();else if($('pano'))setTimeout(()=>ambStart(S.room||'hall'),50);try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}drawMute();if(!muted)SFX.pick()}
+/* ---- house sounds: door creak, lock rattle, hover, and a quiet ambience in each room (all synthesized) ---- */
+let NOISE=null;
+function noiseBuf(a){if(!NOISE){NOISE=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NOISE}
+/* a burst of filtered noise */
+function hiss(dur,freq,q,vol,t0,type){const a=ac();if(!a||muted)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime+(t0||0);
+ s.buffer=noiseBuf(a);f.type=type||'bandpass';f.frequency.value=freq;f.Q.value=q||1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ s.connect(f).connect(g).connect(a.destination);s.start(t,Math.random());s.stop(t+dur+.05)}
+Object.assign(SFX,{
+ /* an old wooden door: a wobbling, rough creak */
+ creak(){const a=ac();if(!a||muted)return;const o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain(),lfo=a.createOscillator(),lg=a.createGain(),t=a.currentTime;
+  o.type='sawtooth';o.frequency.setValueAtTime(170,t);o.frequency.linearRampToValueAtTime(260,t+.45);o.frequency.linearRampToValueAtTime(140,t+.9);
+  lfo.frequency.value=23;lg.gain.value=40;lfo.connect(lg).connect(o.frequency);f.type='bandpass';f.frequency.value=900;f.Q.value=4;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.08);g.gain.linearRampToValueAtTime(.05,t+.6);g.gain.exponentialRampToValueAtTime(.001,t+1);
+  o.connect(f).connect(g).connect(a.destination);o.start(t);lfo.start(t);o.stop(t+1.05);lfo.stop(t+1.05);hiss(.12,300,1,.12,.95,'lowpass')},
+ /* a locked handle that won't turn */
+ locked(){for(let i=0;i<3;i++){hiss(.06,2400,6,.16,i*.09);tone(420+i*30,.05,'square',.03,i*.09)}},
+ /* a soft shimmer when the pointer finds a spot */
+ hover(){tone(1568,.18,'sine',.035);tone(2093,.22,'sine',.025,.05)},
+ /* footsteps on a wooden floor */
+ steps(){[0,.26,.52].forEach(t=>{hiss(.09,180,1.2,.28,t,'lowpass');tone(70,.08,'sine',.12,t)})}
+});
+/* ambience per room: wind/air bed + a room-specific detail. Low volume so it never covers speech. */
+const AMB={
+ hall:{air:520,vol:.035,tick:1},
+ corridor:{air:420,vol:.03,creak:1},
+ library:{air:600,vol:.028,ring:1},
+ menashe:{air:380,vol:.03,proj:1},
+ salon:{air:700,vol:.026,tick:1},
+ attic:{air:300,vol:.045,creak:1,wind:1}
+};
+let amb=null;
+function ambStop(){if(!amb)return;const a=amb;amb=null;clearInterval(a.iv);try{a.g.gain.setTargetAtTime(0,a.ctx.currentTime,.3);setTimeout(()=>{try{a.src.stop()}catch(e){}},1200)}catch(e){}}
+function ambStart(room){ambStop();const a=ac(),c=AMB[room];if(!a||muted||!c)return;
+ const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),lfo=a.createOscillator(),lg=a.createGain();
+ src.buffer=noiseBuf(a);src.loop=true;f.type='lowpass';f.frequency.value=c.air;f.Q.value=c.wind?6:.7;
+ lfo.frequency.value=c.wind?.13:.07;lg.gain.value=c.air*(c.wind?.5:.25);lfo.connect(lg).connect(f.frequency);
+ g.gain.value=0;g.gain.setTargetAtTime(c.vol,a.currentTime,.8);src.connect(f).connect(g).connect(a.destination);src.start();lfo.start();
+ let n=0;const iv=setInterval(()=>{if(muted||document.hidden||modalOpen||pausedV)return;n++;
+  if(c.tick)tone(n%2?1900:1700,.03,'square',.012);
+  if(c.proj&&n%2)hiss(.03,3000,3,.05);
+  if(c.ring&&!has('lib')&&n%8===0)SFX.ring();
+  if(c.creak&&n%13===0)SFX.creak()},1000);
+ amb={src,g,iv,ctx:a}}
 
 /* ================= HUD ================= */
 function addScore(n){S.score=Math.max(0,S.score+n);drawHud()}
@@ -556,7 +638,7 @@ function clockOut(){SFX.bad();modal(`<h2 style="color:var(--danger)">הדחפו�
 function shuffle(a,seed){let x=seed,r=[...a];for(let i=r.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
 let toastT=null;
 function toast(t,bad){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.className=bad?'bad':'';d.style.animation='none';void d.offsetWidth;d.style.animation='';clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3200)}
-function show(html){const m=$('stage');m.classList.remove('enter');void m.offsetWidth;m.innerHTML=html;m.classList.add('enter');window.scrollTo({top:0,behavior:'smooth'})}
+function show(html){ambStop();const m=$('stage');m.classList.remove('enter');void m.offsetWidth;m.innerHTML=html;m.classList.add('enter');window.scrollTo({top:0,behavior:'smooth'})}
 function scene(bg,inner){return `<section class="scene" style="--bg:url('assets/${bg}')"><div class="in"><div class="orn4" aria-hidden="true"><b></b><b></b><b></b><b></b></div>${inner}</div></section>`}
 /* floating magic dust in the background */
 (function(){const m=document.createElement('div');m.className='motes';m.setAttribute('aria-hidden','true');for(let i=0;i<18;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.setProperty('--dx',(Math.random()*80-40)+'px');const s=2+Math.random()*3;e.style.width=e.style.height=s+'px';m.appendChild(e)}document.body.prepend(m);const f=document.createElement('div');f.className='fog';f.setAttribute('aria-hidden','true');document.body.prepend(f);const c=document.createElement('div');c.className='castlebg';c.setAttribute('aria-hidden','true');document.body.prepend(c)})();
@@ -570,7 +652,7 @@ let vEl=null,vnext=null;
 const TAILS={};
 /* clips that open with leftover footage from the previous segment: play them from this second */
 const STARTS={};
-function playClip(file,title,next){dediHide();vnext=next;pausedV=true;const d=document.createElement('div');d.className='vscreen';d.id='vscreen';const tail=TAILS[file],st=STARTS[file]||0;
+function playClip(file,title,next){dediHide();ambStop();vnext=next;pausedV=true;const d=document.createElement('div');d.className='vscreen';d.id='vscreen';const tail=TAILS[file],st=STARTS[file]||0;
  d.setAttribute('aria-label',title);d.innerHTML=`<video playsinline preload="auto" src="clips/${file}${st?'#t='+st:''}"${st?' style="opacity:0"':''}></video>${tail?`<video id="vtail" playsinline preload="auto" hidden src="clips/${tail.file}"></video>`:''}<div class="verr" id="verr" hidden>הסרטון לא נטען. אפשר לדלג ולהמשיך במשחק.</div><button class="btn ghost vskip" id="vskip">דילוג</button><button class="btn vplay" id="vplay" hidden aria-label="ניגון">▶</button><button class="btn vcont" id="vcont" hidden>המשך</button>`;
  document.body.appendChild(d);vEl=d.querySelector('video');
  $('vskip').onclick=vend;$('vcont').onclick=vend;$('vplay').onclick=vstart;
@@ -665,7 +747,7 @@ const SPOTS=[
  {id:'d0',name:'דלת 1',sub:'חידה חרוטה על הדלת',solved:'דלת הפלסטיק',img:'bg_room1.jpg',need:['tv'],why:'',go:()=>riddleScreen(0)},
  {id:'d1',name:'דלת 2',sub:'חידה חרוטה על הדלת',solved:'דלת המתכת',img:'bg_room2.jpg',need:['tv'],why:'',go:()=>riddleScreen(1)},
  {id:'d2',name:'דלת 3',sub:'חידה חרוטה על הדלת',solved:'דלת קרטון המשקה',img:'bg_room3.jpg',need:['tv'],why:'',go:()=>riddleScreen(2)},
- {id:'lib',name:'הספרייה',sub:'הטלפון המסתורי',img:'bg_phone.jpg',need:['d0','d1','d2'],why:'הספרייה תיפתח אחרי שתפרצו את שלוש הדלתות',go:phoneChapter},
+ {id:'lib',name:'פינת הטלפון',sub:'הטלפון המסתורי',img:'bg_phone.jpg',need:['d0','d1','d2'],why:'הספרייה תיפתח אחרי שתפרצו את שלוש הדלתות',go:phoneChapter},
  {id:'men',name:'החדר של מנשה',sub:'התמונות האבודות',img:'bg_study.jpg',need:['lib'],why:'החדר של מנשה ייפתח אחרי שתענו להודעות במשיבון',go:menasheChapter},
  {id:'salon',name:'הסלון',sub:'לוח תהליך המיחזור',img:'salon_wall.jpg',need:['men'],why:'הלוח בסלון מחכה לתמונות מהחדר של מנשה',go:sortingScreen},
  {id:'safe',name:'עליית הגג',sub:'הכספת של הסודות',img:'bg_hall.jpg',need:['salon'],why:'הכספת תיפתח רק אחרי שתשחזרו את התהליך בסלון',go:safeScreen}
@@ -675,10 +757,92 @@ const avail=s=>s.need.every(has);
 function roomCard(s){const st=has(s.id)?'done':avail(s)?'open':'locked';const lbl={done:'נפרץ',open:'פתוח',locked:'נעול'}[st];const ic={done:ICON.check,open:ICON.open,locked:ICON.lock}[st];
  const sub=has(s.id)&&s.solved?s.solved:s.sub;
  return `<button class="room ${st}" style="--img:url('assets/${s.img}')" onclick="goSpot('${s.id}')" aria-label="${s.name}, ${sub}, ${lbl}"><span class="st">${ic}${lbl}</span><h3>${s.name}</h3><small>${sub}</small></button>`}
-function goSpot(id){const s=spot(id);SFX.pick();if(has(id)&&id.startsWith('d')){toast('החדר הזה כבר נפרץ. תג הנחושת שלו אצלכם.');return}
+function goSpot(id){const s=spot(id);SFX.pick();if(avail(s)&&!has(id))S.room=TASK_ROOM[id];if(has(id)&&id.startsWith('d')){toast('החדר הזה כבר נפרץ. תג הנחושת שלו אצלכם.');return}
  if(has(id)){toast('כבר סיימתם כאן. המשיכו לחדר הבא');return}
  if(!avail(s)){SFX.bad();toast(s.why||'החדר נעול',true);return}s.go()}
-function mapScreen(){setCtx('map');dediJoke();drawHud();save();
+/* ================= room route: walk through the house from the broadcast ================= */
+/* Each room is a wide frame from the broadcast. Drag (or use the arrows) to look around,
+   tap a glowing spot to walk to another room or to start the task that waits there.
+   x,y are % of the image. kind:'go' walks to a room; kind:'task' opens a SPOTS task. */
+const PLACES={
+ hall:{name:'האולם הגדול',sub:'לב הבית הסודי',img:'room_hall.jpg',ar:2.4,hs:[
+  {kind:'go',to:'corridor',x:50,y:24,label:'במדרגות לקומה א׳'},
+  {kind:'go',to:'library',x:7,y:66,label:'לפינת הטלפון'},
+  {kind:'go',to:'menashe',x:30,y:76,label:'לחדר של מנשה'},
+  {kind:'go',to:'salon',x:72,y:76,label:'לסלון'},
+  {kind:'go',to:'attic',x:89,y:16,label:'לעליית הגג'}]},
+ corridor:{name:'מסדרון הדלתות',sub:'קומה א׳',img:'room_corridor.jpg',ar:2.16,hs:[
+  {kind:'task',spot:'d0',x:88,y:46},{kind:'task',spot:'d1',x:55,y:46},{kind:'task',spot:'d2',x:22,y:46},
+  {kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]},
+ library:{name:'פינת הטלפון',sub:'ליד המדרגות',img:'room_library.jpg',ar:2.4,hs:[
+  {kind:'task',spot:'lib',x:57,y:70},{kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]},
+ menashe:{name:'החדר של מנשה',sub:'המצלמה והתמונות',img:'room_menashe.jpg',ar:2.4,hs:[
+  {kind:'task',spot:'men',x:52,y:58},{kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]},
+ salon:{name:'הסלון',sub:'הלוח על הקיר',img:'room_salon.jpg',ar:2.4,hs:[
+  {kind:'task',spot:'salon',x:62,y:52},{kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]},
+ attic:{name:'עליית הגג',sub:'החדר החשוך',img:'room_attic.jpg',ar:2.4,hs:[
+  {kind:'task',spot:'safe',x:64,y:50},{kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]}
+};
+/* which room each task lives in, and what has to be done before a room opens */
+const WALK_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></svg>';
+const TASK_ROOM={d0:'corridor',d1:'corridor',d2:'corridor',lib:'library',men:'menashe',salon:'salon',safe:'attic'};
+const ROOM_NEED={hall:[],corridor:['tv'],library:['d0','d1','d2'],menashe:['lib'],salon:['men'],attic:['salon']};
+const ROOM_WHY={library:'פינת הטלפון סגורה. קודם פורצים את שלוש הדלתות בקומה א׳',menashe:'החדר של מנשה נעול עד שעונים להודעות במשיבון',salon:'הסלון מחכה לתמונות מהחדר של מנשה',attic:'עליית הגג תיפתח אחרי שתשחזרו את התהליך בסלון'};
+const roomOpen=r=>ROOM_NEED[r].every(has);
+/* the room the players should head to now */
+function goalRoom(){const n=SPOTS.find(s=>!has(s.id)&&avail(s));return n?TASK_ROOM[n.id]:null}
+/* the next step on the way from room `from` to the goal (all rooms hang off the hall) */
+function nextStep(from){const g=goalRoom();if(!g||g===from)return null;return from==='hall'?g:'hall'}
+
+let pan={x:0,min:0,max:0,drag:false};
+function mapScreen(){const r=S.room&&PLACES[S.room]?S.room:'hall';roomScreen(r,true)}
+function roomScreen(id,quiet){S.room=id;setCtx('map');dediJoke();drawHud();save();
+ const R=PLACES[id],step=nextStep(id),goal=goalRoom();
+ const doors=['d0','d1','d2'].filter(has).length;
+ const hs=R.hs.map((h,i)=>{
+  if(h.kind==='go'){const open=roomOpen(h.to),nx=step===h.to;
+   return `<button class="hs go ${open?'':'locked'} ${nx?'next':''}" style="left:${h.x}%;top:${h.y}%" onclick="hsGo(${i})" aria-label="${h.label}${open?'':', נעול'}"><i>${open?WALK_IC:ICON.lock}</i><span>${h.label}</span></button>`}
+  const s=spot(h.spot),st=has(s.id)?'done':avail(s)?'open':'locked',nx=st==='open'&&goal===id;
+  const label=has(s.id)&&s.solved?s.solved:s.name;const sub=has(s.id)?'נפרץ':st==='locked'?'נעול':s.sub;
+  return `<button class="hs task ${st} ${nx?'next':''}" style="left:${h.x}%;top:${h.y}%" onclick="hsGo(${i})" aria-label="${label}, ${sub}"><i>${st==='done'?ICON.check:st==='locked'?ICON.lock:ICON.open}</i><span><b>${label}</b><small>${sub}</small></span></button>`}).join('');
+ const goalTxt=goal?(goal===id?'המשימה מחכה כאן, בחדר הזה':'הדרך הבאה: '+PLACES[step].name):'';
+ $('stage').classList.remove('enter');
+ $('stage').innerHTML=`<div class="explore" id="explore">
+  <div class="exhead"><div><span class="eyebrow">${R.sub}</span><h2 class="title">${R.name}</h2></div>
+   <div class="exinfo"><span class="dim">דלתות: ${doors}/3 • תגים: ${S.frags.length}/4</span>${goalTxt?`<span class="nextup">${goalTxt}</span>`:''}</div></div>
+  <div class="view" id="view"><div class="pano" id="pano" style="--ar:${R.ar}"><img src="assets/${R.img}" alt="${R.name}" draggable="false">${hs}</div>
+   <button class="panbtn l" onclick="panBy(1)" aria-label="להסתכל שמאלה">${'‹'}</button><button class="panbtn r" onclick="panBy(-1)" aria-label="להסתכל ימינה">${'›'}</button>
+   <div class="draghint" id="draghint">גררו כדי להסתכל מסביב</div><div class="walkfade" id="walkfade"></div></div>
+  <div class="row" style="justify-content:center;margin-top:12px">${id!=='hall'?`<button class="btn ghost small" onclick="walkTo('hall')">חזרה לאולם</button>`:''}<button class="btn ghost small" onclick="planScreen()">תוכנית הבית</button></div>
+ </div>`;
+ requestAnimationFrame(()=>{panSetup(id);$('explore')?.classList.add('in')});if(!quiet)SFX.creak();ambStart(id);let hv=0;document.querySelectorAll('button.hs').forEach(b=>b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&Date.now()-hv>250){hv=Date.now();SFX.hover()}}));
+ window.scrollTo({top:0,behavior:'smooth'})}
+function panSetup(id){const v=$('view'),p=$('pano');if(!v||!p)return;
+ const R=PLACES[id],w=v.clientHeight*R.ar;const W=Math.max(w,v.clientWidth*1.3),H=W/R.ar;p.style.width=W+'px';p.style.height=H+'px';p.style.top=((v.clientHeight-H)/2)+'px';
+ pan.min=Math.min(0,v.clientWidth-p.offsetWidth);pan.max=0;
+ /* start looking at whatever the players should click next, else the middle */
+ const tgt=R.hs.find((h,i)=>p.children[i+1]?.classList.contains('next'));
+ const fx=tgt?tgt.x/100:.5;panTo(v.clientWidth/2-fx*p.offsetWidth,false);
+ let sx=0,s0=0;
+ v.onpointerdown=e=>{if(e.target.closest('.panbtn'))return;pan.drag=true;v._moved=0;sx=e.clientX;s0=pan.x;v.classList.add('grab')};
+ v.onpointermove=e=>{if(!pan.drag)return;const dx=e.clientX-sx;v._moved=Math.max(v._moved,Math.abs(dx));if(v._moved>6){if(!v.hasPointerCapture?.(e.pointerId))try{v.setPointerCapture(e.pointerId)}catch(_){}panTo(s0+dx,false);$('draghint')?.classList.add('gone')}};
+ v.onpointerup=v.onpointercancel=e=>{pan.drag=false;v.classList.remove('grab')};
+ if(!v.dataset.cap){v.dataset.cap=1;v.addEventListener('click',e=>{if(v._moved>6){e.stopPropagation();e.preventDefault();v._moved=0}},true)}
+ v.onkeydown=e=>{if(e.key==='ArrowLeft')panBy(1);if(e.key==='ArrowRight')panBy(-1)}}
+function panTo(x,smooth){const p=$('pano');if(!p)return;pan.x=Math.max(pan.min,Math.min(pan.max,x));p.style.transition=smooth?'transform .5s ease':'none';p.style.transform=`translateX(${pan.x}px)`;
+ $('view')?.classList.toggle('atl',pan.x>=pan.max-1);$('view')?.classList.toggle('atr',pan.x<=pan.min+1)}
+function panBy(dir){const v=$('view');if(!v)return;panTo(pan.x+dir*v.clientWidth*.6,true);$('draghint')?.classList.add('gone')}
+function hsGo(i){const R=PLACES[S.room||'hall'],h=R.hs[i];
+ if(h.kind==='go'){if(!roomOpen(h.to)){SFX.locked();toast(ROOM_WHY[h.to]||'הדלת נעולה',true);dediMiss();return}walkTo(h.to,h);return}
+ const s=spot(h.spot);if(has(s.id)){SFX.pick();toast(s.id.startsWith('d')?'הדלת הזאת כבר נפרצה. תג הנחושת שלה אצלכם.':'כבר סיימתם כאן. המשיכו בדרך הבאה');return}
+ if(!avail(s)){SFX.locked();toast(s.why||'נעול',true);return}
+ zoomInto(h,()=>{SFX.pick();s.go()})}
+/* walk: zoom toward the spot that was clicked, fade, then show the next room */
+function zoomInto(h,then){const p=$('pano'),f=$('walkfade');if(!p){then();return}
+ SFX.steps();p.style.transformOrigin=`${h?h.x:50}% ${h?h.y:50}%`;p.style.transition='transform .7s ease-in';p.style.transform=`translateX(${pan.x}px) scale(1.6)`;f?.classList.add('on');setTimeout(then,620)}
+function walkTo(id,h){zoomInto(h||{x:50,y:60},()=>roomScreen(id))}
+/* the old house plan, kept for teachers who want to jump straight to a room */
+function planScreen(){setCtx('map');drawHud();save();
  const next=SPOTS.find(s=>!has(s.id)&&avail(s));
  const doors=['d0','d1','d2'].filter(has).length;
  show(`<div class="mapwrap"><div class="maphead"><div><span class="eyebrow">תוכנית הבית</span><h2 class="title">לאן עכשיו?</h2><p class="dim">דלתות שנפרצו: ${doors} מתוך 3 • תגים: ${S.frags.length} מתוך 4</p></div>
@@ -689,7 +853,9 @@ function mapScreen(){setCtx('map');dediJoke();drawHud();save();
    <div class="floor"><div class="floorlabel">קומה א׳ • מסדרון הדלתות</div><div class="rooms3">${roomCard(spot('d0'))}${roomCard(spot('d1'))}${roomCard(spot('d2'))}</div></div>
    <div class="floor"><div class="floorlabel">קומת הקרקע</div><div class="rooms3">${roomCard(spot('lib'))}${roomCard(spot('men'))}${roomCard(spot('salon'))}</div></div>
   </div>
- </div></div>`)}
+ </div>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="mapScreen()">חזרה לסיור בבית</button></div></div>`)}
+addEventListener('resize',()=>{if($('pano'))panSetup(S.room||'hall')});
 
 /* ---- riddle door ---- */
 let door=0,hintShown=false;
@@ -753,8 +919,8 @@ function roomTimeout(){SFX.bad();addScore(-5);
 /* ---- library: phone + voicemail ---- */
 let msg=0;
 function phoneChapter(){setCtx('scene');SFX.ring();
- show(scene('bg_phone.jpg',`<span class="eyebrow">פרק 3 • הספרייה</span><h2 class="title">טלפון עתיק מצלצל</h2>
- <p class="lead">הדלת של הספרייה נפתחה בחריקה, ובפינה מצלצל טלפון עתיק. מי מעז להתקשר אל הבית הסודי אחרי כל השנים האלה?</p>
+ show(scene('bg_phone.jpg',`<span class="eyebrow">פרק 3 • פינת הטלפון</span><h2 class="title">טלפון עתיק מצלצל</h2>
+ <p class="lead">בפינה שליד המדרגות מצלצל טלפון עתיק. מי מעז להתקשר אל הבית הסודי אחרי כל השנים האלה?</p>
  <div class="row"><button class="btn alarmglow" onclick="playClip('c6_phone.mp4','הטלפון המסתורי',vmIntro)">עונים לטלפון</button><button class="btn ghost" onclick="mapScreen()">חזרה לתוכנית הבית</button></div>`))}
 function vmIntro(){setCtx('scene');show(scene('bg_phone.jpg',`<span class="eyebrow">פרק 3 • המשיבון הסודי</span><h2 class="title">1854 הודעות מחכות במשיבון</h2>
  <p class="lead">שומרי המיחזור ענו במשך שנים לשאלות של תלמידים מכל הארץ. עכשיו תורכם: הקשיבו לכל הודעה עד הסוף, וענו על השאלה. היומן של סבא סמואל יעזור אם תתקעו.</p>
