@@ -201,6 +201,11 @@ summary{cursor:pointer;color:var(--brass);font-weight:700}
 .dark-hunt{cursor:none;touch-action:none}
 .dark-hunt::before{display:none}
 .dark-hunt .dark{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle 170px at var(--fx,50%) var(--fy,45%),rgba(0,0,0,0) 0,rgba(0,0,0,.2) 95px,rgba(5,4,3,.965) 200px)}
+.loopv{background:#000}
+.loopv::before{z-index:1;pointer-events:none}
+.loopv .lp{position:absolute;top:0;left:0;right:auto;height:100%;will-change:transform}
+.loopv .lp img{position:absolute;top:0;height:100%;object-fit:cover;pointer-events:none;filter:brightness(.9) contrast(1.1)}
+.loopv .panbtn{z-index:5;cursor:pointer}
 .hot{position:absolute;width:110px;height:110px;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:none;z-index:2}
 .glint{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff8dc 0,rgba(255,240,180,.85) 30%,rgba(255,240,180,0) 70%);opacity:0;transition:opacity .25s;animation:twinkle 2.6s infinite}
 .hot.lit .glint,.showall .hot .glint{opacity:1}
@@ -549,6 +554,8 @@ const MESSAGES=[
 ];
 const STAGES=[['מיון בבית','אנחנו זורקים כל אריזה לפח המתאים: כתום, סגול או רגיל. כאן הכול מתחיל.','stage_girl.jpg'],['איסוף חכם מהפחים','פחים (לעיתים חכמים) מודדים מתי הם מתמלאים, ומתריעים למשאית המיחזור מתי להגיע.','sensor.jpg'],['הובלה לתחנת המיון','המשאית מעבירה את הפסולת שנאספה לתחנות מיון ייעודיות.','stage_truck.jpg'],['מיון לפי חומרים','מפרידים בין פלסטיק, מתכת, נייר וזכוכית בעזרת אנשים, מכונות ומגנטים.','stage_bales.jpg'],['עיבוד ושימוש מחדש','החומרים עוברים עיבוד והופכים לחומרי גלם שמהם מייצרים מוצרים חדשים.','stage_planters.jpg']];
 const PHOTO_SPOTS=[[45,31],[46,60],[52,80],[92,26],[9,40]];
+/* where the 5 photos hide in the 360° panorama of Menashe's room (% of one full turn) */
+const PHOTO360=[[8,80],[23,46],[44,74],[61,84],[88,62]];
 const TOTAL=40*60, HINT_COST=30;
 
 /* ================= state ================= */
@@ -776,8 +783,9 @@ const PLACES={
   {kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]},
  library:{name:'פינת הטלפון',sub:'ליד המדרגות',img:'room_library.jpg',ar:2.4,hs:[
   {kind:'task',spot:'lib',x:57,y:70},{kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]},
- menashe:{name:'החדר של מנשה',sub:'המצלמה והתמונות',img:'room_menashe.jpg',ar:2.4,hs:[
-  {kind:'task',spot:'men',x:52,y:58},{kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]},
+ /* loop:true = a 360° room: the panorama wraps around forever (x is % of one full turn) */
+ menashe:{name:'החדר של מנשה',sub:'מסתובבים בחדר 360°',img:'room_menashe360.jpg',ar:7.28,loop:true,hs:[
+  {kind:'task',spot:'men',x:13,y:60},{kind:'go',to:'hall',x:72,y:42,label:'חזרה לאולם'}]},
  salon:{name:'הסלון',sub:'הלוח על הקיר',img:'room_salon.jpg',ar:2.4,hs:[
   {kind:'task',spot:'salon',x:62,y:52},{kind:'go',to:'hall',x:7,y:76,label:'חזרה לאולם'}]},
  attic:{name:'עליית הגג',sub:'החדר החשוך',img:'room_attic.jpg',ar:2.4,hs:[
@@ -799,38 +807,49 @@ function mapScreen(){const r=S.room&&PLACES[S.room]?S.room:'hall';roomScreen(r,t
 function roomScreen(id,quiet){S.room=id;setCtx('map');dediJoke();drawHud();save();
  const R=PLACES[id],step=nextStep(id),goal=goalRoom();
  const doors=['d0','d1','d2'].filter(has).length;
- const hs=R.hs.map((h,i)=>{
+ /* a 360° room repeats its panorama 3 times side by side so it can wrap around without a gap */
+ const copies=R.loop?3:1,X=(x,c)=>(c*100+x)/copies;
+ const hs=[...Array(copies)].map((_,c)=>R.hs.map((h,i)=>{const dup=c!==(R.loop?1:0)?' tabindex="-1" aria-hidden="true"':'';
   if(h.kind==='go'){const open=roomOpen(h.to),nx=step===h.to;
-   return `<button class="hs go ${open?'':'locked'} ${nx?'next':''}" style="left:${h.x}%;top:${h.y}%" onclick="hsGo(${i})" aria-label="${h.label}${open?'':', נעול'}"><i>${open?WALK_IC:ICON.lock}</i><span>${h.label}</span></button>`}
+   return `<button class="hs go ${open?'':'locked'} ${nx?'next':''}" style="left:${X(h.x,c)}%;top:${h.y}%" onclick="hsGo(${i})"${dup} aria-label="${h.label}${open?'':', נעול'}"><i>${open?WALK_IC:ICON.lock}</i><span>${h.label}</span></button>`}
   const s=spot(h.spot),st=has(s.id)?'done':avail(s)?'open':'locked',nx=st==='open'&&goal===id;
   const label=has(s.id)&&s.solved?s.solved:s.name;const sub=has(s.id)?'נפרץ':st==='locked'?'נעול':s.sub;
-  return `<button class="hs task ${st} ${nx?'next':''}" style="left:${h.x}%;top:${h.y}%" onclick="hsGo(${i})" aria-label="${label}, ${sub}"><i>${st==='done'?ICON.check:st==='locked'?ICON.lock:ICON.open}</i><span><b>${label}</b><small>${sub}</small></span></button>`}).join('');
+  return `<button class="hs task ${st} ${nx?'next':''}" style="left:${X(h.x,c)}%;top:${h.y}%" onclick="hsGo(${i})"${dup} aria-label="${label}, ${sub}"><i>${st==='done'?ICON.check:st==='locked'?ICON.lock:ICON.open}</i><span><b>${label}</b><small>${sub}</small></span></button>`}).join('')).join('');
+ const imgs=R.loop?[0,1,2].map(c=>`<img src="assets/${R.img}" alt="${c===1?R.name:''}" draggable="false" style="left:${c*100/3}%;right:auto;width:${100/3+.05}%">`).join(''):`<img src="assets/${R.img}" alt="${R.name}" draggable="false">`;
  const goalTxt=goal?(goal===id?'המשימה מחכה כאן, בחדר הזה':'הדרך הבאה: '+PLACES[step].name):'';
  $('stage').classList.remove('enter');
  $('stage').innerHTML=`<div class="explore" id="explore">
   <div class="exhead"><div><span class="eyebrow">${R.sub}</span><h2 class="title">${R.name}</h2></div>
    <div class="exinfo"><span class="dim">דלתות: ${doors}/3 • תגים: ${S.frags.length}/4</span>${goalTxt?`<span class="nextup">${goalTxt}</span>`:''}</div></div>
-  <div class="view" id="view"><div class="pano" id="pano" style="--ar:${R.ar}"><img src="assets/${R.img}" alt="${R.name}" draggable="false">${hs}</div>
+  <div class="view" id="view"><div class="pano" id="pano" style="--ar:${R.ar}">${imgs}${hs}</div>
    <button class="panbtn l" onclick="panBy(1)" aria-label="להסתכל שמאלה">${'‹'}</button><button class="panbtn r" onclick="panBy(-1)" aria-label="להסתכל ימינה">${'›'}</button>
-   <div class="draghint" id="draghint">גררו כדי להסתכל מסביב</div><div class="walkfade" id="walkfade"></div></div>
+   <div class="draghint" id="draghint">${R.loop?'גררו כדי להסתובב בחדר, 360°':'גררו כדי להסתכל מסביב'}</div><div class="walkfade" id="walkfade"></div></div>
   <div class="row" style="justify-content:center;margin-top:12px">${id!=='hall'?`<button class="btn ghost small" onclick="walkTo('hall')">חזרה לאולם</button>`:''}<button class="btn ghost small" onclick="planScreen()">תוכנית הבית</button></div>
  </div>`;
  requestAnimationFrame(()=>{panSetup(id);$('explore')?.classList.add('in')});if(!quiet)SFX.creak();ambStart(id);let hv=0;document.querySelectorAll('button.hs').forEach(b=>b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&Date.now()-hv>250){hv=Date.now();SFX.hover()}}));
  window.scrollTo({top:0,behavior:'smooth'})}
 function panSetup(id){const v=$('view'),p=$('pano');if(!v||!p)return;
- const R=PLACES[id],w=v.clientHeight*R.ar;const W=Math.max(w,v.clientWidth*1.3),H=W/R.ar;p.style.width=W+'px';p.style.height=H+'px';p.style.top=((v.clientHeight-H)/2)+'px';
+ const R=PLACES[id];pan.loop=!!R.loop;
+ if(R.loop){const H=v.clientHeight,P=H*R.ar;pan.P=P;p.style.width=3*P+'px';p.style.height=H+'px';p.style.top='0px'}
+ else{const w=v.clientHeight*R.ar;const W=Math.max(w,v.clientWidth*1.3),H=W/R.ar;p.style.width=W+'px';p.style.height=H+'px';p.style.top=((v.clientHeight-H)/2)+'px'}
  pan.min=Math.min(0,v.clientWidth-p.offsetWidth);pan.max=0;
- /* start looking at whatever the players should click next, else the middle */
- const tgt=R.hs.find((h,i)=>p.children[i+1]?.classList.contains('next'));
- const fx=tgt?tgt.x/100:.5;panTo(v.clientWidth/2-fx*p.offsetWidth,false);
+ /* start looking at whatever the players should click next (in the middle copy of a 360° room), else the middle */
+ const tgt=p.querySelector('.hs.next:not([aria-hidden])')||p.querySelector('.hs.next');
+ const fx=tgt?parseFloat(tgt.style.left)/100:.5;panTo(v.clientWidth/2-fx*p.offsetWidth,false);
  let sx=0,s0=0;
  v.onpointerdown=e=>{if(e.target.closest('.panbtn'))return;pan.drag=true;v._moved=0;sx=e.clientX;s0=pan.x;v.classList.add('grab')};
- v.onpointermove=e=>{if(!pan.drag)return;const dx=e.clientX-sx;v._moved=Math.max(v._moved,Math.abs(dx));if(v._moved>6){if(!v.hasPointerCapture?.(e.pointerId))try{v.setPointerCapture(e.pointerId)}catch(_){}panTo(s0+dx,false);$('draghint')?.classList.add('gone')}};
+ v.onpointermove=e=>{if(!pan.drag)return;const dx=e.clientX-sx;v._moved=Math.max(v._moved,Math.abs(dx));if(v._moved>6){if(!v.hasPointerCapture?.(e.pointerId))try{v.setPointerCapture(e.pointerId)}catch(_){}panTo(s0+dx,false);s0+=pan.x-(s0+dx);$('draghint')?.classList.add('gone')}};
  v.onpointerup=v.onpointercancel=e=>{pan.drag=false;v.classList.remove('grab')};
  if(!v.dataset.cap){v.dataset.cap=1;v.addEventListener('click',e=>{if(v._moved>6){e.stopPropagation();e.preventDefault();v._moved=0}},true)}
  v.onkeydown=e=>{if(e.key==='ArrowLeft')panBy(1);if(e.key==='ArrowRight')panBy(-1)}}
-function panTo(x,smooth){const p=$('pano');if(!p)return;pan.x=Math.max(pan.min,Math.min(pan.max,x));p.style.transition=smooth?'transform .5s ease':'none';p.style.transform=`translateX(${pan.x}px)`;
- $('view')?.classList.toggle('atl',pan.x>=pan.max-1);$('view')?.classList.toggle('atr',pan.x<=pan.min+1)}
+/* in a 360° room x stays in the middle copy (-2P,-P]; a smooth move may leave it for a moment and snaps back after */
+const wrap360=(x,P)=>{while(x>-P)x-=P;while(x<=-2*P)x+=P;return x};
+let panSnapT=null;
+function panTo(x,smooth){const p=$('pano');if(!p)return;
+ if(pan.loop){clearTimeout(panSnapT);pan.x=smooth?Math.max(pan.min,Math.min(pan.max,x)):wrap360(x,pan.P);if(smooth)panSnapT=setTimeout(()=>panTo(pan.x,false),520)}
+ else pan.x=Math.max(pan.min,Math.min(pan.max,x));
+ p.style.transition=smooth?'transform .5s ease':'none';p.style.transform=`translateX(${pan.x}px)`;
+ $('view')?.classList.toggle('atl',!pan.loop&&pan.x>=pan.max-1);$('view')?.classList.toggle('atr',!pan.loop&&pan.x<=pan.min+1)}
 function panBy(dir){const v=$('view');if(!v)return;panTo(pan.x+dir*v.clientWidth*.6,true);$('draghint')?.classList.add('gone')}
 function hsGo(i){const R=PLACES[S.room||'hall'],h=R.hs[i];
  if(h.kind==='go'){if(!roomOpen(h.to)){SFX.locked();toast(ROOM_WHY[h.to]||'הדלת נעולה',true);dediMiss();return}walkTo(h.to,h);return}
@@ -855,7 +874,7 @@ function planScreen(){setCtx('map');drawHud();save();
   </div>
  </div>
  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="mapScreen()">חזרה לסיור בבית</button></div></div>`)}
-addEventListener('resize',()=>{if($('pano'))panSetup(S.room||'hall')});
+addEventListener('resize',()=>{if($('pano'))panSetup(S.room||'hall');if($('hpano'))huntSetup()});
 
 /* ---- riddle door ---- */
 let door=0,hintShown=false;
@@ -960,17 +979,32 @@ function menasheChapter(){setCtx('scene');show(scene('bg_study.jpg',`<span class
  <p class="lead">הטלוויזיה בסלון נדלקת שוב. אסתר חזרה, והפעם היא רוצה לספר לכם על מנשה, צלם המשפחה, שהיה היחיד שתיעד את תהליך המיחזור כולו.</p>
  <div class="row"><button class="btn" onclick="playClip('c7_menashe.mp4','הסוד של מנשה',()=>playClip('c8_bulldozer.mp4','אזעקת הפינוי',photoHunt))">מדליקים את הטלוויזיה</button><button class="btn ghost" onclick="mapScreen()">חזרה לתוכנית הבית</button></div>`))}
 function photoHunt(){setCtx('photo');found=[];
- const hot=PHOTO_SPOTS.map((p,i)=>`<button class="hot" id="ph${i}" style="left:${p[0]}%;top:${p[1]}%" onclick="findPhoto(${i},this)" aria-label="מקום מסתור ${i+1}"><span class="glint" style="animation-delay:${i*.55}s"></span></button>`).join('');
+ /* the hunt happens inside the 360° room: 3 copies of the panorama, each photo appears once per copy */
+ const hot=[0,1,2].map(c=>PHOTO360.map((p,i)=>`<button class="hot ph${i}" style="left:${(c*100+p[0])/3}%;top:${p[1]}%" onclick="findPhoto(${i},this)"${c!==1?' tabindex="-1" aria-hidden="true"':''} aria-label="מקום מסתור ${i+1}"><span class="glint" style="animation-delay:${i*.55}s"></span></button>`).join('')).join('');
+ const imgs=[0,1,2].map(c=>`<img src="assets/room_menashe360.jpg" alt="" draggable="false" style="left:${c*100/3}%;right:auto;width:${100/3+.05}%">`).join('');
  show(`<span class="eyebrow">פרק 4 • מחפשים בחושך</span><h2 class="title">החדר של מנשה</h2>
- <p>הדחפורים כבר בשביל, ומנשה ביקש למצוא את 5 התמונות שלו ולסדר אותן בלוח בסלון. אבל החשמל נפל והחדר חשוך. הזיזו את הפנס עם העכבר או האצבע. כשהאור מתקרב לתמונה מוחבאת מופיע נצנוץ, ולחיצה עליו חושפת את התמונה.</p>
+ <p>הדחפורים כבר בשביל, ומנשה ביקש למצוא את 5 התמונות שלו ולסדר אותן בלוח בסלון. אבל החשמל נפל והחדר חשוך. הזיזו את הפנס עם העכבר או האצבע. כדי להסתובב בחדר, הביאו את הפנס לקצה המסך או לחצו על החיצים. כשהאור מתקרב לתמונה מוחבאת מופיע נצנוץ, ולחיצה עליו חושפת את התמונה.</p>
  <div class="huntbar"><b id="count">נמצאו 0 מתוך 5</b><button class="btn ghost small" onclick="hintGlints()">רמז: איפה מנצנץ (−30 שניות)</button></div>
- <div class="hunt dark-hunt" id="hunt" style="--bg:url('assets/room_menashe.jpg')" onpointermove="beam(event)" onpointerdown="beam(event)">${hot}<div class="dark"></div></div>
- <div class="ftray" id="ftray">${'<div class="fph empty"></div>'.repeat(5)}</div>`)}
+ <div class="hunt dark-hunt loopv" id="hunt" onpointermove="beam(event)" onpointerdown="beam(event)" onpointerleave="hunt360.edge=0"><div class="lp" id="hpano">${imgs}${hot}</div><div class="dark"></div>
+  <button class="panbtn l" onclick="huntTurn(1)" aria-label="להסתובב שמאלה">‹</button><button class="panbtn r" onclick="huntTurn(-1)" aria-label="להסתובב ימינה">›</button></div>
+ <div class="ftray" id="ftray">${'<div class="fph empty"></div>'.repeat(5)}</div>`);
+ requestAnimationFrame(huntSetup)}
+/* the dark 360° room: the flashlight follows the pointer; near the left/right edge the room keeps turning */
+const hunt360={x:0,P:1,edge:0,raf:0,lx:0,ly:0};
+function huntSetup(){const h=$('hunt'),p=$('hpano');if(!h||!p)return;const P=h.clientHeight*7.28;hunt360.P=P;p.style.width=3*P+'px';
+ huntSet(-P-PHOTO360[0][0]/100*P+h.clientWidth*.3);cancelAnimationFrame(hunt360.raf);
+ const step=()=>{if(!$('hunt'))return;if(hunt360.edge&&!modalOpen){huntSet(hunt360.x+hunt360.edge);litCheck()}hunt360.raf=requestAnimationFrame(step)};step()}
+function huntSet(x){const p=$('hpano');if(!p)return;hunt360.x=wrap360(x,hunt360.P);p.style.transform=`translateX(${hunt360.x}px)`}
+function huntTurn(dir){const h=$('hunt');if(!h)return;SFX.steps();const p=$('hpano'),to=hunt360.x+dir*h.clientWidth*.5;p.style.transition='transform .5s ease';p.style.transform=`translateX(${to}px)`;
+ setTimeout(()=>{p.style.transition='none';huntSet(to);litCheck()},520)}
 function beam(e){const h=$('hunt');if(!h)return;const r=h.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- h.style.setProperty('--fx',x+'px');h.style.setProperty('--fy',y+'px');
- for(let i=0;i<5;i++){const b=$('ph'+i);if(!b||b.classList.contains('found'))continue;const br=b.getBoundingClientRect();b.classList.toggle('lit',Math.hypot(br.left+br.width/2-r.left-x,br.top+br.height/2-r.top-y)<195)}}
+ if(e.target.closest&&e.target.closest('.panbtn')){hunt360.edge=0;return}
+ h.style.setProperty('--fx',x+'px');h.style.setProperty('--fy',y+'px');hunt360.lx=x;hunt360.ly=y;
+ const f=x/r.width,z=.13;hunt360.edge=f<z?(z-f)/z*9:f>1-z?-(f-1+z)/z*9:0;litCheck()}
+function litCheck(){const h=$('hunt');if(!h)return;const r=h.getBoundingClientRect();
+ h.querySelectorAll('.hot:not(.found)').forEach(b=>{const br=b.getBoundingClientRect();b.classList.toggle('lit',Math.hypot(br.left+br.width/2-r.left-hunt360.lx,br.top+br.height/2-r.top-hunt360.ly)<195)})}
 function hintGlints(){const h=$('hunt');if(h.classList.contains('showall'))return;useHint();h.classList.add('showall');setTimeout(()=>h.classList.remove('showall'),2600)}
-function findPhoto(i,b){if(found.includes(i))return;found.push(i);SFX.pick();b.classList.add('found');b.classList.remove('lit');b.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`;
+function findPhoto(i,b){if(found.includes(i))return;found.push(i);SFX.pick();document.querySelectorAll('.hot.ph'+i).forEach(x=>{x.classList.add('found');x.classList.remove('lit');x.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`});
  const slots=$('ftray').querySelectorAll('.fph');const s=slots[found.length-1];s.classList.remove('empty');s.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`;
  $('count').textContent=`נמצאו ${found.length} מתוך 5`;addScore(4);
  if(found.length===5){mark('men');SFX.fanfare();setTimeout(()=>modal(`<h2>כל 5 התמונות נמצאו</h2><p>עכשיו צריך לסדר אותן על הלוח בסלון, לפי הסדר של תהליך המיחזור.</p>${dyk('photos')}`,[['רצים לסלון',sortingScreen],['חזרה לתוכנית הבית',mapScreen]]),600)}}
