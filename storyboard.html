@@ -243,7 +243,7 @@ const IMG={
     <div class="row">
       <button class="btn" type="button" id="bcopy">העתקת הסיכום</button>
       <button class="btn line" type="button" id="bdl">הורדה כקובץ</button>
-      <button class="btn line" type="button" id="bmail">פתיחה במייל</button>
+      <button class="btn line" type="button" id="bmail">שליחה במייל</button>
       <span class="msg" id="sumsg" role="status"></span>
     </div>
     <p class="dim">אחרי ההעתקה אפשר להדביק את הסיכום בוואטסאפ או במייל. ההערות נשמרות רק בדפדפן הזה ולא נשלחות לשום מקום עד שלוחצים על אחד הכפתורים.</p>
@@ -398,7 +398,7 @@ const say=m=>{$('sumsg').textContent=m;setTimeout(()=>{if($('sumsg').textContent
 $('bcopy').onclick=async()=>{const t=summary();
  try{await navigator.clipboard.writeText(t);say('הסיכום הועתק')}catch(e){const r=document.createRange();r.selectNodeContents($('sumtext'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');say('הסיכום הועתק')}catch(e2){say('סמנו את הטקסט והעתיקו ידנית')}}};
 $('bdl').onclick=()=>{const b=new Blob(['﻿'+summary()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='הערות_סטוריבורד_הבית_הסודי.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);say('הקובץ ירד')};
-$('bmail').onclick=()=>{let body=summary();if(body.length>1600)body=body.slice(0,1600)+'\n\n(הסיכום ארוך מדי למייל. את השאר כדאי להדביק אחרי לחיצה על "העתקת הסיכום")';location.href='mailto:?subject='+encodeURIComponent('הערות לסטוריבורד הבית הסודי')+'&body='+encodeURIComponent(body)};
+$('bmail').onclick=()=>{let body=summary();if(body.length>1600)body=body.slice(0,1600)+'\n\n(הסיכום ארוך מדי למייל. את השאר כדאי להדביק אחרי לחיצה על "העתקת הסיכום")';location.href='mailto:einats@hrplus.co.il?subject='+encodeURIComponent('הערות לסטוריבורד הבית הסודי')+'&body='+encodeURIComponent(body)};
 $('bclear').onclick=()=>{if(!confirm('למחוק את כל הסימונים וההערות בדף הזה?'))return;R={st:{},note:{},name:'',general:''};try{localStorage.removeItem(KEY)}catch(e){}
  document.querySelectorAll('.sign input').forEach(i=>i.checked=false);document.querySelectorAll('.sign textarea').forEach(t=>t.value='');$('reviewer').value='';$('general').value='';for(let n=1;n<=N;n++)paint(n);update()};
 update();
