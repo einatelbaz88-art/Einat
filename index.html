@@ -462,6 +462,37 @@ footer{border-top-color:rgba(140,111,52,.5)}
 .walkfade{position:absolute;inset:0;z-index:4;background:#050908;opacity:0;pointer-events:none;transition:opacity .6s ease-in}
 .walkfade.on{opacity:1}
 @media(max-width:560px){.hs i{width:40px;height:40px}.hs span{font-size:.82rem;padding:2px 8px}.view{height:clamp(280px,58vh,520px)}}
+
+/* =====================================================================
+   Tamir orange: the brand color of the orange recycling bin becomes the
+   main accent (buttons, ribbons, the next spot to go, the tags).
+   Gold stays on frames, ornaments and titles, so the castle look remains.
+   ===================================================================== */
+:root{--orange:#f58220;--orange-hi:#ffb25c;--orange-lo:#b8550c;--orange-ink:#2a1203}
+/* primary buttons */
+.btn{color:var(--orange-ink);background:linear-gradient(180deg,#ffd9a8 0%,#ffa94d 22%,var(--orange) 58%,var(--orange-lo) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,240,220,.85),inset 0 -2px 0 rgba(90,35,0,.45),0 2px 0 #7a3606,0 10px 26px rgba(0,0,0,.55),0 0 0 1px rgba(255,200,140,.35);text-shadow:0 1px 0 rgba(255,225,190,.55)}
+.btn:hover:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,240,220,.85),inset 0 -2px 0 rgba(90,35,0,.45),0 2px 0 #7a3606,0 12px 30px rgba(0,0,0,.55),0 0 24px rgba(245,130,32,.6)}
+.btn.ghost{color:var(--orange-hi);border-color:var(--orange);box-shadow:inset 0 0 12px rgba(245,130,32,.14)}
+.btn:focus-visible{outline:3px solid var(--orange-hi);outline-offset:3px}
+/* the label above each title becomes an orange ribbon */
+.eyebrow{background:linear-gradient(180deg,#ffb25c,var(--orange) 55%,#d96a12);color:var(--orange-ink)}
+/* an orange line under the top bar */
+.hud::after{background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+.brand{color:var(--orange-hi)}
+/* the next place to go glows orange */
+.hs.next i{border-color:var(--orange);color:#ffe1bf;animation-name:hsPulseO;background:radial-gradient(circle,rgba(245,130,32,.5),rgba(20,34,31,.9))}
+.hs.next span{border-color:var(--orange);color:var(--orange-hi)}
+@keyframes hsPulseO{0%,100%{box-shadow:0 0 0 4px rgba(245,130,32,.3),0 0 18px 4px rgba(245,130,32,.4)}50%{box-shadow:0 0 0 12px rgba(245,130,32,0),0 0 34px 10px rgba(245,130,32,.6)}}
+@media(prefers-reduced-motion:reduce){.hs.next i{box-shadow:0 0 0 5px rgba(245,130,32,.55)}}
+.room.open{border-color:var(--orange)}
+/* tags: orange enamel instead of copper */
+.tag{background:linear-gradient(160deg,#ffcf94,#ff9a3c 35%,var(--orange) 60%,var(--orange-lo));color:var(--orange-ink);box-shadow:inset 0 0 0 3px rgba(255,236,210,.55),inset 0 0 22px rgba(90,35,0,.35);filter:drop-shadow(0 8px 18px rgba(245,130,32,.35))}
+.frag.got{border-color:var(--orange);color:var(--orange-ink);background:linear-gradient(180deg,#ffb25c,var(--orange) 60%,var(--orange-lo))}
+.rules b{color:var(--orange-hi)}
+.chip.score{color:var(--orange-hi)}
+#dock button{color:var(--orange-hi)}
+#dedi img{border-color:var(--orange)}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -733,7 +764,7 @@ function intro(){setCtx('intro');const sv=loadSave();
  <p class="lead">בלב היער העתיק מסתתר בית שבו נשמרו סודות המיחזור במשך מאות שנים. הבית מיועד להריסה, והידע שבו עלול להיעלם לנצח. פרופסור מוסריצ׳י צריך צוות חוקרים שיפרוץ את החדרים הנעולים ויפתח את הכספת לפני שהדחפורים מגיעים.</p>
  <ul class="rules">
   <li><b>השעון רץ</b>יש לכם 40 דקות עד שהדחפורים מגיעים. בזמן הסרטונים השעון עוצר.</li>
-  <li><b>תגי נחושת</b>כל חדר שפורצים נותן תג עם ספרה. ארבע ספרות פותחות את הכספת.</li>
+  <li><b>תגים כתומים</b>כל חדר שפורצים נותן תג בצבע הפח הכתום, ועליו ספרה. ארבע ספרות פותחות את הכספת.</li>
   <li><b>רמזים עולים זמן</b>כל רמז מוריד 30 שניות מהשעון. כלי החוקרים מחכים בפינה למטה.</li>
  </ul>
  <div class="row">
@@ -748,7 +779,7 @@ function esther(){setCtx('scene');
  <p class="lead">על המסך מופיעה אסתר, אחת משומרי המיחזור. היא השאירה לכם הודעה לפני שנים רבות.</p>
  <div class="row"><button class="btn" onclick="playClip('c3_tv.mp4','ההודעה של אסתר',tvDone)">מדליקים את הטלוויזיה</button></div>`))}
 function tvDone(){mark('tv');S.clockOn=true;save();drawHud();mapScreen();
- modal(`<h2>השעון התחיל לרוץ</h2><p>40 דקות עד שהדחפורים מגיעים. בסרגל למעלה תראו את הדחפור מתקרב לבית בכל דקה שעוברת.</p><p style="margin-top:8px">על שלוש הדלתות בקומה העליונה חרוטות חידות, ומאחורי כל דלת מחכה תג נחושת עם ספרה לכספת.</p>`,[['קדימה!']])}
+ modal(`<h2>השעון התחיל לרוץ</h2><p>40 דקות עד שהדחפורים מגיעים. בסרגל למעלה תראו את הדחפור מתקרב לבית בכל דקה שעוברת.</p><p style="margin-top:8px">על שלוש הדלתות בקומה העליונה חרוטות חידות, ומאחורי כל דלת מחכה תג כתום עם ספרה לכספת.</p>`,[['קדימה!']])}
 
 const SPOTS=[
  {id:'d0',name:'דלת 1',sub:'חידה חרוטה על הדלת',solved:'דלת הפלסטיק',img:'bg_room1.jpg',need:['tv'],why:'',go:()=>riddleScreen(0)},
@@ -764,7 +795,7 @@ const avail=s=>s.need.every(has);
 function roomCard(s){const st=has(s.id)?'done':avail(s)?'open':'locked';const lbl={done:'נפרץ',open:'פתוח',locked:'נעול'}[st];const ic={done:ICON.check,open:ICON.open,locked:ICON.lock}[st];
  const sub=has(s.id)&&s.solved?s.solved:s.sub;
  return `<button class="room ${st}" style="--img:url('assets/${s.img}')" onclick="goSpot('${s.id}')" aria-label="${s.name}, ${sub}, ${lbl}"><span class="st">${ic}${lbl}</span><h3>${s.name}</h3><small>${sub}</small></button>`}
-function goSpot(id){const s=spot(id);SFX.pick();if(avail(s)&&!has(id))S.room=TASK_ROOM[id];if(has(id)&&id.startsWith('d')){toast('החדר הזה כבר נפרץ. תג הנחושת שלו אצלכם.');return}
+function goSpot(id){const s=spot(id);SFX.pick();if(avail(s)&&!has(id))S.room=TASK_ROOM[id];if(has(id)&&id.startsWith('d')){toast('החדר הזה כבר נפרץ. התג הכתום שלו אצלכם.');return}
  if(has(id)){toast('כבר סיימתם כאן. המשיכו לחדר הבא');return}
  if(!avail(s)){SFX.bad();toast(s.why||'החדר נעול',true);return}s.go()}
 /* ================= room route: walk through the house from the broadcast ================= */
@@ -853,7 +884,7 @@ function panTo(x,smooth){const p=$('pano');if(!p)return;
 function panBy(dir){const v=$('view');if(!v)return;panTo(pan.x+dir*v.clientWidth*.6,true);$('draghint')?.classList.add('gone')}
 function hsGo(i){const R=PLACES[S.room||'hall'],h=R.hs[i];
  if(h.kind==='go'){if(!roomOpen(h.to)){SFX.locked();toast(ROOM_WHY[h.to]||'הדלת נעולה',true);dediMiss();return}walkTo(h.to,h);return}
- const s=spot(h.spot);if(has(s.id)){SFX.pick();toast(s.id.startsWith('d')?'הדלת הזאת כבר נפרצה. תג הנחושת שלה אצלכם.':'כבר סיימתם כאן. המשיכו בדרך הבאה');return}
+ const s=spot(h.spot);if(has(s.id)){SFX.pick();toast(s.id.startsWith('d')?'הדלת הזאת כבר נפרצה. התג הכתום שלה אצלכם.':'כבר סיימתם כאן. המשיכו בדרך הבאה');return}
  if(!avail(s)){SFX.locked();toast(s.why||'נעול',true);return}
  zoomInto(h,()=>{SFX.pick();s.go()})}
 /* walk: zoom toward the spot that was clicked, fade, then show the next room */
@@ -926,7 +957,7 @@ function pickItem(k,el){const r=ROOMS[door];const m=MAT[k],fb=$('fb');const need
   fb.className='feedback bad';fb.textContent='את ה'+PROD[k][1]+' לא זורקים לפח הכתום. '+ELSEWHERE[m]+'. (−5 שניות)'}}
 function roomSolved(i){const r=ROOMS[i];const bonus=20+roomLeft;addScore(roomPts+bonus);S.bag.push(...roomGot);mark('d'+i);
  if(!S.frags.includes(r.mat))S.frags.push(r.mat);save();drawHud();SFX.fanfare();
- setTimeout(()=>modal(`<h2>החדר נוקה!</h2><p class="dim">+${roomPts+bonus} נקודות (${roomLeft} שניות נשארו)</p><div class="tag">${ICON[r.mat]}<b>${FRAG[r.mat].d}</b></div><p>מתחת לפח מצאתם תג נחושת. ${FRAG[r.mat].why}</p>${dyk(r.mat)}`,
+ setTimeout(()=>modal(`<h2>החדר נוקה!</h2><p class="dim">+${roomPts+bonus} נקודות (${roomLeft} שניות נשארו)</p><div class="tag">${ICON[r.mat]}<b>${FRAG[r.mat].d}</b></div><p>מתחת לפח מצאתם תג כתום. ${FRAG[r.mat].why}</p>${dyk(r.mat)}`,
   /* after the third door, the professor sums up the doors task before the next chapter */
   [allDoors()?['שומרים את התג',()=>playClip('c5_doors_done.mp4','כל הדלתות נפרצו',mapScreen)]:['שומרים את התג וחוזרים לבית',mapScreen]]),500)}
 const allDoors=()=>['d0','d1','d2'].every(has);
@@ -971,7 +1002,7 @@ function reply(i,el){const m=MESSAGES[msg];document.querySelectorAll('.qbtn').fo
 function msgNext(){msg++;if(msg<5){voicemail();return}
  mark('lib');if(!S.frags.includes('phone'))S.frags.push('phone');save();drawHud();
  /* the professor's wrap-up of the voicemail task plays first, then the tag */
- playClip('c7_vm_done.mp4','סיכום המשיבון',()=>{SFX.fanfare();modal(`<h2>כל ההודעות נענו</h2><div class="tag">${ICON.phone}<b>${FRAG.phone.d}</b></div><p>מתחת לשפופרת מוצמד תג נחושת. ${FRAG.phone.why}</p><p class="dim">ובינתיים, הדלת לחדר של מנשה נפתחה.</p>${dyk('phone')}`,[['לחדר של מנשה',menasheChapter],['חזרה לתוכנית הבית',mapScreen]])})}
+ playClip('c7_vm_done.mp4','סיכום המשיבון',()=>{SFX.fanfare();modal(`<h2>כל ההודעות נענו</h2><div class="tag">${ICON.phone}<b>${FRAG.phone.d}</b></div><p>מתחת לשפופרת מוצמד תג כתום. ${FRAG.phone.why}</p><p class="dim">ובינתיים, הדלת לחדר של מנשה נפתחה.</p>${dyk('phone')}`,[['לחדר של מנשה',menasheChapter],['חזרה לתוכנית הבית',mapScreen]])})}
 
 /* ---- Menashe + flashlight photo hunt ---- */
 let found=[];
@@ -1031,7 +1062,7 @@ let dials=[0,0,0,0];
 function safeScreen(){setCtx('safe');dials=[0,0,0,0];
  const d=SAFE_ORDER.map((k,i)=>`<div class="dial"><span class="sym" title="${MATNAME[k]||'המשיבון'}">${ICON[k]}</span><button onclick="dial(${i},1)" aria-label="הגדלה">▲</button><output id="dv${i}">0</output><button onclick="dial(${i},-1)" aria-label="הקטנה">▼</button></div>`).join('');
  show(scene('bg_hall.jpg',`<span class="eyebrow">פרק 6 • עליית הגג</span><h2 class="title">הכספת של שומרי המיחזור</h2>
- <p class="lead">מעל כל גלגל בכספת חרוט סמל. מצאו את תג הנחושת עם אותו סמל, וסובבו את הגלגל לספרה שעל התג. התגים שלכם מחכים בסרגל למעלה.</p>
+ <p class="lead">מעל כל גלגל בכספת חרוט סמל. מצאו את התג הכתום עם אותו סמל, וסובבו את הגלגל לספרה שעל התג. התגים שלכם מחכים בסרגל למעלה.</p>
  <div class="safe" id="safe"><div class="safe-door"><div class="dials">${d}</div><div class="safe-label">ארבעה סמלים, ארבע ספרות</div></div></div>
  <div class="row" style="justify-content:center"><button class="btn" onclick="tryOpen()">מסובבים את הידית</button><button class="btn ghost" onclick="mapScreen()">חזרה לתוכנית הבית</button></div>`))}
 function dial(i,s){dials[i]=(dials[i]+s+10)%10;$('dv'+i).textContent=dials[i];SFX.tick()}
@@ -1102,4 +1133,5 @@ function boot(data){drawMute();
  else{drawHud();intro()}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 </script>
+
 </html>
