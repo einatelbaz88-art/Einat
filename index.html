@@ -793,10 +793,10 @@ function intro(){setCtx('intro');const sv=loadSave();
   <li><b>תגים כתומים</b>כל חדר שפורצים נותן תג בצבע הפח הכתום, ועליו ספרה. ארבע ספרות פותחות את הכספת.</li>
   <li><b>רמזים עולים זמן</b>כל רמז מוריד 30 שניות מהשעון. כלי החוקרים מחכים בפינה למטה.</li>
  </ul>
- <h2 class="modeq">איך משחקים היום?</h2>
- <div class="modes" role="group" aria-label="בחירת אופן המשחק">
-  <button class="mode" onclick="startGame('class')" aria-label="משחקים בכיתה, עם המורה">${ICON_CLASS}<b>בכיתה, עם המורה</b><small>המורה מקרינה את המשחק על מסך גדול, וכל הכיתה פותרת יחד.</small><span class="go">נכנסים לבית</span></button>
-  <button class="mode" onclick="startGame('solo')" aria-label="משחקים לבד, בקצב שלי">${ICON_SOLO}<b>לבד, בקצב שלי</b><small>במחשב, בטאבלט או בטלפון. דדי החתול עוזר כשנתקעים, וההתקדמות נשמרת.</small><span class="go">נכנסים לבית</span></button>
+ <h2 class="modeq">מי יוצא לחקירה היום?</h2>
+ <div class="modes" role="group" aria-label="בחירת סוג החקירה">
+  <button class="mode" onclick="startGame('class')" aria-label="יוצאים למסע עם כל הכיתה">${ICON_CLASS}<b>יוצאים למסע עם כל הכיתה</b><small>כל הכיתה הופכת לצוות חוקרים אחד. המורה מקרינה את הבית על מסך גדול, וכולם מפצחים יחד.</small><span class="go">כל הצוות נכנס</span></button>
+  <button class="mode" onclick="startGame('solo')" aria-label="יוצאים להרפתקה לבד">${ICON_SOLO}<b>יוצאים להרפתקה לבד</b><small>רק אתם, דדי החתול והבית הסודי. בקצב שלכם, במחשב, בטאבלט או בטלפון, וההתקדמות נשמרת.</small><span class="go">נכנסים לבד</span></button>
  </div>
  ${sv?`<div class="row"><button class="btn ghost" onclick="resumeGame()">ממשיכים מאיפה שעצרנו (${fmt(sv.clock)} נותרו)</button></div>`:''}`))}
 function startGame(mode){ac();S=S0();S.mode=mode==='solo'?'solo':'class';clearSave();drawHud();playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))}
