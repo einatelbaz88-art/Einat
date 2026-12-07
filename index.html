@@ -493,6 +493,26 @@ footer{border-top-color:rgba(140,111,52,.5)}
 .chip.score{color:var(--orange-hi)}
 #dock button{color:var(--orange-hi)}
 #dedi img{border-color:var(--orange)}
+
+/* ---- two ways to play: in class with the teacher, or alone ---- */
+.modeq{font-family:var(--f-display);font-weight:400;font-size:1.3rem;color:var(--paper);margin:26px 0 10px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px}
+.mode{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:14px;row-gap:4px;text-align:start;align-items:start;
+  font:inherit;color:var(--txt);cursor:pointer;border-radius:14px;padding:16px 18px;
+  background:linear-gradient(180deg,rgba(24,40,37,.86),rgba(10,17,16,.9));border:1.5px solid rgba(245,130,32,.55);box-shadow:inset 0 1px 0 rgba(255,220,180,.08),0 10px 26px rgba(0,0,0,.45);transition:transform .15s,border-color .15s,box-shadow .15s}
+.mode svg{grid-row:1/4;width:44px;height:44px;color:var(--orange-hi);margin-top:2px}
+.mode b{font-family:var(--f-display);font-weight:400;font-size:1.2rem;color:var(--orange-hi)}
+.mode small{font-size:.92rem;color:var(--dim);line-height:1.45}
+.mode .go{justify-self:start;margin-top:8px;font-weight:800;font-size:.9rem;color:var(--orange-ink);background:linear-gradient(180deg,#ffb25c,var(--orange));border-radius:999px;padding:4px 14px}
+.mode:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:inset 0 1px 0 rgba(255,220,180,.1),0 14px 30px rgba(0,0,0,.5),0 0 22px rgba(245,130,32,.35)}
+.mode:focus-visible{outline:3px solid var(--orange-hi);outline-offset:3px}
+@media(max-width:700px){.modes{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mode{transition:none}.mode:hover{transform:none}}
+.howto{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;text-align:start}
+.howto li{background:rgba(245,130,32,.1);border:1px solid rgba(245,130,32,.35);border-radius:10px;padding:8px 12px;font-size:.95rem;line-height:1.45}
+.howto b{color:var(--orange-hi)}
+.tip{margin-top:12px;text-align:start;font-size:.95rem;background:rgba(245,130,32,.1);border:1px dashed rgba(245,130,32,.5);border-radius:10px;padding:8px 12px}
+.tip b{color:var(--orange-hi)}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -590,7 +610,9 @@ const PHOTO360=[[8,80],[23,46],[44,74],[61,84],[88,62]];
 const TOTAL=40*60, HINT_COST=30;
 
 /* ================= state ================= */
-const S0=()=>({score:0,clock:TOTAL,clockOn:false,ext:0,done:[],bag:[],frags:[],hints:0});
+/* mode: 'class' = a teacher leads the class on one big screen; 'solo' = a student plays alone, at their own pace */
+const S0=()=>({score:0,clock:TOTAL,clockOn:false,ext:0,done:[],bag:[],frags:[],hints:0,mode:'class'});
+const solo=()=>S.mode==='solo';
 let S=S0();
 const KEY='baitsodui-quest-v1';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -752,11 +774,15 @@ function dediHint(prefix){const list=DEDI_HINTS[ctx];if(!list)return;const i=ded
 function dediMiss(){dediMisses++;if(dediMisses>=2&&Date.now()-dediLast>15000){dediMisses=0;dediHint(DEDI_OOPS[Math.floor(Math.random()*DEDI_OOPS.length)])}}
 function dediJoke(){if(Date.now()-dediLast<60000||Math.random()>.55)return;setTimeout(()=>{if(ctx==='map')dediSay(DEDI_JOKES[Math.floor(Math.random()*DEDI_JOKES.length)])},2200)}
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},true));
-/* stuck for 40 seconds with no clicks -> Dedi offers a nudge */
+/* stuck with no clicks -> Dedi offers a nudge (40 s in class, 25 s for a student playing alone, who has no teacher to ask) */
 setInterval(()=>{if(!DEDI_HINTS[ctx]||pausedV||modalOpen||document.hidden)return;
- if(Date.now()-lastAct>40000&&Date.now()-dediLast>45000){lastAct=Date.now();dediHint()}},3000);
+ const idle=solo()?25000:40000;
+ if(Date.now()-lastAct>idle&&Date.now()-dediLast>idle+5000){lastAct=Date.now();dediHint()}},3000);
 
 /* ================= screens ================= */
+/* icons for the two ways to play */
+const ICON_CLASS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="11" rx="1.5"/><path d="M12 14v3"/><circle cx="6" cy="19.5" r="1.5"/><circle cx="12" cy="19.5" r="1.5"/><circle cx="18" cy="19.5" r="1.5"/></svg>';
+const ICON_SOLO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><circle cx="12" cy="9" r="2.3"/><path d="M8.8 14.5c.6-1.7 1.8-2.5 3.2-2.5s2.6.8 3.2 2.5"/></svg>';
 function intro(){setCtx('intro');const sv=loadSave();
  show(scene('bg_forest.jpg',`
  <span class="eyebrow">חדר בריחה • 6 פרקים • 40 דקות</span>
@@ -767,11 +793,13 @@ function intro(){setCtx('intro');const sv=loadSave();
   <li><b>תגים כתומים</b>כל חדר שפורצים נותן תג בצבע הפח הכתום, ועליו ספרה. ארבע ספרות פותחות את הכספת.</li>
   <li><b>רמזים עולים זמן</b>כל רמז מוריד 30 שניות מהשעון. כלי החוקרים מחכים בפינה למטה.</li>
  </ul>
- <div class="row">
-  <button class="btn" onclick="startGame()">נכנסים לבית</button>
-  ${sv?`<button class="btn ghost" onclick="resumeGame()">ממשיכים מאיפה שעצרנו (${fmt(sv.clock)} נותרו)</button>`:''}
- </div>`))}
-function startGame(){ac();S=S0();clearSave();drawHud();playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))}
+ <h2 class="modeq">איך משחקים היום?</h2>
+ <div class="modes" role="group" aria-label="בחירת אופן המשחק">
+  <button class="mode" onclick="startGame('class')" aria-label="משחקים בכיתה, עם המורה">${ICON_CLASS}<b>בכיתה, עם המורה</b><small>המורה מקרינה את המשחק על מסך גדול, וכל הכיתה פותרת יחד.</small><span class="go">נכנסים לבית</span></button>
+  <button class="mode" onclick="startGame('solo')" aria-label="משחקים לבד, בקצב שלי">${ICON_SOLO}<b>לבד, בקצב שלי</b><small>במחשב, בטאבלט או בטלפון. דדי החתול עוזר כשנתקעים, וההתקדמות נשמרת.</small><span class="go">נכנסים לבית</span></button>
+ </div>
+ ${sv?`<div class="row"><button class="btn ghost" onclick="resumeGame()">ממשיכים מאיפה שעצרנו (${fmt(sv.clock)} נותרו)</button></div>`:''}`))}
+function startGame(mode){ac();S=S0();S.mode=mode==='solo'?'solo':'class';clearSave();drawHud();playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))}
 function resumeGame(){ac();const sv=loadSave();if(sv){S=Object.assign(S0(),sv);S.clockOn=true}drawHud();mapScreen()}
 
 function esther(){setCtx('scene');
@@ -779,7 +807,16 @@ function esther(){setCtx('scene');
  <p class="lead">על המסך מופיעה אסתר, אחת משומרי המיחזור. היא השאירה לכם הודעה לפני שנים רבות.</p>
  <div class="row"><button class="btn" onclick="playClip('c3_tv.mp4','ההודעה של אסתר',tvDone)">מדליקים את הטלוויזיה</button></div>`))}
 function tvDone(){mark('tv');S.clockOn=true;save();drawHud();mapScreen();
- modal(`<h2>השעון התחיל לרוץ</h2><p>40 דקות עד שהדחפורים מגיעים. בסרגל למעלה תראו את הדחפור מתקרב לבית בכל דקה שעוברת.</p><p style="margin-top:8px">על שלוש הדלתות בקומה העליונה חרוטות חידות, ומאחורי כל דלת מחכה תג כתום עם ספרה לכספת.</p>`,[['קדימה!']])}
+ modal(`<h2>השעון התחיל לרוץ</h2><p>40 דקות עד שהדחפורים מגיעים. בסרגל למעלה תראו את הדחפור מתקרב לבית בכל דקה שעוברת.</p><p style="margin-top:8px">על שלוש הדלתות בקומה העליונה חרוטות חידות, ומאחורי כל דלת מחכה תג כתום עם ספרה לכספת.</p>${solo()?SOLO_HOWTO:CLASS_TIP}`,[['קדימה!']])}
+/* how to play, for a student on their own (shown once, when the clock starts) */
+const SOLO_HOWTO=`<ul class="howto">
+ <li><b>מסתכלים מסביב:</b> גוררים את התמונה, או לוחצים על החצים בצדדים.</li>
+ <li><b>הולכים הלאה:</b> הנקודה הכתומה הזוהרת מראה לאן ממשיכים.</li>
+ <li><b>נתקעתם?</b> דדי החתול יקפוץ עם רמז, וכלי החוקרים מחכים בפינה למטה.</li>
+ <li><b>צריכים הפסקה?</b> אפשר לסגור את הדף בכל רגע. כשחוזרים, לוחצים "ממשיכים מאיפה שעצרנו".</li>
+</ul>`;
+/* a short tip for the teacher leading the class */
+const CLASS_TIP=`<p class="tip"><b>טיפ למורה:</b> כדאי לתת לתלמידים להציע תשובות ולהצביע לפני כל לחיצה. "תוכנית הבית" מאפשרת לקפוץ ישר לכל חדר שכבר נפתח.</p>`;
 
 const SPOTS=[
  {id:'d0',name:'דלת 1',sub:'חידה חרוטה על הדלת',solved:'דלת הפלסטיק',img:'bg_room1.jpg',need:['tv'],why:'',go:()=>riddleScreen(0)},
@@ -1075,7 +1112,7 @@ function stars(){let n=S.clock>=15*60?3:S.clock>=5*60?2:1;if(S.ext)n=Math.min(n,
 function finale(){setCtx('end');confetti();SFX.fanfare();const n=stars();const date=new Date().toLocaleDateString('he-IL');
  show(scene('bg_outside.jpg',`<span class="eyebrow">פרק 6 • יצאתם מהבית</span><h1 class="stamp" style="font-size:clamp(2rem,6vw,3.4rem)">סודות המיחזור ניצלו</h1>
  <p class="lead"><b>הסוד הגדול ביותר:</b> אם בבית לא נפריד את הפסולת ונזרוק לפחי המיחזור, תהליך המיחזור לא יוכל להתקיים. הידע כבר לא אבוד, ועכשיו גם אתם שגרירי מיחזור.</p>
- <div class="ansrow" style="justify-content:flex-start"><input id="certname" type="text" placeholder="השם שלכם לתעודה" autocomplete="off" aria-label="השם לתעודה" oninput="$('cn').textContent=this.value"></div>
+ <div class="ansrow" style="justify-content:flex-start"><input id="certname" type="text" placeholder="${solo()?'השם שלך לתעודה':'שם הכיתה לתעודה'}" autocomplete="off" aria-label="השם לתעודה" oninput="$('cn').textContent=this.value"></div>
  <div class="cert"><h3>תעודת שגריר מיחזור</h3><p>מוענקת בזאת ל</p><div class="nm" id="cn"></div>
   <p>על פריצת הבית הסודי והצלת סודות שומרי המיחזור</p>
   <div class="stars">${[0,1,2].map(i=>ICON.star(i<n?'#d6aa4f':'#cbb991')).join('')}</div>
