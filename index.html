@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
-<title>הבית הסודי של שומרי המיחזור</title>
+<title>הבית הסודי של שומרי המיחזור</title><title>הבית הסודי של שומרי המיחזור</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -511,6 +511,12 @@ footer{border-top-color:rgba(140,111,52,.5)}
 .howto{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;text-align:start}
 .howto li{background:rgba(245,130,32,.1);border:1px solid rgba(245,130,32,.35);border-radius:10px;padding:8px 12px;font-size:.95rem;line-height:1.45}
 .howto b{color:var(--orange-hi)}
+.teach{text-align:start}
+.teach .eyebrow{display:inline-block;margin-bottom:6px}
+.teach ol{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:8px;font-size:1.02rem;line-height:1.5}
+.teach ol li::marker{color:var(--orange-hi);font-weight:800}
+.endteach{margin-top:20px;background:rgba(0,0,0,.28);border:1px solid rgba(245,130,32,.45);border-radius:14px;padding:14px 18px}
+.guidelink{display:block;text-align:center;margin-top:12px;color:var(--orange-hi);font-weight:700}
 .tip{margin-top:12px;text-align:start;font-size:.95rem;background:rgba(245,130,32,.1);border:1px dashed rgba(245,130,32,.5);border-radius:10px;padding:8px 12px}
 .tip b{color:var(--orange-hi)}
 
@@ -867,6 +873,7 @@ function intro(){setCtx('intro');const sv=loadSave();
   <button class="mode" onclick="startGame('class')" aria-label="יוצאים למסע עם כל הכיתה">${ICON_CLASS}<b>יוצאים למסע עם כל הכיתה</b><small>כל הכיתה הופכת לצוות חוקרים אחד. המורה מקרינה את הבית על מסך גדול, וכולם מפצחים יחד.</small><span class="go">כל הצוות נכנס</span></button>
   <button class="mode" onclick="startGame('solo')" aria-label="יוצאים להרפתקה לבד">${ICON_SOLO}<b>יוצאים להרפתקה לבד</b><small>רק אתם, דדי החתול והבית הסודי. בקצב שלכם, במחשב, בטאבלט או בטלפון, וההתקדמות נשמרת.</small><span class="go">נכנסים לבד</span></button>
  </div>
+ <a class="guidelink" href="teacher.html" target="_blank" rel="noopener">מורים? מדריך קצר להנחיית המסע עם הכיתה (להדפסה)</a>
  ${sv?`<div class="row"><button class="btn ghost" onclick="resumeGame()">ממשיכים מאיפה שעצרנו (${fmt(sv.clock)} נותרו)</button></div>`:''}`))}
 function startGame(mode){ac();S=S0();S.mode=mode==='solo'?'solo':'class';clearSave();drawHud();playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))}
 function resumeGame(){ac();const sv=loadSave();if(sv){S=Object.assign(S0(),sv);S.clockOn=true}drawHud();mapScreen()}
@@ -885,7 +892,27 @@ const SOLO_HOWTO=`<ul class="howto">
  <li><b>צריכים הפסקה?</b> אפשר לסגור את הדף בכל רגע. כשחוזרים, לוחצים "ממשיכים מאיפה שעצרנו".</li>
 </ul>`;
 /* a short tip for the teacher leading the class */
-const CLASS_TIP=`<p class="tip"><b>טיפ למורה:</b> כדאי לתת לתלמידים להציע תשובות ולהצביע לפני כל לחיצה. "תוכנית הבית" מאפשרת לקפוץ ישר לכל חדר שכבר נפתח.</p>`;
+const CLASS_TIP=`<ul class="howto">
+ <li><b>למורה, לפני שיוצאים:</b> שאלו את הכיתה "מה זורקים אצלכם בבית לפח הכתום?", ושמרו את התשובות על הלוח. בסוף המסע תחזרו אליהן.</li>
+ <li><b>בכל משימה:</b> כדאי לתת לתלמידים להציע תשובות ולהצביע לפני כל לחיצה. אפשר להעביר את העכבר בין תלמידים.</li>
+ <li><b>רגע למורה:</b> אחרי כל פרק יופיעו שאלות קצרות לדיון. השעון עוצר כל עוד ההודעה פתוחה, כך שיש זמן לשיחה.</li>
+ <li><b>תוכנית הבית</b> מאפשרת לקפוץ ישר לכל חדר שכבר נפתח, למשל אם ממשיכים בשיעור אחר.</li>
+</ul>`;
+/* class mode: a short stop for the teacher after a chapter, with questions to discuss (the clock is paused while a modal is open) */
+const TEACH={
+ doors:{after:'שלוש הדלתות',qs:['אילו אריזות מהבית שלכם הולכות לפח הכתום? ואילו לא?','לאן הולכים בקבוק זכוכית, עיתון ושאריות אוכל?'],tip:'בקשו משלושה תלמידים דוגמה אחת מהמטבח בבית, כל אחד מחומר אחר: פלסטיק, מתכת וקרטון משקה.'},
+ phone:{after:'המשיבון',qs:['פלסטיק נשאר באדמה עד 500 שנה. מה זה אומר על בקבוק שנזרק היום?','איזו הודעה במשיבון הפתיעה אתכם הכי הרבה, ולמה?'],tip:'חזרו יחד לשאלת המחשבון: 2026 ועוד 500. איך ייראה העולם בשנה הזאת אם לא נמחזר?'},
+ salon:{after:'הלוח בסלון',qs:['ספרו במילים שלכם את הדרך של אריזה: מהפח הכתום ועד מוצר חדש.','מה יקרה לכל התהליך אם בבית לא מפרידים את הפסולת?'],tip:'כל תלמיד מספר שלב אחד, לפי הסדר על הלוח. זו גם הכנה טובה לכספת.'}
+};
+function teach(k,then){const go=()=>{if(then)then()};S.tips=S.tips||[];
+ if(solo()||!TEACH[k]||S.tips.includes('t_'+k)){go();return}S.tips.push('t_'+k);save();const t=TEACH[k];
+ modal(`<div class="teach"><span class="eyebrow">רגע למורה • אחרי ${t.after}</span><h2>עוצרים לשיחה קצרה</h2><ol>${t.qs.map(q=>`<li>${q}</li>`).join('')}</ol><p class="tip"><b>הצעה:</b> ${t.tip}</p><p class="dim" style="font-size:.85rem;margin-top:8px">השעון עצור עד שתמשיכו.</p></div>`,[['ממשיכים במסע',go]])}
+/* the closing talk for the teacher, on the last screen (class mode only) */
+const TEACH_END=`<div class="teach endteach"><span class="eyebrow">רגע למורה • שיחת סיכום</span><ol>
+ <li>חזרו לתשובות מתחילת השיעור: מה הייתם מתקנים היום?</li>
+ <li>מה הדבר האחד שתעשו אחרת בבית כבר מהערב?</li>
+ <li>למי תספרו את סודות המיחזור, ואיך תסבירו לו?</li></ol>
+ <p class="tip"><b>משימת בית:</b> כל תלמיד מצלם או מצייר אריזה אחת מהבית שהלכה לפח הכתום, ומביא לשיעור הבא.</p></div>`;
 
 const SPOTS=[
  {id:'d0',name:'דלת 1',sub:'חידה חרוטה על הדלת',solved:'דלת הפלסטיק',img:'bg_room1.jpg',need:['tv'],why:'',go:()=>riddleScreen(0)},
@@ -1067,7 +1094,7 @@ function roomSolved(i){const r=ROOMS[i];const bonus=20+roomLeft;addScore(roomPts
  setTimeout(()=>SFX.clink(),420);
  setTimeout(()=>modal(`<h2>החדר נוקה!</h2><p class="dim">+${roomPts+bonus} נקודות (${roomLeft} שניות נשארו)</p><div class="tag">${ICON[r.mat]}<b>${FRAG[r.mat].d}</b></div><p>מתחת לפח מצאתם תג כתום. ${FRAG[r.mat].why}</p>${dyk(r.mat)}`,
   /* after the third door, the professor sums up the doors task before the next chapter */
-  [allDoors()?['שומרים את התג',()=>playClip('c5_doors_done.mp4','כל הדלתות נפרצו',mapScreen)]:['שומרים את התג וחוזרים לבית',mapScreen]]),500)}
+  [allDoors()?['שומרים את התג',()=>playClip('c5_doors_done.mp4','כל הדלתות נפרצו',()=>teach('doors',mapScreen))]:['שומרים את התג וחוזרים לבית',mapScreen]]),500)}
 const allDoors=()=>['d0','d1','d2'].every(has);
 function roomTimeout(){SFX.bad();addScore(-5);
  show(scene('bg_door.jpg',`<span class="eyebrow">הדלת נטרקה</span><h2 class="title">הדלת נסגרה לפני שהספקתם</h2>
@@ -1114,7 +1141,7 @@ function msgNext(){msg++;if(msg<5){voicemail();return}
  mark('lib');if(!S.frags.includes('phone'))S.frags.push('phone');save();drawHud();
  addClue('tag_phone',`${ICON.phone}<span><b>תג המשיבון = ${FRAG.phone.d}</b> ${FRAG.phone.why}</span>`);
  /* the professor's wrap-up of the voicemail task plays first, then the tag */
- playClip('c7_vm_done.mp4','סיכום המשיבון',()=>{SFX.fanfare();setTimeout(()=>SFX.clink(),420);modal(`<h2>כל ההודעות נענו</h2><div class="tag">${ICON.phone}<b>${FRAG.phone.d}</b></div><p>מתחת לשפופרת מוצמד תג כתום. ${FRAG.phone.why}</p><p class="dim">ובינתיים, הדלת לחדר של מנשה נפתחה.</p>${dyk('phone')}`,[['לחדר של מנשה',menasheChapter],['חזרה לתוכנית הבית',mapScreen]])})}
+ playClip('c7_vm_done.mp4','סיכום המשיבון',()=>{SFX.fanfare();setTimeout(()=>SFX.clink(),420);modal(`<h2>כל ההודעות נענו</h2><div class="tag">${ICON.phone}<b>${FRAG.phone.d}</b></div><p>מתחת לשפופרת מוצמד תג כתום. ${FRAG.phone.why}</p><p class="dim">ובינתיים, הדלת לחדר של מנשה נפתחה.</p>${dyk('phone')}`,[['לחדר של מנשה',()=>teach('phone',menasheChapter)],['חזרה לתוכנית הבית',()=>teach('phone',mapScreen)]])})}
 
 /* ---- Menashe + flashlight photo hunt ---- */
 let found=[];
@@ -1168,7 +1195,7 @@ function slotGo(i){const sl=$('slot'+i);if(sl.classList.contains('done'))return;
  if(selP===null){toast('קודם בחרו תמונה מלמטה');return}
  if(selP===i){SFX.ok();$('slotph'+i).innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`;$('slotnm'+i).textContent=STAGES[i][0];
   $('pc'+i).classList.add('done');sl.classList.add('done');selP=null;placed++;addScore(6);document.querySelectorAll('.slot').forEach(s=>s.classList.remove('target'));
-  if(placed===5){addScore(15);mark('salon');SFX.fanfare();setTimeout(()=>modal(`<h2>התהליך שוחזר!</h2><p>כשהתמונה האחרונה ננעצה בלוח, נשמעה נקישה מעליית הגג. משהו שם נפתח.</p>${dyk('salon')}`,[['עולים לעליית הגג',safeScreen],['חזרה לתוכנית הבית',mapScreen]]),600)}}
+  if(placed===5){addScore(15);mark('salon');SFX.fanfare();setTimeout(()=>modal(`<h2>התהליך שוחזר!</h2><p>כשהתמונה האחרונה ננעצה בלוח, נשמעה נקישה מעליית הגג. משהו שם נפתח.</p>${dyk('salon')}`,[['עולים לעליית הגג',()=>teach('salon',safeScreen)],['חזרה לתוכנית הבית',()=>teach('salon',mapScreen)]]),600)}}
  else{SFX.bad();addScore(-2);dediMiss();sl.classList.add('bad');setTimeout(()=>sl.classList.remove('bad'),450);toast('התמונה הזאת לא שייכת לשלב '+(i+1)+'. חשבו מה קורה קודם',true)}}
 
 /* ---- attic safe ---- */
@@ -1211,6 +1238,7 @@ function credits(){setCtx('end');clearSave();confetti();show(scene('bg_forest.jp
   <li><b>תהליך המיחזור</b>${STAGES.map(s=>s[0]).join(' ← ')}.</li>
   <li><b>המשימה שלכם מהיום</b>להפריד בבית, ולספר את הסודות לפחות לשלושה אנשים.</li>
  </ul>
+ ${solo()?'':TEACH_END}
  <div class="statrow" style="margin-top:20px"><div><b>${S.score}</b>נקודות</div><div><b>${fmt(S.clock)}</b>זמן שנשאר</div><div><b>${S.bag.length}</b>אריזות שנאספו</div><div><b>${S.hints}</b>רמזים</div></div>
  <div class="row" style="margin-top:20px"><button class="btn" onclick="S=S0();drawHud();intro()">משחק חדש</button></div>`))}
 
