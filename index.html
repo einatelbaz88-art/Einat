@@ -513,6 +513,34 @@ footer{border-top-color:rgba(140,111,52,.5)}
 .howto b{color:var(--orange-hi)}
 .tip{margin-top:12px;text-align:start;font-size:.95rem;background:rgba(245,130,32,.1);border:1px dashed rgba(245,130,32,.5);border-radius:10px;padding:8px 12px}
 .tip b{color:var(--orange-hi)}
+
+/* ---- the investigator tools inside the tasks ---- */
+/* a tool Dedi just pointed out glows until it is opened */
+#dock button{position:relative}
+#dock button.cue{border-color:var(--orange);color:#ffe1bf;animation:hsPulseO 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#dock button.cue{animation:none;box-shadow:0 0 0 4px rgba(245,130,32,.55)}}
+#dock .badge{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;border-radius:999px;background:var(--orange);color:var(--orange-ink);font:800 .72rem/20px var(--f-body);text-align:center;padding:0 5px;box-shadow:0 0 0 2px #0b1211}
+/* notebook: clues written down by themselves, then the players' own notes */
+.cluehead{display:block;font-weight:800;font-size:.8rem;color:var(--orange-hi);margin:6px 0 6px}
+.clues{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+.clues li{display:flex;gap:8px;align-items:flex-start;background:rgba(245,130,32,.1);border:1px solid rgba(245,130,32,.3);border-radius:8px;padding:6px 8px;font-size:.84rem;line-height:1.4}
+.clues li svg{flex:none;width:18px;height:18px;color:var(--orange-hi);margin-top:1px}
+.clues li b{color:var(--paper)}
+.cluenone{font-size:.84rem;margin:0 0 6px}
+/* calculator cue inside the voicemail question */
+.toolcue{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:inherit;font-weight:700;font-size:.92rem;color:var(--orange-hi);background:rgba(245,130,32,.1);border:1px dashed var(--orange);border-radius:999px;padding:6px 14px;cursor:pointer}
+.toolcue svg{width:20px;height:20px}
+.toolcue:hover{background:rgba(245,130,32,.2)}
+.toolcue:focus-visible{outline:3px solid var(--orange-hi);outline-offset:2px}
+/* Menashe's dark room: pitch black until the flashlight from the tool dock is switched on */
+.dark-hunt.off{cursor:default}
+.dark-hunt.off .dark{background:rgba(3,3,2,.975)}
+.dark-hunt.off .hot{visibility:hidden}
+.darkmsg{position:absolute;inset:0;z-index:4;display:none;place-content:center;justify-items:center;gap:10px;text-align:center;padding:20px;pointer-events:none}
+.dark-hunt.off .darkmsg{display:grid}
+.darkmsg svg{width:46px;height:46px;color:var(--orange-hi);filter:drop-shadow(0 0 12px rgba(245,130,32,.6))}
+.darkmsg p{margin:0;color:var(--paper);font-weight:700;line-height:1.5;text-shadow:0 2px 8px #000}
+.darkmsg .btn{pointer-events:auto}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -597,7 +625,7 @@ const DYK={
 const dyk=k=>`<div class="dyk" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><div><b>הידעתם?</b><p>${DYK[k]}</p></div></div>`;
 const SAFE_ORDER=['carton','plastic','phone','metal'];
 const MESSAGES=[
- {from:'מיאל סולטן, תלמידה',audio:'m1_hatif.mp3',q:'יש לי שקית חטיף משנת 2026. מתי היא תתכלה אם היא לא תמוחזר?',opts:['בשנת 2126','בשנת 2526','בשנת 2027','בשנת 3026'],correct:1,why:'פלסטיק נשאר באדמה עד 500 שנה: 2026 ועוד 500 יוצא 2526.',journal:'זמני התכלות באדמה: קליפת פרי, שבועות עד חודשים. נייר וקרטון, חודשים עד שנה. קופסת שימורים, עשרות שנים. זכוכית, מאות עד אלפי שנים. פלסטיק, עד 500 שנה.'},
+ {from:'מיאל סולטן, תלמידה',audio:'m1_hatif.mp3',q:'יש לי שקית חטיף משנת 2026. מתי היא תתכלה אם היא לא תמוחזר?',opts:['בשנת 2126','בשנת 2526','בשנת 2027','בשנת 3026'],correct:1,calc:true,why:'פלסטיק נשאר באדמה עד 500 שנה: 2026 ועוד 500 יוצא 2526.',journal:'זמני התכלות באדמה: קליפת פרי, שבועות עד חודשים. נייר וקרטון, חודשים עד שנה. קופסת שימורים, עשרות שנים. זכוכית, מאות עד אלפי שנים. פלסטיק, עד 500 שנה.'},
  {from:'יאיר בן חמו',audio:'m2_teba.mp3',q:'שמעתי שכל האריזות עשויות מחומרים שמקורם במשאבי טבע. מאיזה משאב טבע מיוצר רוב הפלסטיק?',opts:['מחול','ממים','מנפט','מאבן'],correct:2,why:'פלסטיק מיוצר מנפט, משאב טבע מתכלה, ולכן מיחזור כל כך חשוב.',journal:'וואו, גיליתי היום דבר מדהים! הפלסטיק עשוי מחומר שבאמצעותו נוסעים רכבים...'},
  {from:'ים אופק',audio:'m3_glass.mp3',q:'בבית נגמרה לי צנצנת הדבש מזכוכית. לאן צריך להשליך אותה?',opts:['לפח הכתום','לפח הסגול','לפח הירוק','לפח החום'],correct:1,why:'זכוכית מושלכת לפח הסגול, ואפשר למחזר אותה שוב ושוב.',journal:'מה משליכים לפח הסגול: בקבוקי שמן זית, יין ובירה ללא פיקדון, בקבוקי בושם. צנצנות של ריבה, דבש, קפה נמס, רטבים ומזון לתינוקות. כלי הגשה מזכוכית או זכוכית שנשברה.'},
  {from:'דדי החתול',audio:'m4_driver.mp3',q:'מה המצב משפחה? כל היום אני בין הפחים הכתומים. איך אני יודע מתי להגיע לאסוף את הפח הכתום?',opts:['לפי הריח מהפח','חיישן חכם בפח','לוח זמנים שנתי','שיחה מהשכנים'],correct:1,why:'חיישנים בפח מודדים את כמות הפסולת ומתריעים למשאית מתי להגיע, וכך האיסוף חכם ויעיל יותר.',journal:'שמתי לב שב־32 פחים כתומים בארץ, לפני שהפח מתמלא לגמרי הוא כבר "יודע" שמשהו משתנה. כאילו יש בתוכו עין קטנה שמודדת ומדווחת.'},
@@ -611,7 +639,7 @@ const TOTAL=40*60, HINT_COST=30;
 
 /* ================= state ================= */
 /* mode: 'class' = a teacher leads the class on one big screen; 'solo' = a student plays alone, at their own pace */
-const S0=()=>({score:0,clock:TOTAL,clockOn:false,ext:0,done:[],bag:[],frags:[],hints:0,mode:'class'});
+const S0=()=>({score:0,clock:TOTAL,clockOn:false,ext:0,done:[],bag:[],frags:[],hints:0,mode:'class',clues:[],tips:[],newClues:0});
 const solo=()=>S.mode==='solo';
 let S=S0();
 const KEY='baitsodui-quest-v1';
@@ -659,6 +687,44 @@ Object.assign(SFX,{
  /* footsteps on a wooden floor */
  steps(){[0,.26,.52].forEach(t=>{hiss(.09,180,1.2,.28,t,'lowpass');tone(70,.08,'sine',.12,t)})}
 });
+/* ---- Dedi's voice and the tool sounds ---- */
+/* a cat "mee-ow": a buzzy voice shaped by two mouth formants; the mouth opens then closes, the pitch rises then falls, with a little vibrato.
+   p scales the pitch (a small cat sounds higher), d scales the length */
+function catVoice(p,d,vol,t0){const a=ac();if(!a||muted)return;const t=a.currentTime+(t0||0),L=.62*d;
+ const o=a.createOscillator(),o2=a.createOscillator(),vib=a.createOscillator(),vg=a.createGain(),
+  f1=a.createBiquadFilter(),f2=a.createBiquadFilter(),mouth=a.createBiquadFilter(),g=a.createGain(),g2=a.createGain();
+ o.type='sawtooth';o2.type='triangle';
+ [o,o2].forEach((x,i)=>{const k=i?2:1;x.frequency.setValueAtTime(420*p*k,t);x.frequency.linearRampToValueAtTime(720*p*k,t+L*.28);x.frequency.linearRampToValueAtTime(560*p*k,t+L*.7);x.frequency.linearRampToValueAtTime(430*p*k,t+L)});
+ vib.frequency.value=6.5;vg.gain.value=14*p;vib.connect(vg);vg.connect(o.frequency);
+ f1.type='bandpass';f1.Q.value=5;f1.frequency.setValueAtTime(700,t);f1.frequency.linearRampToValueAtTime(1250,t+L*.35);f1.frequency.linearRampToValueAtTime(800,t+L);
+ f2.type='bandpass';f2.Q.value=7;f2.frequency.setValueAtTime(2000,t);f2.frequency.linearRampToValueAtTime(2700,t+L*.35);f2.frequency.linearRampToValueAtTime(1700,t+L);
+ /* "m" -> "ee-ow": the mouth (a lowpass) opens and closes */
+ mouth.type='lowpass';mouth.frequency.setValueAtTime(500,t);mouth.frequency.exponentialRampToValueAtTime(4200,t+L*.3);mouth.frequency.exponentialRampToValueAtTime(900,t+L);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,t+L*.65);g.gain.exponentialRampToValueAtTime(.001,t+L+.05);
+ g2.gain.value=.35;
+ o.connect(mouth);o2.connect(g2).connect(mouth);mouth.connect(f1);mouth.connect(f2);f1.connect(g);f2.connect(g);g.connect(a.destination);
+ [o,o2,vib].forEach(x=>{x.start(t);x.stop(t+L+.1)})}
+Object.assign(SFX,{
+ /* Dedi's meow, a bit different every time */
+ meow(){catVoice(.92+Math.random()*.22,.95+Math.random()*.2,.16)},
+ /* a short friendly "mrrp?" before a tool tip */
+ chirp(){catVoice(1.2,.38,.13);catVoice(1.05,.75,.15,.32)},
+ /* a soft purr: low rumble that pulses ~25 times a second */
+ purr(){const a=ac();if(!a||muted)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),am=a.createGain(),lfo=a.createOscillator(),t=a.currentTime;
+  s.buffer=noiseBuf(a);f.type='lowpass';f.frequency.value=260;lfo.frequency.value=24;lfo.connect(am.gain);am.gain.value=.5;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.2);g.gain.setValueAtTime(.32,t+1);g.gain.linearRampToValueAtTime(0,t+1.4);
+  s.connect(f).connect(am).connect(g).connect(a.destination);s.start(t,Math.random());lfo.start(t);s.stop(t+1.5);lfo.stop(t+1.5)},
+ /* the flashlight switch */
+ click(){hiss(.025,3500,2,.25);tone(1800,.03,'square',.03)},
+ /* a page turning in the notebook */
+ page(){hiss(.18,2600,.7,.12,0,'highpass');hiss(.12,1400,1,.08,.08)},
+ /* a calculator key */
+ key(){tone(2400,.035,'square',.025)},
+ /* a hidden photo appears in the flashlight beam */
+ shimmer(){[1319,1568,1976,2637].forEach((f,i)=>tone(f,.25,'sine',.05,i*.06))},
+ /* an orange tag drops into the hand */
+ clink(){tone(2093,.4,'triangle',.07);tone(3136,.3,'sine',.04,.02);tone(1568,.5,'sine',.04,.05)}
+});
 /* ambience per room: wind/air bed + a room-specific detail. Low volume so it never covers speech. */
 const AMB={
  hall:{air:520,vol:.035,tick:1},
@@ -689,7 +755,7 @@ function drawClock(){const c=$('clock');c.hidden=!S.clockOn&&!has('tv');$('clock
 function drawHud(){
  $('score').textContent=S.score+' נק׳';$('bagn').textContent=S.bag.length;
  $('frags').innerHTML=FRAG_ORDER.map(k=>{const g=S.frags.includes(k);return `<div class="frag ${g?'got':''}" title="${g?'תג '+(MATNAME[k]||'המשיבון'):'תג שעוד לא נמצא'}">${ICON[k]}<b>${g?FRAG[k].d:'?'}</b></div>`}).join('');
- drawClock()}
+ drawClock();drawNoteBadge()}
 let pausedV=false,modalOpen=false;
 setInterval(()=>{if(!S.clockOn||pausedV||modalOpen||document.hidden)return;S.clock--;drawClock();if(S.clock%15===0)save();if(S.clock<=0){S.clock=0;clockOut()}},1000);
 function clockOut(){SFX.bad();modal(`<h2 style="color:var(--danger)">הדחפורים הגיעו לשער!</h2><p>הזמן נגמר, אבל דדי החתול נשכב מול הדחפור הראשון ומעכב את כולם. יש לכם עוד 5 דקות, וזה עולה 20 נקודות.</p>`,[['ממשיכים, מהר!',()=>{S.clock+=300;S.ext++;addScore(-20);save()}]])}
@@ -764,8 +830,8 @@ function dediSay(text,kind){if(pausedV||modalOpen)return;let d=$('dedi');
  if(!d){d=document.createElement('div');d.id='dedi';d.setAttribute('role','status');d.setAttribute('aria-live','polite');
   d.innerHTML='<img src="assets/dedi.jpg" alt="דדי החתול"><div class="bub"><button class="x" aria-label="סגירה">✕</button><b>דדי החתול<small></small></b><p></p></div>';
   document.body.appendChild(d);d.querySelector('.x').onclick=dediHide;d.querySelector('img').onclick=dediHide}
- d.querySelector('small').textContent=kind==='hint'?'רמז חינם':'';d.querySelector('p').textContent=text;
- requestAnimationFrame(()=>d.classList.add('on'));SFX.meow();dediLast=Date.now();
+ d.querySelector('small').textContent=kind==='hint'?'רמז חינם':kind==='tool'?'טיפ לכלי החוקרים':'';d.querySelector('p').textContent=text;
+ requestAnimationFrame(()=>d.classList.add('on'));if(kind==='tool')SFX.chirp();else if(kind==='hint')SFX.meow();else{SFX.purr();SFX.meow()}dediLast=Date.now();
  clearTimeout(dediT);dediT=setTimeout(dediHide,Math.max(7000,text.length*95))}
 function dediHide(){const d=$('dedi');if(d)d.classList.remove('on');clearTimeout(dediT)}
 function dediHint(prefix){const list=DEDI_HINTS[ctx];if(!list)return;const i=dediIdx[ctx]||0;dediIdx[ctx]=i+1;
@@ -780,6 +846,9 @@ setInterval(()=>{if(!DEDI_HINTS[ctx]||pausedV||modalOpen||document.hidden)return
  if(Date.now()-lastAct>idle&&Date.now()-dediLast>idle+5000){lastAct=Date.now();dediHint()}},3000);
 
 /* ================= screens ================= */
+/* tool icons used in task screens */
+const ICON_CALC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="4" rx=".8"/><path d="M8.5 13h1M11.5 13h1M14.5 13h1M8.5 17h1M11.5 17h1M14.5 17h1" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const ICON_FLASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-2 5H9z"/><rect x="9" y="8" width="6" height="13" rx="1.5"/></svg>';
 /* icons for the two ways to play */
 const ICON_CLASS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="11" rx="1.5"/><path d="M12 14v3"/><circle cx="6" cy="19.5" r="1.5"/><circle cx="12" cy="19.5" r="1.5"/><circle cx="18" cy="19.5" r="1.5"/></svg>';
 const ICON_SOLO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><circle cx="12" cy="9" r="2.3"/><path d="M8.8 14.5c.6-1.7 1.8-2.5 3.2-2.5s2.6.8 3.2 2.5"/></svg>';
@@ -872,10 +941,9 @@ function nextStep(from){const g=goalRoom();if(!g||g===from)return null;return fr
 
 let pan={x:0,min:0,max:0,drag:false};
 function mapScreen(){const r=S.room&&PLACES[S.room]?S.room:'hall';roomScreen(r,true)}
-function roomScreen(id,quiet){S.room=id;setCtx('map');dediJoke();drawHud();save();
+function roomScreen(id,quiet){S.room=id;flashOff();setCtx('map');dediJoke();drawHud();save();
  const R=PLACES[id],step=nextStep(id),goal=goalRoom();
- const doors=['d0','d1','d2'].filter(has).length;
- /* a 360° room repeats its panorama 3 times side by side so it can wrap around without a gap */
+ const doors=['d0','d1','d2'].filter(has).length; /* a 360° room repeats its panorama 3 times side by side so it can wrap around without a gap */
  const copies=R.loop?3:1,X=(x,c)=>(c*100+x)/copies;
  const hs=[...Array(copies)].map((_,c)=>R.hs.map((h,i)=>{const dup=c!==(R.loop?1:0)?' tabindex="-1" aria-hidden="true"':'';
   if(h.kind==='go'){const open=roomOpen(h.to),nx=step===h.to;
@@ -994,6 +1062,9 @@ function pickItem(k,el){const r=ROOMS[door];const m=MAT[k],fb=$('fb');const need
   fb.className='feedback bad';fb.textContent='את ה'+PROD[k][1]+' לא זורקים לפח הכתום. '+ELSEWHERE[m]+'. (−5 שניות)'}}
 function roomSolved(i){const r=ROOMS[i];const bonus=20+roomLeft;addScore(roomPts+bonus);S.bag.push(...roomGot);mark('d'+i);
  if(!S.frags.includes(r.mat))S.frags.push(r.mat);save();drawHud();SFX.fanfare();
+ addClue('tag_'+r.mat,`${ICON[r.mat]}<span><b>תג ${MATNAME[r.mat]} = ${FRAG[r.mat].d}</b> ${FRAG[r.mat].why}</span>`);
+ dediTool('note','שימו לב! מעכשיו כל תג שתמצאו נרשם לבד במחברת, בכלי החוקרים שבפינה למטה. היא תעזור לכם מול הכספת.','bNote');
+ setTimeout(()=>SFX.clink(),420);
  setTimeout(()=>modal(`<h2>החדר נוקה!</h2><p class="dim">+${roomPts+bonus} נקודות (${roomLeft} שניות נשארו)</p><div class="tag">${ICON[r.mat]}<b>${FRAG[r.mat].d}</b></div><p>מתחת לפח מצאתם תג כתום. ${FRAG[r.mat].why}</p>${dyk(r.mat)}`,
   /* after the third door, the professor sums up the doors task before the next chapter */
   [allDoors()?['שומרים את התג',()=>playClip('c5_doors_done.mp4','כל הדלתות נפרצו',mapScreen)]:['שומרים את התג וחוזרים לבית',mapScreen]]),500)}
@@ -1020,7 +1091,8 @@ function voicemail(){setCtx('vm');const m=MESSAGES[msg];
   <div class="caller">מתקשר/ת: ${m.from}</div></div>
  <div class="qcard"><div class="q">${m.q}</div>
   <div class="qgrid locked" id="qgrid">${m.opts.map((v,i)=>`<button class="qbtn" disabled onclick="reply(${i},this)">${v}</button>`).join('')}</div>
-  <div class="lockmsg" id="lockmsg">הקשיבו להודעה עד הסוף כדי לענות. אם אי אפשר לשמוע, פתחו את התמליל.</div></div>
+  <div class="lockmsg" id="lockmsg">הקשיבו להודעה עד הסוף כדי לענות. אם אי אפשר לשמוע, פתחו את התמליל.</div>
+  ${m.calc?`<button class="toolcue" onclick="toolToggle('calc')">${ICON_CALC}צריך לחשב? פותחים את המחשבון</button>`:''}</div>
  <details id="trans"><summary>תמליל ההודעה</summary><div class="paper"><p>${m.from}: ${m.q}</p></div></details>
  <details id="journal"><summary>היומן של סבא סמואל (רמז, −30 שניות)</summary><div class="paper"><p>${m.journal}</p></div></details>
  <div class="row" style="justify-content:center"><button class="btn" id="nextq" disabled onclick="msgNext()">${msg===4?'סיום ההאזנה':'ההודעה הבאה'}</button></div>`);
@@ -1030,33 +1102,38 @@ function voicemail(){setCtx('vm');const m=MESSAGES[msg];
  au.addEventListener('ended',unlockAnswers);
  au.addEventListener('error',()=>{toast('ההקלטה לא נטענה. אפשר לקרוא את התמליל',true);unlockAnswers()});
  $('trans').addEventListener('toggle',e=>{if(e.target.open)unlockAnswers()});
- let jUsed=false;$('journal').addEventListener('toggle',e=>{if(e.target.open&&!jUsed){jUsed=true;useHint()}})}
+ let jUsed=false;$('journal').addEventListener('toggle',e=>{if(e.target.open&&!jUsed){jUsed=true;useHint()}});
+ if(m.calc)dediTool('calc','שימו לב! בשאלה הזאת צריך לחשב שנים. תוכלו להשתמש במחשבון שבכלי החוקרים, בפינה למטה.','bCalc')}
 function unlockAnswers(){const g=$('qgrid');if(!g||!g.classList.contains('locked'))return;g.classList.remove('locked');g.querySelectorAll('.qbtn').forEach(b=>b.disabled=false);$('lockmsg').hidden=true}
 function reply(i,el){const m=MESSAGES[msg];document.querySelectorAll('.qbtn').forEach(b=>b.disabled=true);
+ addClue('vm'+msg,`${ICON.phone}<span><b>מהמשיבון:</b> ${m.why}</span>`);
  if(i===m.correct){SFX.ok();el.classList.add('right');addScore(12);toast('תשובה נכונה. '+m.why)}
  else{SFX.bad();dediMiss();el.classList.add('wrong');document.querySelectorAll('.qbtn')[m.correct].classList.add('right');addScore(-2);toast('התשובה הנכונה: '+m.opts[m.correct]+'. '+m.why,true)}
  $('nextq').disabled=false;$('nextq').focus()}
 function msgNext(){msg++;if(msg<5){voicemail();return}
  mark('lib');if(!S.frags.includes('phone'))S.frags.push('phone');save();drawHud();
+ addClue('tag_phone',`${ICON.phone}<span><b>תג המשיבון = ${FRAG.phone.d}</b> ${FRAG.phone.why}</span>`);
  /* the professor's wrap-up of the voicemail task plays first, then the tag */
- playClip('c7_vm_done.mp4','סיכום המשיבון',()=>{SFX.fanfare();modal(`<h2>כל ההודעות נענו</h2><div class="tag">${ICON.phone}<b>${FRAG.phone.d}</b></div><p>מתחת לשפופרת מוצמד תג כתום. ${FRAG.phone.why}</p><p class="dim">ובינתיים, הדלת לחדר של מנשה נפתחה.</p>${dyk('phone')}`,[['לחדר של מנשה',menasheChapter],['חזרה לתוכנית הבית',mapScreen]])})}
+ playClip('c7_vm_done.mp4','סיכום המשיבון',()=>{SFX.fanfare();setTimeout(()=>SFX.clink(),420);modal(`<h2>כל ההודעות נענו</h2><div class="tag">${ICON.phone}<b>${FRAG.phone.d}</b></div><p>מתחת לשפופרת מוצמד תג כתום. ${FRAG.phone.why}</p><p class="dim">ובינתיים, הדלת לחדר של מנשה נפתחה.</p>${dyk('phone')}`,[['לחדר של מנשה',menasheChapter],['חזרה לתוכנית הבית',mapScreen]])})}
 
 /* ---- Menashe + flashlight photo hunt ---- */
 let found=[];
 function menasheChapter(){setCtx('scene');show(scene('bg_study.jpg',`<span class="eyebrow">פרק 4 • החדר של מנשה</span><h2 class="title">צלם המשפחה</h2>
  <p class="lead">הטלוויזיה בסלון נדלקת שוב. אסתר חזרה, והפעם היא רוצה לספר לכם על מנשה, צלם המשפחה, שהיה היחיד שתיעד את תהליך המיחזור כולו.</p>
  <div class="row"><button class="btn" onclick="playClip('c7_menashe.mp4','הסוד של מנשה',()=>playClip('c8_bulldozer.mp4','אזעקת הפינוי',photoHunt))">מדליקים את הטלוויזיה</button><button class="btn ghost" onclick="mapScreen()">חזרה לתוכנית הבית</button></div>`))}
-function photoHunt(){setCtx('photo');found=[];
+function photoHunt(){setCtx('photo');found=[];huntLight=false;$('bFlash').classList.remove('on');
  /* the hunt happens inside the 360° room: 3 copies of the panorama, each photo appears once per copy */
  const hot=[0,1,2].map(c=>PHOTO360.map((p,i)=>`<button class="hot ph${i}" style="left:${(c*100+p[0])/3}%;top:${p[1]}%" onclick="findPhoto(${i},this)"${c!==1?' tabindex="-1" aria-hidden="true"':''} aria-label="מקום מסתור ${i+1}"><span class="glint" style="animation-delay:${i*.55}s"></span></button>`).join('')).join('');
  const imgs=[0,1,2].map(c=>`<img src="assets/room_menashe360.jpg" alt="" draggable="false" style="left:${c*100/3}%;right:auto;width:${100/3+.05}%">`).join('');
  show(`<span class="eyebrow">פרק 4 • מחפשים בחושך</span><h2 class="title">החדר של מנשה</h2>
- <p>הדחפורים כבר בשביל, ומנשה ביקש למצוא את 5 התמונות שלו ולסדר אותן בלוח בסלון. אבל החשמל נפל והחדר חשוך. הזיזו את הפנס עם העכבר או האצבע. כדי להסתובב בחדר, הביאו את הפנס לקצה המסך או לחצו על החיצים. כשהאור מתקרב לתמונה מוחבאת מופיע נצנוץ, ולחיצה עליו חושפת את התמונה.</p>
+ <p>הדחפורים כבר בשביל, ומנשה ביקש למצוא את 5 התמונות שלו ולסדר אותן בלוח בסלון. אבל החשמל נפל והחדר חשוך לגמרי. הדליקו את הפנס מכלי החוקרים, והזיזו אותו עם העכבר או האצבע. כדי להסתובב בחדר, הביאו את הפנס לקצה המסך או לחצו על החיצים. כשהאור מתקרב לתמונה מוחבאת מופיע נצנוץ, ולחיצה עליו חושפת את התמונה.</p>
  <div class="huntbar"><b id="count">נמצאו 0 מתוך 5</b><button class="btn ghost small" onclick="hintGlints()">רמז: איפה מנצנץ (−30 שניות)</button></div>
- <div class="hunt dark-hunt loopv" id="hunt" onpointermove="beam(event)" onpointerdown="beam(event)" onpointerleave="hunt360.edge=0"><div class="lp" id="hpano">${imgs}${hot}</div><div class="dark"></div>
+ <div class="hunt dark-hunt loopv off" id="hunt" onpointermove="beam(event)" onpointerdown="beam(event)" onpointerleave="hunt360.edge=0"><div class="lp" id="hpano">${imgs}${hot}</div><div class="dark"></div>
+  <div class="darkmsg">${ICON_FLASH}<p>חשוך מדי כאן, אי אפשר לראות כלום.<br>הדליקו את הפנס מכלי החוקרים שבפינה למטה.</p><button class="btn small" onclick="flashToggle()">מדליקים את הפנס</button></div>
   <button class="panbtn l" onclick="huntTurn(1)" aria-label="להסתובב שמאלה">‹</button><button class="panbtn r" onclick="huntTurn(-1)" aria-label="להסתובב ימינה">›</button></div>
  <div class="ftray" id="ftray">${'<div class="fph empty"></div>'.repeat(5)}</div>`);
- requestAnimationFrame(huntSetup)}
+ requestAnimationFrame(huntSetup);
+ dediTool('flash','שימו לב! החדר חשוך לגמרי. תוכלו להשתמש בפנס שבכלי החוקרים, בפינה למטה, כדי לגלות את התמונות של מנשה.','bFlash')}
 /* the dark 360° room: the flashlight follows the pointer; near the left/right edge the room keeps turning */
 const hunt360={x:0,P:1,edge:0,raf:0,lx:0,ly:0};
 function huntSetup(){const h=$('hunt'),p=$('hpano');if(!h||!p)return;const P=h.clientHeight*7.28;hunt360.P=P;p.style.width=3*P+'px';
@@ -1065,21 +1142,21 @@ function huntSetup(){const h=$('hunt'),p=$('hpano');if(!h||!p)return;const P=h.c
 function huntSet(x){const p=$('hpano');if(!p)return;hunt360.x=wrap360(x,hunt360.P);p.style.transform=`translateX(${hunt360.x}px)`}
 function huntTurn(dir){const h=$('hunt');if(!h)return;SFX.steps();const p=$('hpano'),to=hunt360.x+dir*h.clientWidth*.5;p.style.transition='transform .5s ease';p.style.transform=`translateX(${to}px)`;
  setTimeout(()=>{p.style.transition='none';huntSet(to);litCheck()},520)}
-function beam(e){const h=$('hunt');if(!h)return;const r=h.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+function beam(e){const h=$('hunt');if(!h)return;if(!huntLight){hunt360.edge=0;return}const r=h.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(e.target.closest&&e.target.closest('.panbtn')){hunt360.edge=0;return}
  h.style.setProperty('--fx',x+'px');h.style.setProperty('--fy',y+'px');hunt360.lx=x;hunt360.ly=y;
  const f=x/r.width,z=.13;hunt360.edge=f<z?(z-f)/z*9:f>1-z?-(f-1+z)/z*9:0;litCheck()}
 function litCheck(){const h=$('hunt');if(!h)return;const r=h.getBoundingClientRect();
  h.querySelectorAll('.hot:not(.found)').forEach(b=>{const br=b.getBoundingClientRect();b.classList.toggle('lit',Math.hypot(br.left+br.width/2-r.left-hunt360.lx,br.top+br.height/2-r.top-hunt360.ly)<195)})}
-function hintGlints(){const h=$('hunt');if(h.classList.contains('showall'))return;useHint();h.classList.add('showall');setTimeout(()=>h.classList.remove('showall'),2600)}
-function findPhoto(i,b){if(found.includes(i))return;found.push(i);SFX.pick();document.querySelectorAll('.hot.ph'+i).forEach(x=>{x.classList.add('found');x.classList.remove('lit');x.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`});
+function hintGlints(){const h=$('hunt');if(!huntLight){toast('קודם מדליקים את הפנס, בכלי החוקרים שבפינה למטה');$('bFlash').classList.add('cue');return}if(h.classList.contains('showall'))return;useHint();h.classList.add('showall');setTimeout(()=>h.classList.remove('showall'),2600)}
+function findPhoto(i,b){if(found.includes(i))return;found.push(i);SFX.shimmer();document.querySelectorAll('.hot.ph'+i).forEach(x=>{x.classList.add('found');x.classList.remove('lit');x.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`});
  const slots=$('ftray').querySelectorAll('.fph');const s=slots[found.length-1];s.classList.remove('empty');s.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`;
  $('count').textContent=`נמצאו ${found.length} מתוך 5`;addScore(4);
  if(found.length===5){mark('men');SFX.fanfare();setTimeout(()=>modal(`<h2>כל 5 התמונות נמצאו</h2><p>עכשיו צריך לסדר אותן על הלוח בסלון, לפי הסדר של תהליך המיחזור.</p>${dyk('photos')}`,[['רצים לסלון',sortingScreen],['חזרה לתוכנית הבית',mapScreen]]),600)}}
 
 /* ---- salon: order the process ---- */
 let selP=null,placed=0;
-function sortingScreen(){setCtx('sort');selP=null;placed=0;const order=shuffle([0,1,2,3,4],99);
+function sortingScreen(){setCtx('sort');flashOff();selP=null;placed=0;const order=shuffle([0,1,2,3,4],99);
  const slots=STAGES.map((s,i)=>`<button class="slot" id="slot${i}" onclick="slotGo(${i})" aria-label="שלב ${i+1}"><span class="n">${i+1}</span><span class="ph" id="slotph${i}">?</span><span class="nm" id="slotnm${i}"></span></button>`).join('');
  const cards=order.map(i=>`<button class="pcard" id="pc${i}" onclick="pickPhoto(${i})"><img src="assets/${STAGES[i][2]}" alt="">${STAGES[i][1]}</button>`).join('');
  show(`<span class="eyebrow">פרק 5 • הלוח בסלון</span><h2 class="title">משחזרים את תהליך המיחזור</h2>
@@ -1096,10 +1173,11 @@ function slotGo(i){const sl=$('slot'+i);if(sl.classList.contains('done'))return;
 
 /* ---- attic safe ---- */
 let dials=[0,0,0,0];
-function safeScreen(){setCtx('safe');dials=[0,0,0,0];
+function safeScreen(){setCtx('safe');dials=[0,0,0,0];flashOff();
+ dediTool('safe','שימו לב! במחברת שבכלי החוקרים רשום איזו ספרה שייכת לכל סמל. פתחו אותה ותתאימו לגלגלים.','bNote');
  const d=SAFE_ORDER.map((k,i)=>`<div class="dial"><span class="sym" title="${MATNAME[k]||'המשיבון'}">${ICON[k]}</span><button onclick="dial(${i},1)" aria-label="הגדלה">▲</button><output id="dv${i}">0</output><button onclick="dial(${i},-1)" aria-label="הקטנה">▼</button></div>`).join('');
  show(scene('bg_hall.jpg',`<span class="eyebrow">פרק 6 • עליית הגג</span><h2 class="title">הכספת של שומרי המיחזור</h2>
- <p class="lead">מעל כל גלגל בכספת חרוט סמל. מצאו את התג הכתום עם אותו סמל, וסובבו את הגלגל לספרה שעל התג. התגים שלכם מחכים בסרגל למעלה.</p>
+ <p class="lead">מעל כל גלגל בכספת חרוט סמל. מצאו את התג הכתום עם אותו סמל, וסובבו את הגלגל לספרה שעל התג. התגים שלכם מחכים בסרגל למעלה, וגם במחברת שבכלי החוקרים.</p>
  <div class="safe" id="safe"><div class="safe-door"><div class="dials">${d}</div><div class="safe-label">ארבעה סמלים, ארבע ספרות</div></div></div>
  <div class="row" style="justify-content:center"><button class="btn" onclick="tryOpen()">מסובבים את הידית</button><button class="btn ghost" onclick="mapScreen()">חזרה לתוכנית הבית</button></div>`))}
 function dial(i,s){dials[i]=(dials[i]+s+10)%10;$('dv'+i).textContent=dials[i];SFX.tick()}
@@ -1141,14 +1219,19 @@ let notes='';try{notes=localStorage.getItem(KEY+'-notes')||''}catch(e){}
 let calc={a:'',op:'',cur:'0',fresh:true},curTool=null;
 function toolToggle(k){const p=$('tpanel');['bNote','bCalc','bagbtn'].forEach(i=>$(i).classList.remove('on'));
  if(curTool===k){curTool=null;p.hidden=true;return}
- curTool=k;p.hidden=false;$({note:'bNote',calc:'bCalc',bag:'bagbtn'}[k]).classList.add('on');
+ curTool=k;p.hidden=false;if(k==='note')SFX.page();else SFX.pick();const bid={note:'bNote',calc:'bCalc',bag:'bagbtn'}[k];$(bid).classList.add('on');$(bid).classList.remove('cue');
  const x=`<button onclick="toolToggle('${k}')" aria-label="סגירה">✕</button>`;
- if(k==='note'){p.innerHTML=`<h4>המחברת שלי ${x}</h4><textarea id="notes" aria-label="מחברת" placeholder="כתבו כאן רשימות, חישובים ורמזים..."></textarea>`;const t=$('notes');t.value=notes;t.oninput=()=>{notes=t.value;try{localStorage.setItem(KEY+'-notes',notes)}catch(e){}}}
+ if(k==='note'){S.newClues=0;save();drawNoteBadge();
+  const cl=S.clues||[];
+  p.innerHTML=`<h4>המחברת שלי ${x}</h4><div class="cluehead">רמזים שאספתם (נרשמים לבד)</div>`+
+   (cl.length?`<ul class="clues">${cl.map(c=>`<li>${c.t}</li>`).join('')}</ul>`:'<p class="dim cluenone">עוד אין רמזים. כל תג שתמצאו ייכתב כאן.</p>')+
+   `<label class="cluehead" for="notes">הרשימות שלי</label><textarea id="notes" placeholder="כתבו כאן רשימות, חישובים ורעיונות..."></textarea>`;
+  const t=$('notes');t.value=notes;t.oninput=()=>{notes=t.value;try{localStorage.setItem(KEY+'-notes',notes)}catch(e){}}}
  else if(k==='bag'){p.innerHTML=`<h4>תיק החקירות ${x}</h4>`+(S.bag.length?`<div class="baggrid">${S.bag.map(b=>`<div><img src="assets/${PROD[b][0]}" alt="">${PROD[b][1]}</div>`).join('')}</div>`:'<p class="dim">עוד אין אריזות בתיק. הן נכנסות לכאן כשמנקים חדר.</p>')}
  else{const keys=['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];p.innerHTML=`<h4>מחשבון ${x}</h4><div class="cdisp" id="cd"></div><div class="cgrid">`+keys.map(q=>`<button onclick="calcKey('${q}')">${q}</button>`).join('')+'</div>';calcShow()}}
 function calcShow(){const e=$('cd');if(e)e.textContent=calc.cur}
 function calcDo(){const a=parseFloat(calc.a),b=parseFloat(calc.cur);if(isNaN(a)||!calc.op)return;const r=calc.op==='+'?a+b:calc.op==='−'?a-b:calc.op==='×'?a*b:(b===0?NaN:a/b);calc.cur=isNaN(r)?'שגיאה':String(Math.round(r*1e9)/1e9)}
-function calcKey(k){if(calc.cur==='שגיאה'&&k!=='C')return;
+function calcKey(k){SFX.key();if(calc.cur==='שגיאה'&&k!=='C')return;
  if(/[0-9]/.test(k)){calc.cur=(calc.fresh||calc.cur==='0')?k:calc.cur+k;calc.fresh=false}
  else if(k==='.'){if(calc.fresh){calc.cur='0.';calc.fresh=false}else if(!calc.cur.includes('.'))calc.cur+='.'}
  else if(k==='C')calc={a:'',op:'',cur:'0',fresh:true};
@@ -1158,7 +1241,29 @@ function calcKey(k){if(calc.cur==='שגיאה'&&k!=='C')return;
  else if(k==='='){calcDo();calc.a='';calc.op='';calc.fresh=true}
  else{if(calc.op&&!calc.fresh)calcDo();calc.a=calc.cur;calc.op=k;calc.fresh=true}
  calcShow()}
-function flashToggle(){const f=$('flash');f.hidden=!f.hidden;$('bFlash').classList.toggle('on',!f.hidden)}
+/* the flashlight: in Menashe's dark room it is the beam that reveals the hidden photos;
+   anywhere else it dims the page around the pointer, just for fun */
+let huntLight=false;
+function flashIsOn(){if($('hunt'))return huntLight;const f=$('flash');return !!f&&!f.hidden}
+function flashToggle(){$('bFlash').classList.remove('cue');SFX.click();
+ const h=$('hunt');
+ if(h){huntLight=!huntLight;h.classList.toggle('off',!huntLight);$('bFlash').classList.toggle('on',huntLight);
+  if(huntLight){dediHide();const r=h.getBoundingClientRect();h.style.setProperty('--fx',r.width/2+'px');h.style.setProperty('--fy',r.height/2+'px');hunt360.lx=r.width/2;hunt360.ly=r.height/2;litCheck()}else hunt360.edge=0;return}
+ const f=$('flash');f.hidden=!f.hidden;$('bFlash').classList.toggle('on',!f.hidden)}
+function flashOff(){huntLight=false;const f=$('flash');if(f&&!f.hidden)f.hidden=true;$('bFlash')?.classList.remove('on')}
+
+/* ---- the tools are part of the tasks ---- */
+/* the notebook writes down every clue by itself; a badge on its button counts the new ones */
+function addClue(key,html){if(!S.clues)S.clues=[];if(S.clues.some(c=>c.k===key))return;S.clues.push({k:key,t:html});S.newClues=(S.newClues||0)+1;save();drawNoteBadge();setTimeout(()=>SFX.page(),900);
+ if(curTool==='note'){curTool=null;toolToggle('note')}}
+function drawNoteBadge(){const b=$('bNote');if(!b)return;let s=b.querySelector('.badge');const n=S.newClues||0;
+ if(!n){s?.remove();b.setAttribute('aria-label','מחברת');return}
+ if(!s){s=document.createElement('span');s.className='badge';b.appendChild(s)}s.textContent=n;b.setAttribute('aria-label',`מחברת, ${n} רמזים חדשים`)}
+/* Dedi points out a tool once, when it is first needed, and the tool's button glows until it is used.
+   He waits for any dialog or video to close first. */
+function dediTool(key,text,btn){if(!S.tips)S.tips=[];if(S.tips.includes(key))return;S.tips.push(key);save();
+ if(btn)$(btn)?.classList.add('cue');let n=0;
+ const t=setInterval(()=>{if(++n>120){clearInterval(t);return}if(pausedV||modalOpen)return;clearInterval(t);setTimeout(()=>{dediLast=0;dediSay(text,'tool')},700)},500)}
 function flashMove(x,y){const f=$('flash');f.style.setProperty('--lx',x+'px');f.style.setProperty('--ly',y+'px')}
 addEventListener('pointermove',e=>flashMove(e.clientX,e.clientY));
 addEventListener('touchstart',e=>{const t=e.touches[0];if(t)flashMove(t.clientX,t.clientY)},{passive:true});
