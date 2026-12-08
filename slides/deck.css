@@ -40,6 +40,18 @@ p{margin:0}
 .notes h2{font-size:1.75rem;margin:2px 0 4px}
 .tag{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 12px;background:var(--gold-soft);color:var(--gold)}
 .tag.c{background:var(--clip-soft);color:var(--clip)}
+.tag.t{background:#f58220;color:#fff;margin-inline-start:6px}
+.fr.teach .shot img{border:3px solid #f58220}
+/* teacher guidance slides */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.tgrid.three{grid-template-columns:repeat(3,1fr);gap:10px}
+.tst{display:grid;grid-template-columns:30px 1fr;gap:10px;border:1px solid var(--line);border-inline-start:5px solid #f58220;border-radius:10px;padding:12px 14px;font-size:1.02rem;line-height:1.42}
+.tgrid.three .tst{font-size:.86rem}
+.tst .tn{width:28px;height:28px;border-radius:50%;background:#f58220;color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.tst h3{font-size:1.05rem;margin:2px 0 4px}
+.tst ul{margin:4px 0 0;padding-inline-start:18px;display:grid;gap:3px}
+.twhen{font-size:.78em;color:var(--dim);font-weight:800}
+.ttip{margin-top:6px;background:#fff1e3;border-radius:6px;padding:4px 8px}
 dl{margin:0;display:grid;gap:8px}
 dt{font-weight:800;font-size:.8rem;color:var(--dim)}
 dd{margin:0;font-size:1.2rem}
