@@ -875,7 +875,20 @@ function intro(){setCtx('intro');const sv=loadSave();
  </div>
  <a class="guidelink" href="teacher.html" target="_blank" rel="noopener">מורים? מדריך קצר להנחיית המסע עם הכיתה (להדפסה)</a>
  ${sv?`<div class="row"><button class="btn ghost" onclick="resumeGame()">ממשיכים מאיפה שעצרנו (${fmt(sv.clock)} נותרו)</button></div>`:''}`))}
-function startGame(mode){ac();S=S0();S.mode=mode==='solo'?'solo':'class';clearSave();drawHud();playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))}
+function startGame(mode){ac();S=S0();S.mode=mode==='solo'?'solo':'class';clearSave();drawHud();if(solo())beginStory();else teacherWelcome()}
+function beginStory(){playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))}
+/* class mode: a welcome page for the teacher before the story starts: what the journey holds and how to lead it */
+function teacherWelcome(){setCtx('intro');
+ show(scene('bg_forest.jpg',`<span class="eyebrow">לפני שיוצאים לדרך • למורה</span>
+ <h1 class="stamp" style="font-size:clamp(1.9rem,5vw,3rem)">ברוכים הבאים לבית הסודי!</h1>
+ <p class="lead">אנחנו שמחים מאוד שהצטרפתם אלינו עם הכיתה. לפניכם הזדמנות ללמידה מהנה וחווייתית: התלמידים הופכים לצוות חוקרים אחד, פותרים יחד חידות ומשימות, ובדרך מגלים איך הפרדה נכונה בבית מאפשרת את תהליך המיחזור.</p>
+ <ul class="rules">
+  <li><b>מה עוברים במסע</b>סרטון פתיחה, שלוש דלתות עם חידות, משיבון סודי, חיפוש בחדר חשוך, לוח תהליך המיחזור, ולבסוף הכספת. כ־40 דקות.</li>
+  <li><b>מה התלמידים לומדים</b>מה זורקים לפח הכתום ולאיזה פח הולך כל דבר אחר, למה חשוב למחזר, ואיך אריזה הופכת למוצר חדש.</li>
+  <li><b>התפקיד שלכם</b>להקריא, לשאול ולתת לכיתה להחליט. אחרי כל פרק יופיע "רגע למורה" עם שאלות לדיון, והשעון יעצור בזמן השיחה.</li>
+ </ul>
+ <p class="dim" style="margin-top:14px">כדאי להקרין על מסך גדול עם רמקולים. דדי החתול יעזור לכיתה כשהיא נתקעת, וכלי החוקרים מחכים בפינה למטה.</p>
+ <div class="row"><button class="btn" onclick="beginStory()">יוצאים לדרך עם הכיתה</button><a class="btn ghost" href="teacher.html" target="_blank" rel="noopener" style="text-decoration:none">המדריך המלא למורה</a></div>`))}
 function resumeGame(){ac();const sv=loadSave();if(sv){S=Object.assign(S0(),sv);S.clockOn=true}drawHud();mapScreen()}
 
 function esther(){setCtx('scene');
