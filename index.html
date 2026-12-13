@@ -547,9 +547,55 @@ footer{border-top-color:rgba(140,111,52,.5)}
 .darkmsg svg{width:46px;height:46px;color:var(--orange-hi);filter:drop-shadow(0 0 12px rgba(245,130,32,.6))}
 .darkmsg p{margin:0;color:var(--paper);font-weight:700;line-height:1.5;text-shadow:0 2px 8px #000}
 .darkmsg .btn{pointer-events:auto}
+
+/* ================= accessibility =================
+   A menu (the "נגישות" button in the top bar) with settings that are saved in the browser:
+   no time pressure, a lit dark room, larger text, high contrast and no animation.
+   Screen readers get live announcements (#sr), headings that take focus on each screen,
+   dialogs that keep focus inside, and labels on every control. */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;top:8px;right:8px;z-index:120;background:var(--orange);color:#1b1206;font-weight:800;padding:10px 16px;border-radius:10px;transform:translateY(-160%);transition:transform .15s}
+.skip:focus{transform:none;outline:3px solid #fff}
+[tabindex="-1"]:focus{outline:none}
+.chip.a11y svg{width:20px;height:20px}
+.a11ylink{display:inline-flex;align-items:center;gap:6px;color:var(--orange-hi);font-weight:700;background:none;border:0;cursor:pointer;font:inherit;text-decoration:underline;padding:4px}
+.a11ylink svg{width:18px;height:18px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:12px}
+.links .guidelink{margin-top:0}
+.apanel .opts{display:grid;gap:8px;margin:14px 0 4px;text-align:start}
+.apanel label{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.apanel label:has(input:checked){border-color:var(--orange);background:rgba(245,130,32,.14)}
+.apanel input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--orange);grid-row:span 2}
+.apanel b{font-size:1rem}
+.apanel small{color:var(--dim);font-size:.88rem;line-height:1.4}
+.apanel .stmt{display:block;margin-top:10px;color:var(--orange-hi);font-weight:700}
+.vpause{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:18px;z-index:3}
+/* large text */
+html.a-big{font-size:20px}
+html.a-big .hs span{font-size:1.05rem}
+/* a lit dark room: no darkness, every hiding spot glints */
+.dark-hunt.alllit{cursor:default}
+.dark-hunt.alllit .dark,.dark-hunt.alllit .darkmsg{display:none}
+.dark-hunt.alllit .hot{visibility:visible;cursor:pointer}
+.dark-hunt.alllit .hot .glint{opacity:1}
+.hot:focus-visible{outline:4px solid var(--orange-hi);outline-offset:4px;border-radius:50%}
+/* high contrast: plain dark backgrounds, white text, clear borders */
+html.a-hc{--txt:#fff;--dim:#e8e8e8;--paper:#fff;--line:#bdbdbd}
+html.a-hc .castlebg,html.a-hc .motes,html.a-hc .fog,html.a-hc::after,html.a-hc::before{display:none}
+html.a-hc .scene::before{filter:grayscale(1) brightness(.35)}
+html.a-hc .scene>.in{background:rgba(0,0,0,.82)}
+html.a-hc .lead,html.a-hc p{text-shadow:none}
+html.a-hc .btn.ghost,html.a-hc .chip,html.a-hc .room,html.a-hc .mode,html.a-hc .hs span{border-color:#fff}
+html.a-hc .hs span{background:#000}
+html.a-hc a{color:#ffd29e}
+/* no animation */
+html.a-still *,html.a-still *::before,html.a-still *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+html.a-still .motes,html.a-still .fog,html.a-still .confetti{display:none}
 </style>
 
 <div id="app" dir="rtl" lang="he">
+<a class="skip" href="#stage" onclick="setTimeout(()=>focusHead(),0)">דילוג לתוכן המשחק</a>
+<div id="sr" class="sr" aria-live="polite" aria-atomic="true"></div>
 <header class="hud"><div class="hud-in">
   <div class="brand"><img src="assets/logo_secret.png" alt=""><span>הבית הסודי</span></div>
   <div class="clock" id="clock" hidden role="timer" aria-label="הזמן עד שהדחפורים מגיעים לבית">
@@ -564,6 +610,7 @@ footer{border-top-color:rgba(140,111,52,.5)}
     <button class="chip" id="bagbtn" onclick="toolToggle('bag')" aria-label="תיק החקירות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bagn">0</span></button>
     <span class="chip score" id="score">0 נק׳</span>
     <button class="chip" id="mutebtn" onclick="toggleMute()" aria-label="צלילים"></button>
+    <button class="chip a11y" id="a11ybtn" onclick="a11yPanel()" aria-label="התאמות נגישות" title="נגישות" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7" r="1.3" fill="currentColor"/><path d="M7 10l5 1 5-1M12 11v4M9.5 19l2.5-4 2.5 4"/></svg></button>
   </div>
 </div></header>
 
@@ -763,18 +810,53 @@ function drawHud(){
  $('frags').innerHTML=FRAG_ORDER.map(k=>{const g=S.frags.includes(k);return `<div class="frag ${g?'got':''}" title="${g?'תג '+(MATNAME[k]||'המשיבון'):'תג שעוד לא נמצא'}">${ICON[k]}<b>${g?FRAG[k].d:'?'}</b></div>`}).join('');
  drawClock();drawNoteBadge()}
 let pausedV=false,modalOpen=false;
-setInterval(()=>{if(!S.clockOn||pausedV||modalOpen||document.hidden)return;S.clock--;drawClock();if(S.clock%15===0)save();if(S.clock<=0){S.clock=0;clockOut()}},1000);
+setInterval(()=>{if(!S.clockOn||pausedV||modalOpen||document.hidden||A.notime)return;S.clock--;drawClock();if(S.clock%15===0)save();if(S.clock<=0){S.clock=0;clockOut()}},1000);
 function clockOut(){SFX.bad();modal(`<h2 style="color:var(--danger)">הדחפורים הגיעו לשער!</h2><p>הזמן נגמר, אבל דדי החתול נשכב מול הדחפור הראשון ומעכב את כולם. יש לכם עוד 5 דקות, וזה עולה 20 נקודות.</p>`,[['ממשיכים, מהר!',()=>{S.clock+=300;S.ext++;addScore(-20);save()}]])}
 
 /* ================= helpers ================= */
 function shuffle(a,seed){let x=seed,r=[...a];for(let i=r.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
 let toastT=null;
 function toast(t,bad){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.className=bad?'bad':'';d.style.animation='none';void d.offsetWidth;d.style.animation='';clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3200)}
-function show(html){ambStop();const m=$('stage');m.classList.remove('enter');void m.offsetWidth;m.innerHTML=html;m.classList.add('enter');window.scrollTo({top:0,behavior:'smooth'})}
+function show(html){ambStop();const m=$('stage');m.classList.remove('enter');void m.offsetWidth;m.innerHTML=html;m.classList.add('enter');window.scrollTo({top:0,behavior:A.still?'auto':'smooth'});
+ /* a screen reader starts reading each new screen from its title */
+ if(!modalOpen&&!$('vscreen'))focusHead()}
+function focusHead(){const h=$('stage').querySelector('h1,h2');if(!h)return;h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+/* polite announcement for screen readers (things that only show as a picture or a sound) */
+function say(t){const r=$('sr');if(!r)return;r.textContent='';setTimeout(()=>{r.textContent=t},60)}
+
+/* ---- accessibility settings, saved in this browser ---- */
+const A_KEY='baitsodui-a11y';
+let A={notime:false,lit:false,big:false,hc:false,still:false};
+try{Object.assign(A,JSON.parse(localStorage.getItem(A_KEY)||'{}'))}catch(e){}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!('stillSet' in A))A.still=true;
+function applyA11y(){const h=document.documentElement;h.classList.toggle('a-big',A.big);h.classList.toggle('a-hc',A.hc);h.classList.toggle('a-still',A.still);
+ const hu=$('hunt');if(hu){hu.classList.toggle('alllit',A.lit);if(A.lit){huntLight=true;hu.classList.remove('off')}}
+ const c=$('clock');if(c)c.classList.toggle('free',A.notime);drawClockLabel()}
+function drawClockLabel(){const s=$('clock')?.querySelector('small');if(s)s.textContent=A.notime?'בלי הגבלת זמן':'הדחפורים מגיעים בעוד'}
+const A_OPTS=[
+ ['notime','בלי לחץ זמן','השעון והדקה בכל דלת לא רצים. אפשר לחשוב ולענות בקצב שלכם.'],
+ ['lit','החדר החשוך מואר','בחדר של מנשה אין חושך ואין צורך בפנס: כל מקומות המסתור מנצנצים.'],
+ ['big','טקסט גדול','כל הכתוב במשחק גדל.'],
+ ['hc','ניגודיות גבוהה','רקע כהה ואחיד וטקסט לבן, בלי תמונות רקע מטושטשות.'],
+ ['still','בלי אנימציות','בלי תנועה, הבהובים וקונפטי.']];
+function a11yPanel(){const back=document.activeElement;
+ modal(`<div class="apanel"><h2 id="mtitle">התאמות נגישות</h2><p class="dim">ההתאמות נשמרות בדפדפן הזה. אפשר לשנות אותן בכל רגע, גם באמצע המשחק.</p>
+ <div class="opts">${A_OPTS.map(([k,t,d])=>`<label><input type="checkbox" data-k="${k}" ${A[k]?'checked':''}><b>${t}</b><small>${d}</small></label>`).join('')}</div>
+ <p class="dim" style="font-size:.88rem">המשחק עובד גם עם מקלדת (Tab, Enter והחצים) ועם קורא מסך. בסרטונים יש כתוביות בעברית.</p>
+ <a class="stmt" href="accessibility.html" target="_blank">הצהרת הנגישות של המשחק</a></div>`,[['סגירה',()=>{back?.focus?.()}]]);
+ document.querySelectorAll('.apanel input').forEach(i=>i.onchange=()=>{A[i.dataset.k]=i.checked;if(i.dataset.k==='still')A.stillSet=1;try{localStorage.setItem(A_KEY,JSON.stringify(A))}catch(e){}applyA11y();
+  say((i.checked?'הופעל: ':'בוטל: ')+A_OPTS.find(o=>o[0]===i.dataset.k)[1])})}
 function scene(bg,inner){return `<section class="scene" style="--bg:url('assets/${bg}')"><div class="in"><div class="orn4" aria-hidden="true"><b></b><b></b><b></b><b></b></div>${inner}</div></section>`}
 /* floating magic dust in the background */
 (function(){const m=document.createElement('div');m.className='motes';m.setAttribute('aria-hidden','true');for(let i=0;i<18;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.setProperty('--dx',(Math.random()*80-40)+'px');const s=2+Math.random()*3;e.style.width=e.style.height=s+'px';m.appendChild(e)}document.body.prepend(m);const f=document.createElement('div');f.className='fog';f.setAttribute('aria-hidden','true');document.body.prepend(f);const c=document.createElement('div');c.className='castlebg';c.setAttribute('aria-hidden','true');document.body.prepend(c)})();
-function modal(html,buttons){modalOpen=true;const d=document.createElement('div');d.className='modal';d.setAttribute('role','dialog');d.innerHTML=`<div class="mbox">${html}<div class="row">${buttons.map((b,i)=>`<button class="btn ${i?'ghost':''}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;document.body.appendChild(d);d.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{d.remove();modalOpen=false;const f=buttons[+b.dataset.i][1];if(f)f()});d.querySelector('button').focus()}
+/* a dialog: focus stays inside it (Tab wraps around), its title is its name, and a screen reader reads it */
+function modal(html,buttons){modalOpen=true;const d=document.createElement('div');d.className='modal';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<div class="mbox">${html}<div class="row">${buttons.map((b,i)=>`<button class="btn ${i?'ghost':''}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;document.body.appendChild(d);
+ const t=d.querySelector('h2');if(t){t.id=t.id||'mt'+Date.now();d.setAttribute('aria-labelledby',t.id)}
+ d.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{d.remove();modalOpen=false;const f=buttons[+b.dataset.i][1];if(f)f();else focusHead()});
+ d.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...d.querySelectorAll('button,input,a[href],textarea,select')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+ (d.querySelector('.apanel input')||d.querySelector('button[data-i]')).focus()}
 function useHint(){S.clock=Math.max(1,S.clock-HINT_COST);S.hints++;drawClock();save()}
 function confetti(){const colors=['#d6aa4f','#f2832a','#ecdcb3','#79b89f'];for(let i=0;i<70;i++){const c=document.createElement('div');c.className='confetti';c.style.right=Math.random()*100+'vw';c.style.background=colors[i%4];c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5400)}}
 
@@ -838,7 +920,7 @@ function dediSay(text,kind){if(pausedV||modalOpen)return;let d=$('dedi');
   document.body.appendChild(d);d.querySelector('.x').onclick=dediHide;d.querySelector('img').onclick=dediHide}
  d.querySelector('small').textContent=kind==='hint'?'רמז חינם':kind==='tool'?'טיפ לכלי החוקרים':'';d.querySelector('p').textContent=text;
  requestAnimationFrame(()=>d.classList.add('on'));if(kind==='tool')SFX.chirp();else if(kind==='hint')SFX.meow();else{SFX.purr();SFX.meow()}dediLast=Date.now();
- clearTimeout(dediT);dediT=setTimeout(dediHide,Math.max(7000,text.length*95))}
+ clearTimeout(dediT);dediT=setTimeout(dediHide,Math.max(A.notime?20000:7000,text.length*(A.notime?200:95)))}
 function dediHide(){const d=$('dedi');if(d)d.classList.remove('on');clearTimeout(dediT)}
 function dediHint(prefix){const list=DEDI_HINTS[ctx];if(!list)return;const i=dediIdx[ctx]||0;dediIdx[ctx]=i+1;
  dediSay((prefix?prefix+' ':'')+list[i%list.length],'hint')}
@@ -873,7 +955,7 @@ function intro(){setCtx('intro');const sv=loadSave();
   <button class="mode" onclick="startGame('class')" aria-label="יוצאים למסע עם כל הכיתה">${ICON_CLASS}<b>יוצאים למסע עם כל הכיתה</b><small>כל הכיתה הופכת לצוות חוקרים אחד. המורה מקרינה את הבית על מסך גדול, וכולם מפצחים יחד.</small><span class="go">כל הצוות נכנס</span></button>
   <button class="mode" onclick="startGame('solo')" aria-label="יוצאים להרפתקה לבד">${ICON_SOLO}<b>יוצאים להרפתקה לבד</b><small>רק אתם, דדי החתול והבית הסודי. בקצב שלכם, במחשב, בטאבלט או בטלפון, וההתקדמות נשמרת.</small><span class="go">נכנסים לבד</span></button>
  </div>
- <a class="guidelink" href="teacher.html" target="_blank">מורים? מדריך קצר להנחיית המסע עם הכיתה (להדפסה)</a>
+ <div class="links"><a class="guidelink" href="teacher.html" target="_blank">מורים? מדריך קצר להנחיית המסע עם הכיתה (להדפסה)</a><button class="a11ylink" onclick="a11yPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7" r="1.3" fill="currentColor"/><path d="M7 10l5 1 5-1M12 11v4M9.5 19l2.5-4 2.5 4"/></svg>התאמות נגישות</button></div>
  ${sv?`<div class="row"><button class="btn ghost" onclick="resumeGame()">ממשיכים מאיפה שעצרנו (${fmt(sv.clock)} נותרו)</button></div>`:''}`))}
 function startGame(mode){ac();S=S0();S.mode=mode==='solo'?'solo':'class';clearSave();drawHud();if(solo())beginStory();else teacherWelcome()}
 function beginStory(){playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))}
@@ -1084,13 +1166,13 @@ function roomHunt(i){setCtx('hunt');const r=ROOMS[i];const {correct,all}=roomIte
  const items=all.map((k,j)=>{const p=PROD[k];const x=cols[j%4]+(((j*37+r.seed)%9)-4)/100,y=rows[Math.floor(j/4)]+(((j*53+r.seed)%9)-4)/100;
   return `<button class="hobj" style="right:calc((100% - var(--hw)) * ${Math.min(1,Math.max(0,x)).toFixed(3)});top:calc((100% - var(--hh)) * ${Math.min(1,Math.max(0,y)).toFixed(3)});--rot:${(j%5-2)*3}deg" onclick="pickItem('${k}',this)"><img src="assets/${p[0]}" alt=""><span>${p[1]}</span></button>`}).join('');
  show(`<span class="eyebrow">דלת ${i+1} • ${r.name}</span><h2 class="title">${r.name}</h2>
- <p>הדלת פתוחה לדקה אחת בלבד. אספו לפח הכתום את <b>${correct.length}</b> האריזות העשויות <b>${MATNAME[r.mat]}</b>. אריזה שלא שייכת לפח הכתום מורידה 5 שניות.</p>
+ <p>הדלת פתוחה לדקה אחת בלבד. אספו לפח הכתום את <b>${correct.length}</b> האריזות העשויות <b>${MATNAME[r.mat]}</b>. אריזה שלא שייכת לפח הכתום מורידה 5 שניות.${A.notime?' <b>במצב "בלי לחץ זמן" הדלת לא נסגרת.</b>':''}</p>
  <div class="huntbar"><div class="timer" id="rt"><i id="rti"></i></div><span class="tnum" id="rtn">60</span><span>שניות</span>
   <div class="bin" id="bin">${ICON.bin}<span>הפח הכתום</span><span class="tnum" id="binc">0 / ${correct.length}</span></div></div>
  <div class="hunt" style="--bg:url('assets/${r.bg}.jpg')">${items}</div>
  <div class="feedback" id="fb" aria-live="polite">לחצו על אריזה כדי להעביר אותה לפח.</div>`);
  roomLeft=60;drawRoomTimer();clearInterval(roomTimer);
- roomTimer=setInterval(()=>{if(modalOpen||document.hidden||!$('rt')){if(!$('rt'))clearInterval(roomTimer);return}roomLeft--;drawRoomTimer();if(roomLeft<=10&&roomLeft>0)SFX.tick();if(roomLeft<=0){clearInterval(roomTimer);roomTimeout()}},1000)}
+ roomTimer=setInterval(()=>{if(modalOpen||document.hidden||A.notime||!$('rt')){if(!$('rt'))clearInterval(roomTimer);return}roomLeft--;drawRoomTimer();if(roomLeft<=10&&roomLeft>0)SFX.tick();if(roomLeft<=0){clearInterval(roomTimer);roomTimeout()}},1000)}
 function drawRoomTimer(){const i=$('rti');if(!i)return;i.style.width=Math.max(0,roomLeft/60*100)+'%';$('rt').classList.toggle('low',roomLeft<=15);$('rtn').textContent=Math.max(0,roomLeft)}
 function pickItem(k,el){const r=ROOMS[door];const m=MAT[k],fb=$('fb');const need=Object.keys(MAT).filter(x=>MAT[x]===r.mat).length;
  if(m===r.mat){SFX.pick();el.classList.add('got');roomGot.push(k);roomPts+=5;$('binc').textContent=roomGot.length+' / '+need;const b=$('bin');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
@@ -1171,9 +1253,11 @@ function photoHunt(){setCtx('photo');found=[];huntLight=false;$('bFlash').classL
  <div class="hunt dark-hunt loopv off" id="hunt" onpointermove="beam(event)" onpointerdown="beam(event)" onpointerleave="hunt360.edge=0"><div class="lp" id="hpano">${imgs}${hot}</div><div class="dark"></div>
   <div class="darkmsg">${ICON_FLASH}<p>חשוך מדי כאן, אי אפשר לראות כלום.<br>הדליקו את הפנס מכלי החוקרים שבפינה למטה.</p><button class="btn small" onclick="flashToggle()">מדליקים את הפנס</button></div>
   <button class="panbtn l" onclick="huntTurn(1)" aria-label="להסתובב שמאלה">‹</button><button class="panbtn r" onclick="huntTurn(-1)" aria-label="להסתובב ימינה">›</button></div>
+ <p class="sr">משתמשים במקלדת או בקורא מסך? אחרי שהפנס דולק, עברו עם Tab בין 5 מקומות המסתור בחדר ולחצו Enter כדי לחשוף תמונה.</p>
  <div class="ftray" id="ftray">${'<div class="fph empty"></div>'.repeat(5)}</div>`);
- requestAnimationFrame(huntSetup);
- dediTool('flash','שימו לב! החדר חשוך לגמרי. תוכלו להשתמש בפנס שבכלי החוקרים, בפינה למטה, כדי לגלות את התמונות של מנשה.','bFlash')}
+ requestAnimationFrame(huntSetup);applyA11y();
+ $('hunt').addEventListener('focusin',e=>{const b=e.target.closest('.hot');if(b)huntFocus(b)});
+ if(!A.lit)dediTool('flash','שימו לב! החדר חשוך לגמרי. תוכלו להשתמש בפנס שבכלי החוקרים, בפינה למטה, כדי לגלות את התמונות של מנשה.','bFlash')}
 /* the dark 360° room: the flashlight follows the pointer; near the left/right edge the room keeps turning */
 const hunt360={x:0,P:1,edge:0,raf:0,lx:0,ly:0};
 function huntSetup(){const h=$('hunt'),p=$('hpano');if(!h||!p)return;const P=h.clientHeight*7.28;hunt360.P=P;p.style.width=3*P+'px';
@@ -1186,10 +1270,14 @@ function beam(e){const h=$('hunt');if(!h)return;if(!huntLight){hunt360.edge=0;re
  if(e.target.closest&&e.target.closest('.panbtn')){hunt360.edge=0;return}
  h.style.setProperty('--fx',x+'px');h.style.setProperty('--fy',y+'px');hunt360.lx=x;hunt360.ly=y;
  const f=x/r.width,z=.13;hunt360.edge=f<z?(z-f)/z*9:f>1-z?-(f-1+z)/z*9:0;litCheck()}
+/* keyboard: a focused hiding spot turns the room to it and the flashlight points at it */
+function huntFocus(b){const h=$('hunt');if(!h)return;let r=h.getBoundingClientRect(),br=b.getBoundingClientRect();
+ if(br.left<r.left+40||br.right>r.right-40){huntSet(hunt360.x+(r.left+r.width/2)-(br.left+br.width/2));br=b.getBoundingClientRect()}
+ const x=br.left+br.width/2-r.left,y=br.top+br.height/2-r.top;h.style.setProperty('--fx',x+'px');h.style.setProperty('--fy',y+'px');hunt360.lx=x;hunt360.ly=y;litCheck()}
 function litCheck(){const h=$('hunt');if(!h)return;const r=h.getBoundingClientRect();
  h.querySelectorAll('.hot:not(.found)').forEach(b=>{const br=b.getBoundingClientRect();b.classList.toggle('lit',Math.hypot(br.left+br.width/2-r.left-hunt360.lx,br.top+br.height/2-r.top-hunt360.ly)<195)})}
 function hintGlints(){const h=$('hunt');if(!huntLight){toast('קודם מדליקים את הפנס, בכלי החוקרים שבפינה למטה');$('bFlash').classList.add('cue');return}if(h.classList.contains('showall'))return;useHint();h.classList.add('showall');setTimeout(()=>h.classList.remove('showall'),2600)}
-function findPhoto(i,b){if(found.includes(i))return;found.push(i);SFX.shimmer();document.querySelectorAll('.hot.ph'+i).forEach(x=>{x.classList.add('found');x.classList.remove('lit');x.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`});
+function findPhoto(i,b){if(found.includes(i))return;found.push(i);SFX.shimmer();document.querySelectorAll('.hot.ph'+i).forEach(x=>{x.classList.add('found');x.classList.remove('lit');x.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="${STAGES[i][0]}">`;x.setAttribute('aria-label','נמצאה: '+STAGES[i][0])});say(`מצאתם תמונה: ${STAGES[i][0]}. נמצאו ${found.length} מתוך 5.`);
  const slots=$('ftray').querySelectorAll('.fph');const s=slots[found.length-1];s.classList.remove('empty');s.innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`;
  $('count').textContent=`נמצאו ${found.length} מתוך 5`;addScore(4);
  if(found.length===5){mark('men');SFX.fanfare();setTimeout(()=>modal(`<h2>כל 5 התמונות נמצאו</h2><p>עכשיו צריך לסדר אותן על הלוח בסלון, לפי הסדר של תהליך המיחזור.</p>${dyk('photos')}`,[['רצים לסלון',sortingScreen],['חזרה לתוכנית הבית',mapScreen]]),600)}}
@@ -1203,7 +1291,7 @@ function sortingScreen(){setCtx('sort');flashOff();selP=null;placed=0;const orde
  <p>על הלוח יש 5 מקומות ריקים, לפי הסדר שבו אריזה עוברת את התהליך. בחרו תמונה עם ההסבר שלה, ואז לחצו על המספר שבו היא צריכה להיות.</p>
  <div class="board" style="margin-top:16px"><h3>תהליך המיחזור</h3><p>מהשלב הראשון (1) ועד האחרון (5)</p><div class="slots">${slots}</div></div>
  <div class="cards">${cards}</div>`)}
-function pickPhoto(i){SFX.pick();document.querySelectorAll('.pcard').forEach(p=>p.classList.remove('sel'));$('pc'+i).classList.add('sel');selP=i;document.querySelectorAll('.slot:not(.done)').forEach(s=>s.classList.add('target'))}
+function pickPhoto(i){SFX.pick();document.querySelectorAll('.pcard').forEach(p=>{p.classList.remove('sel');p.setAttribute('aria-pressed','false')});$('pc'+i).classList.add('sel');$('pc'+i).setAttribute('aria-pressed','true');say('נבחרה תמונה: '+STAGES[i][0]+'. עכשיו בחרו את מספר השלב בלוח.');selP=i;document.querySelectorAll('.slot:not(.done)').forEach(s=>s.classList.add('target'))}
 function slotGo(i){const sl=$('slot'+i);if(sl.classList.contains('done'))return;
  if(selP===null){toast('קודם בחרו תמונה מלמטה');return}
  if(selP===i){SFX.ok();$('slotph'+i).innerHTML=`<img src="assets/${STAGES[i][2]}" alt="">`;$('slotnm'+i).textContent=STAGES[i][0];
@@ -1215,12 +1303,12 @@ function slotGo(i){const sl=$('slot'+i);if(sl.classList.contains('done'))return;
 let dials=[0,0,0,0];
 function safeScreen(){setCtx('safe');dials=[0,0,0,0];flashOff();
  dediTool('safe','שימו לב! במחברת שבכלי החוקרים רשום איזו ספרה שייכת לכל סמל. פתחו אותה ותתאימו לגלגלים.','bNote');
- const d=SAFE_ORDER.map((k,i)=>`<div class="dial"><span class="sym" title="${MATNAME[k]||'המשיבון'}">${ICON[k]}</span><button onclick="dial(${i},1)" aria-label="הגדלה">▲</button><output id="dv${i}">0</output><button onclick="dial(${i},-1)" aria-label="הקטנה">▼</button></div>`).join('');
+ const d=SAFE_ORDER.map((k,i)=>`<div class="dial"><span class="sym" title="${MATNAME[k]||'המשיבון'}" role="img" aria-label="סמל ${MATNAME[k]||'המשיבון'}">${ICON[k]}</span><button onclick="dial(${i},1)" aria-label="הגדלת הגלגל של ${MATNAME[k]||'המשיבון'}">▲</button><output id="dv${i}" aria-label="הספרה בגלגל של ${MATNAME[k]||'המשיבון'}">0</output><button onclick="dial(${i},-1)" aria-label="הקטנת הגלגל של ${MATNAME[k]||'המשיבון'}">▼</button></div>`).join('');
  show(scene('bg_hall.jpg',`<span class="eyebrow">פרק 6 • עליית הגג</span><h2 class="title">הכספת של שומרי המיחזור</h2>
  <p class="lead">מעל כל גלגל בכספת חרוט סמל. מצאו את התג הכתום עם אותו סמל, וסובבו את הגלגל לספרה שעל התג. התגים שלכם מחכים בסרגל למעלה, וגם במחברת שבכלי החוקרים.</p>
  <div class="safe" id="safe"><div class="safe-door"><div class="dials">${d}</div><div class="safe-label">ארבעה סמלים, ארבע ספרות</div></div></div>
  <div class="row" style="justify-content:center"><button class="btn" onclick="tryOpen()">מסובבים את הידית</button><button class="btn ghost" onclick="mapScreen()">חזרה לתוכנית הבית</button></div>`))}
-function dial(i,s){dials[i]=(dials[i]+s+10)%10;$('dv'+i).textContent=dials[i];SFX.tick()}
+function dial(i,s){dials[i]=(dials[i]+s+10)%10;$('dv'+i).textContent=dials[i];SFX.tick();say((MATNAME[SAFE_ORDER[i]]||'המשיבון')+': '+dials[i])}
 function tryOpen(){const ok=SAFE_ORDER.every((k,i)=>dials[i]===FRAG[k].d);const sf=$('safe');
  if(ok){SFX.unlock();sf.classList.add('open');mark('safe');S.clockOn=false;addScore(Math.floor(S.clock/10));save();drawHud();setTimeout(()=>playClip('c10_ending.mp4','הצלת הסודות',finale),1100)}
  else{SFX.bad();addScore(-3);dediMiss();sf.classList.remove('bad');void sf.offsetWidth;sf.classList.add('bad');toast('הכספת לא נפתחה. בדקו שכל ספרה מתאימה לסמל שמעליה',true)}}
@@ -1289,6 +1377,8 @@ function flashIsOn(){if($('hunt'))return huntLight;const f=$('flash');return !!f
 function flashToggle(){$('bFlash').classList.remove('cue');SFX.click();
  const h=$('hunt');
  if(h){huntLight=!huntLight;h.classList.toggle('off',!huntLight);$('bFlash').classList.toggle('on',huntLight);
+  if(A.lit){huntLight=true;return}
+  say(huntLight?'הפנס דולק. עברו עם Tab בין מקומות המסתור, או הזיזו את הפנס כדי לחפש.':'הפנס כבוי.');
   if(huntLight){dediHide();const r=h.getBoundingClientRect();h.style.setProperty('--fx',r.width/2+'px');h.style.setProperty('--fy',r.height/2+'px');hunt360.lx=r.width/2;hunt360.ly=r.height/2;litCheck()}else hunt360.edge=0;return}
  const f=$('flash');f.hidden=!f.hidden;$('bFlash').classList.toggle('on',!f.hidden)}
 function flashOff(){huntLight=false;const f=$('flash');if(f&&!f.hidden)f.hidden=true;$('bFlash')?.classList.remove('on')}
@@ -1311,7 +1401,7 @@ addEventListener('touchstart',e=>{const t=e.touches[0];if(t)flashMove(t.clientX,
 addEventListener('touchmove',e=>{const t=e.touches[0];if(t)flashMove(t.clientX,t.clientY)},{passive:true});
 
 /* ================= boot ================= */
-function boot(data){drawMute();
+function boot(data){drawMute();applyA11y();
  if(data&&data.S&&data.S.done&&data.S.done.includes('tv')){S=Object.assign(S0(),data.S);drawHud();mapScreen()}
  else{drawHud();intro()}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
