@@ -15,7 +15,7 @@ const BG=[
 
 /* each entry: {kicker, body(html), cls} */
 const S=[];
-S.push({cls:'cover',raw:true,body:`<span class="kicker">סטוריבורד לאישור • גרסה 7 • 13 בדצמבר 2026</span>
+S.push({cls:'cover',raw:true,body:`<span class="kicker">סטוריבורד לאישור • גרסה 8 • 13 בדצמבר 2026</span>
  <h1>${TITLE}</h1>
  <p>חדר בריחה דיגיטלי שנבנה מתוך השידור. התלמידים עוברים בין חדרי הבית, פותרים משימות על מיחזור ופותחים את הכספת לפני שהדחפורים מגיעים. אפשר לשחק עם כל הכיתה על מסך אחד, בהנחיית המורה, או לבד, כל תלמיד בקצב שלו.</p>
  <div class="meta"><span>40 דקות משחק</span><span>עם כל הכיתה או לבד</span><span>6 פרקים • 10 קטעים מהשידור</span><span>מחשב, מקרן, טאבלט ונייד</span></div>`});
@@ -38,7 +38,7 @@ S.push({kicker:'המשחק במבט אחד',body:`<h2>איך המשחק בנוי
 /* the teacher guidance, word for word, on two slides */
 const tstep=(s,i)=>`<div class="tst"><span class="tn">${i+1}</span><div><div class="twhen">${esc(s.when)} • מסך ${FN(s.k)}</div><h3>${esc(s.t)}</h3>${s.p?`<p>${esc(s.p)}</p>`:''}${s.li?`<ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${s.tip?`<p class="ttip">${esc(s.tip)}</p>`:''}</div></div>`;
 S.push({kicker:'ההנחיות למורה • במסע עם הכיתה',body:`<h2>מה המורה רואה בפתיחה</h2><div class="tgrid">${TEACHER.slice(0,2).map(tstep).join('')}</div>`});
-S.push({kicker:'ההנחיות למורה • במסע עם הכיתה',body:`<h2>רגע למורה, שיחת סיכום ומדריך</h2><div class="tgrid three">${TEACHER.slice(2).map((s,i)=>tstep(s,i+2)).join('')}</div>`});
+S.push({kicker:'ההנחיות למורה • במסע עם הכיתה',body:`<h2>הכפתור "למורה": שאלות לשיחה, סיכום ומדריך</h2><div class="tgrid three">${TEACHER.slice(2).map((s,i)=>tstep(s,i+2)).join('')}</div>`});
 /* accessibility */
 S.push({kicker:'נגישות לכל תלמידי ישראל',body:`<h2>המשחק נגיש לכל התלמידים</h2><p class="lead" style="margin:0 0 10px">בנוי לעמידה בתקן הישראלי ת"י 5568 (WCAG 2.0 ברמה AA).</p><div class="tgrid">${A11Y.map(([h,p,li],i)=>`<div class="tst"><span class="tn">${i+1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}</div>`});
 F.forEach((f,i)=>{const n=i+1,isClip=!!f.c,cl=isClip?CLIPS[f.c]:null;

@@ -516,6 +516,11 @@ footer{border-top-color:rgba(140,111,52,.5)}
 .teach .eyebrow{display:inline-block;margin-bottom:6px}
 .teach ol{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:8px;font-size:1.02rem;line-height:1.5}
 .teach ol li::marker{color:var(--orange-hi);font-weight:800}
+.chip.tnote{position:relative;gap:6px;font-weight:700;font-size:.82rem}
+.chip.tnote svg{width:18px;height:18px}
+.chip.tnote.new::after{content:"";position:absolute;top:-3px;inset-inline-end:-3px;width:11px;height:11px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 2px var(--ink);animation:tdot 1.6s ease-in-out infinite}
+@keyframes tdot{50%{box-shadow:0 0 0 2px var(--ink),0 0 0 7px rgba(245,130,32,.25)}}
+@media(max-width:560px){.chip.tnote span{display:none}}
 .endteach{margin-top:20px;background:rgba(0,0,0,.28);border:1px solid rgba(245,130,32,.45);border-radius:14px;padding:14px 18px}
 .guidelink{display:block;text-align:center;margin-top:12px;color:var(--orange-hi);font-weight:700}
 .tip{margin-top:12px;text-align:start;font-size:.95rem;background:rgba(245,130,32,.1);border:1px dashed rgba(245,130,32,.5);border-radius:10px;padding:8px 12px}
@@ -611,6 +616,7 @@ html.a-still .motes,html.a-still .fog,html.a-still .confetti{display:none}
     <button class="chip" id="bagbtn" onclick="toolToggle('bag')" aria-label="תיק החקירות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bagn">0</span></button>
     <span class="chip score" id="score">0 נק׳</span>
     <button class="chip" id="mutebtn" onclick="toggleMute()" aria-label="צלילים"></button>
+    <button class="chip tnote" id="tnotebtn" hidden onclick="teacherNote()" aria-label="הערה למורה" title="הערה למורה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4M7 8h6M7 11h9"/></svg><span>למורה</span></button>
     <button class="chip a11y" id="a11ybtn" onclick="a11yPanel()" aria-label="התאמות נגישות" title="נגישות" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7" r="1.3" fill="currentColor"/><path d="M7 10l5 1 5-1M12 11v4M9.5 19l2.5-4 2.5 4"/></svg></button>
   </div>
 </div></header>
@@ -809,7 +815,7 @@ function drawClock(){const c=$('clock');c.hidden=!S.clockOn&&!has('tv');$('clock
 function drawHud(){
  $('score').textContent=S.score+' נק׳';$('bagn').textContent=S.bag.length;
  $('frags').innerHTML=FRAG_ORDER.map(k=>{const g=S.frags.includes(k);return `<div class="frag ${g?'got':''}" title="${g?'תג '+(MATNAME[k]||'המשיבון'):'תג שעוד לא נמצא'}">${ICON[k]}<b>${g?FRAG[k].d:'?'}</b></div>`}).join('');
- drawClock();drawNoteBadge()}
+ drawClock();drawNoteBadge();drawNote()}
 let pausedV=false,modalOpen=false;
 setInterval(()=>{if(!S.clockOn||pausedV||modalOpen||document.hidden||A.notime)return;S.clock--;drawClock();if(S.clock%15===0)save();if(S.clock<=0){S.clock=0;clockOut()}},1000);
 function clockOut(){SFX.bad();modal(`<h2 style="color:var(--danger)">הדחפורים הגיעו לשער!</h2><p>הזמן נגמר, אבל דדי החתול נשכב מול הדחפור הראשון ומעכב את כולם. יש לכם עוד 5 דקות, וזה עולה 20 נקודות.</p>`,[['ממשיכים, מהר!',()=>{S.clock+=300;S.ext++;addScore(-20);save()}]])}
@@ -968,7 +974,7 @@ function teacherWelcome(){setCtx('intro');
  <ul class="rules">
   <li><b>מה עוברים במסע</b>סרטון פתיחה, שלוש דלתות עם חידות, משיבון סודי, חיפוש בחדר חשוך, לוח תהליך המיחזור, ולבסוף הכספת. כ־40 דקות.</li>
   <li><b>מה התלמידים לומדים</b>מה זורקים לפח הכתום ולאיזה פח הולך כל דבר אחר, למה חשוב למחזר, ואיך אריזה הופכת למוצר חדש.</li>
-  <li><b>התפקיד שלכם</b>להקריא, לשאול ולתת לכיתה להחליט. אחרי כל פרק יופיע "רגע למורה" עם שאלות לדיון, והשעון יעצור בזמן השיחה.</li>
+  <li><b>התפקיד שלכם</b>להקריא, לשאול ולתת לכיתה להחליט. לאורך המסע ההערות שלכם לא קופצות על המסך: נקודה כתומה על הכפתור הקטן "למורה" בסרגל העליון מסמנת שיש שאלות לדיון, ואתם בוחרים מתי לפתוח.</li>
  </ul>
  <p class="dim" style="margin-top:14px">כדאי להקרין על מסך גדול עם רמקולים. דדי החתול יעזור לכיתה כשהיא נתקעת, וכלי החוקרים מחכים בפינה למטה.</p>
  <div class="row"><button class="btn" onclick="beginStory()">יוצאים לדרך עם הכיתה</button><a class="btn ghost" href="teacher.html" target="_blank" style="text-decoration:none">המדריך המלא למורה</a></div>`))}
@@ -979,7 +985,7 @@ function esther(){setCtx('scene');
  <p class="lead">על המסך מופיעה אסתר, אחת משומרי המיחזור. היא השאירה לכם הודעה לפני שנים רבות.</p>
  <div class="row"><button class="btn" onclick="playClip('c3_tv.mp4','ההודעה של אסתר',tvDone)">מדליקים את הטלוויזיה</button></div>`))}
 function tvDone(){mark('tv');S.clockOn=true;save();drawHud();mapScreen();
- modal(`<h2>השעון התחיל לרוץ</h2><p>40 דקות עד שהדחפורים מגיעים. בסרגל למעלה תראו את הדחפור מתקרב לבית בכל דקה שעוברת.</p><p style="margin-top:8px">על שלוש הדלתות בקומה העליונה חרוטות חידות, ומאחורי כל דלת מחכה תג כתום עם ספרה לכספת.</p>${solo()?SOLO_HOWTO:CLASS_TIP}`,[['קדימה!']])}
+ modal(`<h2>השעון התחיל לרוץ</h2><p>40 דקות עד שהדחפורים מגיעים. בסרגל למעלה תראו את הדחפור מתקרב לבית בכל דקה שעוברת.</p><p style="margin-top:8px">על שלוש הדלתות בקומה העליונה חרוטות חידות, ומאחורי כל דלת מחכה תג כתום עם ספרה לכספת.</p>${solo()?SOLO_HOWTO:''}`,[['קדימה!']]);if(!solo())setNote('tip')}
 /* how to play, for a student on their own (shown once, when the clock starts) */
 const SOLO_HOWTO=`<ul class="howto">
  <li><b>מסתכלים מסביב:</b> גוררים את התמונה, או לוחצים על החצים בצדדים.</li>
@@ -991,7 +997,7 @@ const SOLO_HOWTO=`<ul class="howto">
 const CLASS_TIP=`<ul class="howto">
  <li><b>למורה, לפני שיוצאים:</b> שאלו את הכיתה "מה זורקים אצלכם בבית לפח הכתום?", ושמרו את התשובות על הלוח. בסוף המסע תחזרו אליהן.</li>
  <li><b>בכל משימה:</b> כדאי לתת לתלמידים להציע תשובות ולהצביע לפני כל לחיצה. אפשר להעביר את העכבר בין תלמידים.</li>
- <li><b>רגע למורה:</b> אחרי כל פרק יופיעו שאלות קצרות לדיון. השעון עוצר כל עוד ההודעה פתוחה, כך שיש זמן לשיחה.</li>
+ <li><b>הכפתור "למורה":</b> אחרי כל פרק מופיעה עליו נקודה כתומה. לחיצה פותחת שאלות קצרות לדיון, רק כשאתם רוצים. השעון עוצר כל עוד החלון פתוח.</li>
  <li><b>תוכנית הבית</b> מאפשרת לקפוץ ישר לכל חדר שכבר נפתח, למשל אם ממשיכים בשיעור אחר.</li>
 </ul>`;
 /* class mode: a short stop for the teacher after a chapter, with questions to discuss (the clock is paused while a modal is open) */
@@ -1000,9 +1006,20 @@ const TEACH={
  phone:{after:'המשיבון',qs:['פלסטיק נשאר באדמה עד 500 שנה. מה זה אומר על בקבוק שנזרק היום?','איזו הודעה במשיבון הפתיעה אתכם הכי הרבה, ולמה?'],tip:'חזרו יחד לשאלת המחשבון: 2026 ועוד 500. איך ייראה העולם בשנה הזאת אם לא נמחזר?'},
  salon:{after:'הלוח בסלון',qs:['ספרו במילים שלכם את הדרך של אריזה: מהפח הכתום ועד מוצר חדש.','מה יקרה לכל התהליך אם בבית לא מפרידים את הפסולת?'],tip:'כל תלמיד מספר שלב אחד, לפי הסדר על הלוח. זו גם הכנה טובה לכספת.'}
 };
-function teach(k,then){const go=()=>{if(then)then()};S.tips=S.tips||[];
- if(solo()||!TEACH[k]||S.tips.includes('t_'+k)){go();return}S.tips.push('t_'+k);save();const t=TEACH[k];
- modal(`<div class="teach"><span class="eyebrow">רגע למורה • אחרי ${t.after}</span><h2>עוצרים לשיחה קצרה</h2><ol>${t.qs.map(q=>`<li>${q}</li>`).join('')}</ol><p class="tip"><b>הצעה:</b> ${t.tip}</p><p class="dim" style="font-size:.85rem;margin-top:8px">השעון עצור עד שתמשיכו.</p></div>`,[['ממשיכים במסע',go]])}
+/* class mode: after a chapter the teacher gets a note: no pop-up on the shared screen, only an orange dot on the small "למורה" button in the top bar */
+function teach(k,then){if(!solo()&&TEACH[k])setNote(k);if(then)then()}
+/* ---- the teacher's note: one small button in the top bar (class mode only) ----
+   Each teacher moment only sets the note and lights an orange dot. The teacher opens it when they want;
+   the clock is paused while it is open, like any window. */
+function setNote(k){S.tnote=k;S.tnoteNew=true;save();drawNote()}
+function drawNote(){const b=$('tnotebtn');if(!b)return;b.hidden=solo()||!S.tnote;b.classList.toggle('new',!!S.tnoteNew);
+ b.setAttribute('aria-label',S.tnoteNew?'הערה חדשה למורה':'הערה למורה')}
+function noteHtml(k){
+ if(k==='tip')return `<div class="teach"><span class="eyebrow">למורה • איך מנחים את הכיתה</span><h2>כמה טיפים לדרך</h2>${CLASS_TIP}</div>`;
+ if(k==='end')return TEACH_END.replace('<div class="teach endteach"><span class="eyebrow">רגע למורה • שיחת סיכום</span>','<div class="teach"><span class="eyebrow">למורה • בסוף המסע</span><h2>שיחת סיכום עם הכיתה</h2>');
+ const t=TEACH[k];return `<div class="teach"><span class="eyebrow">למורה • אחרי ${t.after}</span><h2>שאלות לשיחה קצרה</h2><ol>${t.qs.map(q=>`<li>${q}</li>`).join('')}</ol><p class="tip"><b>הצעה:</b> ${t.tip}</p></div>`}
+function teacherNote(){if(!S.tnote)return;const back=document.activeElement;S.tnoteNew=false;if(S.tnote!=='end')save();drawNote();
+ modal(noteHtml(S.tnote)+`<p class="dim" style="font-size:.85rem;margin-top:10px">השעון עצור כל עוד החלון פתוח. <a href="teacher.html" target="_blank">המדריך המלא למורה</a></p>`,[['סגירה',()=>back?.focus?.()]])}
 /* the closing talk for the teacher, on the last screen (class mode only) */
 const TEACH_END=`<div class="teach endteach"><span class="eyebrow">רגע למורה • שיחת סיכום</span><ol>
  <li>חזרו לתשובות מתחילת השיעור: מה הייתם מתקנים היום?</li>
@@ -1328,7 +1345,7 @@ function finale(){setCtx('end');confetti();SFX.fanfare();const n=stars();const d
  <p class="dim" style="text-align:center;margin-top:10px">רוצים לשמור את התעודה? צלמו את המסך.</p>
  <div class="row" style="justify-content:center"><button class="btn" onclick="playClip('c11_twist.mp4','מי הוא בעצם פרופסור מוסריצ׳י?',credits)">רגע, נשאר עוד סוד אחד</button></div>`))}
 /* closing slide: thanks + what we learned + what to do from today */
-function credits(){setCtx('end');clearSave();confetti();show(scene('bg_forest.jpg',`<span class="eyebrow">סוף החקירה</span>
+function credits(){setCtx('end');clearSave();confetti();if(!solo()){S.tnote='end';S.tnoteNew=true;setTimeout(drawNote,0)}show(scene('bg_forest.jpg',`<span class="eyebrow">סוף החקירה</span>
  <h1 class="stamp" style="font-size:clamp(2rem,6vw,3.4rem)">תודה שהשתתפתם!</h1>
  <p class="lead">עכשיו אתם יודעים גם את הסוד האחרון: הילד הקטן של שומרי המיחזור גדל ונהיה פרופסור מוסריצ׳י. ומהיום, גם אתם שומרי המיחזור.</p>
  <h2 class="title" style="margin-top:20px;font-size:1.4rem">מה גילינו בבית הסודי</h2>
@@ -1340,7 +1357,7 @@ function credits(){setCtx('end');clearSave();confetti();show(scene('bg_forest.jp
   <li><b>תהליך המיחזור</b>${STAGES.map(s=>s[0]).join(' ← ')}.</li>
   <li><b>המשימה שלכם מהיום</b>להפריד בבית, ולספר את הסודות לפחות לשלושה אנשים.</li>
  </ul>
- ${solo()?'':TEACH_END}
+
  <div class="statrow" style="margin-top:20px"><div><b>${S.score}</b>נקודות</div><div><b>${fmt(S.clock)}</b>זמן שנשאר</div><div><b>${S.bag.length}</b>אריזות שנאספו</div><div><b>${S.hints}</b>רמזים</div></div>
  <div class="row" style="margin-top:20px"><button class="btn" onclick="S=S0();drawHud();intro()">משחק חדש</button></div>`))}
 
