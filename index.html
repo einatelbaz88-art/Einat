@@ -707,7 +707,6 @@ html.a-light .room:not(.locked):nth-child(5n+2){border-color:var(--c-green-d)}
 html.a-light .room:not(.locked):nth-child(5n+3){border-color:var(--c-pink-d)}
 html.a-light .room:not(.locked):nth-child(5n+4){border-color:var(--c-pur-d)}
 html.a-light .room:not(.locked):nth-child(5n){border-color:var(--c-yel-d)}
-html.a-light .roof,html.a-light .body{background:#fff6dc;border-color:#e6c97a}
 html.a-light .qbtn{border-width:2px;color:var(--txt)}
 html.a-light .qbtn:nth-child(4n+1){background:var(--c-blue);border-color:#8fc4ec}
 html.a-light .qbtn:nth-child(4n+2){background:var(--c-yel);border-color:#e9cf73}
@@ -741,7 +740,26 @@ html.a-light .howto li:nth-child(3n){background:var(--c-pur);border-color:#c3b3e
 html.a-light .howto li:nth-child(3n+1) b{color:var(--c-blue-i)}
 html.a-light .howto li:nth-child(3n+2) b{color:var(--c-green-i)}
 html.a-light .howto li:nth-child(3n) b{color:var(--c-pur-i)}
-</style>
+/* the house in full color */
+html.a-light .castlebg{display:none}
+html.a-light .house{filter:drop-shadow(0 18px 30px rgba(30,60,90,.25))}
+html.a-light .roof{background:linear-gradient(180deg,#ff7a59,#e8532f);border-bottom:6px solid #b8391c}
+html.a-light .roof::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 10px,transparent 10px 22px)}
+html.a-light .body{background:linear-gradient(180deg,#ffe38a,#ffd25e);border:6px solid #e0a92e;border-top:0}
+html.a-light .floor{background:rgba(255,255,255,.35);border-radius:12px;padding:8px}
+html.a-light .floor:nth-child(odd){background:rgba(120,200,255,.25)}
+html.a-light .floorlabel{color:#5c3d00;font-weight:800;letter-spacing:0;font-size:.85rem}
+html.a-light .tile:not(.gap){background:var(--c-blue);border:2px solid var(--c-blue-d);color:var(--c-blue-i);box-shadow:none}
+html.a-light .tiles.ok .tile:not(.gap){background:var(--c-green);border-color:var(--c-green-d);color:var(--c-green-i)}
+html.a-light .ansrow input{background:#fff;color:var(--txt);border:2px solid var(--c-pur-d)}
+html.a-light .ansrow input::placeholder{color:#5f6b72}
+html.a-light .scene::before{filter:saturate(1.2) brightness(1.05) contrast(1.02)}
+html.a-light .scene>.in{margin:clamp(10px,2.2vw,22px);border-radius:16px;background:rgba(255,253,248,.93);box-shadow:0 6px 24px rgba(30,60,90,.18)}
+html.a-light .scene>.in::before{display:none}
+html.a-light .pano img{filter:saturate(1.15) brightness(1.04)}
+html.a-light .room::before{background:linear-gradient(180deg,transparent 40%,rgba(255,253,248,.96) 82%)}
+html.a-light .room.locked{filter:saturate(.45) opacity(.8)}
+html.a-light .slot .ph img,html.a-light .pcard img,html.a-light .hobj img{filter:none}</style>
 
 <div id="app" dir="rtl" lang="he">
 <a class="skip" href="#stage" onclick="setTimeout(()=>focusHead(),0)">דילוג לתוכן המשחק</a>
