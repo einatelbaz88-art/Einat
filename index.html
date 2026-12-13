@@ -661,6 +661,86 @@ html.a-light .board p{color:#fbf1dc}
 html.a-light .nextup{color:var(--txt);background:#fff3e6;border-color:#e9b98a}
 html.a-light .nextup b,html.a-light .dyk b,html.a-light .clues li b,html.a-light .hs.next span{color:#a14a00}
 html.a-light .modeq,html.a-light .lockmsg,html.a-light .hintline,html.a-light .riddle{color:var(--txt)}
+/* ---- colorful light theme for young students ---- */
+html.a-light{--c-blue:#e3f2ff;--c-blue-d:#2f8fd8;--c-blue-i:#0b5a94;--c-green:#e0f6ea;--c-green-d:#34b27a;--c-green-i:#11704a;--c-yel:#fff5cf;--c-yel-d:#f5b800;--c-yel-i:#7a5600;--c-pink:#ffe6ef;--c-pink-d:#ec5b8d;--c-pink-i:#a51f52;--c-pur:#efe9ff;--c-pur-d:#8a6cd8;--c-pur-i:#5534a8;--c-or:#fff0e0;--c-or-d:#f58220;--c-or-i:#a14a00;
+ --rainbow:linear-gradient(90deg,var(--c-blue-d),var(--c-green-d),var(--c-yel-d),var(--c-or-d),var(--c-pink-d),var(--c-pur-d))}
+html.a-light,html.a-light body{background:radial-gradient(circle at 8% 12%,rgba(47,143,216,.13) 0 90px,transparent 91px),radial-gradient(circle at 92% 22%,rgba(245,184,0,.16) 0 70px,transparent 71px),radial-gradient(circle at 85% 88%,rgba(236,91,141,.12) 0 110px,transparent 111px),radial-gradient(circle at 12% 80%,rgba(52,178,122,.14) 0 80px,transparent 81px),linear-gradient(180deg,#eaf6ff 0%,#fdf8ec 45%,#f3fbef 100%) fixed}
+html.a-light .hud::after{background:var(--rainbow);height:4px;opacity:1}
+html.a-light .brand{color:var(--c-blue-i)}
+html.a-light .hud .chip:nth-of-type(6n+1){background:var(--c-blue);border-color:#9fcdef}
+html.a-light .hud .chip:nth-of-type(6n+2){background:var(--c-green);border-color:#9fdcbd}
+html.a-light .hud .chip:nth-of-type(6n+3){background:var(--c-yel);border-color:#ecd27a}
+html.a-light .hud .chip:nth-of-type(6n+4){background:var(--c-pink);border-color:#f2a9c2}
+html.a-light .hud .chip:nth-of-type(6n+5){background:var(--c-pur);border-color:#c3b3ee}
+html.a-light .hud .chip:nth-of-type(6n){background:var(--c-or);border-color:#f2c08f}
+html.a-light .clock{background:var(--c-yel);border-color:#ecd27a}
+html.a-light .frag{background:#fff;border-color:#b7c4cf}
+html.a-light .frag.got:nth-child(1){background:var(--c-blue);border-color:var(--c-blue-d);color:var(--c-blue-i)}
+html.a-light .frag.got:nth-child(2){background:var(--c-pur);border-color:var(--c-pur-d);color:var(--c-pur-i)}
+html.a-light .frag.got:nth-child(3){background:var(--c-green);border-color:var(--c-green-d);color:var(--c-green-i)}
+html.a-light .frag.got:nth-child(4){background:var(--c-pink);border-color:var(--c-pink-d);color:var(--c-pink-i)}
+html.a-light .scene{border:3px solid transparent;background:linear-gradient(#fffdf8,#fffdf8) padding-box,var(--rainbow) border-box}
+html.a-light .scene>.in::before{border-color:rgba(47,143,216,.25)}
+html.a-light h2.title,html.a-light .stamp{color:var(--c-blue-i);-webkit-text-fill-color:var(--c-blue-i)}
+html.a-light .stamp span{background:var(--c-or);color:var(--c-or-i);-webkit-text-fill-color:var(--c-or-i);border-radius:999px;padding:2px 12px}
+html.a-light .rules li{border-width:0;border-top:5px solid}
+html.a-light .rules li:nth-child(6n+1){background:var(--c-blue);border-color:var(--c-blue-d)}
+html.a-light .rules li:nth-child(6n+2){background:var(--c-green);border-color:var(--c-green-d)}
+html.a-light .rules li:nth-child(6n+3){background:var(--c-yel);border-color:var(--c-yel-d)}
+html.a-light .rules li:nth-child(6n+4){background:var(--c-pink);border-color:var(--c-pink-d)}
+html.a-light .rules li:nth-child(6n+5){background:var(--c-pur);border-color:var(--c-pur-d)}
+html.a-light .rules li:nth-child(6n){background:var(--c-or);border-color:var(--c-or-d)}
+html.a-light .rules li:nth-child(6n+1) b{color:var(--c-blue-i)}
+html.a-light .rules li:nth-child(6n+2) b{color:var(--c-green-i)}
+html.a-light .rules li:nth-child(6n+3) b{color:var(--c-yel-i)}
+html.a-light .rules li:nth-child(6n+4) b{color:var(--c-pink-i)}
+html.a-light .rules li:nth-child(6n+5) b{color:var(--c-pur-i)}
+html.a-light .rules li:nth-child(6n) b{color:var(--c-or-i)}
+html.a-light .mode{border:2px solid}
+html.a-light .mode:nth-of-type(odd){background:var(--c-blue);border-color:var(--c-blue-d)}
+html.a-light .mode:nth-of-type(even){background:var(--c-green);border-color:var(--c-green-d)}
+html.a-light .mode:nth-of-type(odd) b,html.a-light .mode:nth-of-type(odd) svg{color:var(--c-blue-i)}
+html.a-light .mode:nth-of-type(even) b,html.a-light .mode:nth-of-type(even) svg{color:var(--c-green-i)}
+html.a-light .room{border-width:3px}
+html.a-light .room:not(.locked):nth-child(5n+1){border-color:var(--c-blue-d)}
+html.a-light .room:not(.locked):nth-child(5n+2){border-color:var(--c-green-d)}
+html.a-light .room:not(.locked):nth-child(5n+3){border-color:var(--c-pink-d)}
+html.a-light .room:not(.locked):nth-child(5n+4){border-color:var(--c-pur-d)}
+html.a-light .room:not(.locked):nth-child(5n){border-color:var(--c-yel-d)}
+html.a-light .roof,html.a-light .body{background:#fff6dc;border-color:#e6c97a}
+html.a-light .qbtn{border-width:2px;color:var(--txt)}
+html.a-light .qbtn:nth-child(4n+1){background:var(--c-blue);border-color:#8fc4ec}
+html.a-light .qbtn:nth-child(4n+2){background:var(--c-yel);border-color:#e9cf73}
+html.a-light .qbtn:nth-child(4n+3){background:var(--c-pink);border-color:#f0a3be}
+html.a-light .qbtn:nth-child(4n){background:var(--c-green);border-color:#93d6b4}
+html.a-light .qbtn.right{background:#c9f0da;border-color:var(--c-green-i);color:var(--c-green-i)}
+html.a-light .qbtn.wrong{background:#ffd9d2;border-color:#c0392b;color:#8a1f12}
+html.a-light .mbox{border:0;background:var(--rainbow) top/100% 8px no-repeat,#fffdf8;padding-top:30px}
+html.a-light #dock{background:#fff;border:2px solid #cfe3f3}
+html.a-light #dock button:nth-child(4n+1):not(.on){background:var(--c-blue);color:var(--c-blue-i);border-color:#9fcdef}
+html.a-light #dock button:nth-child(4n+2):not(.on){background:var(--c-green);color:var(--c-green-i);border-color:#9fdcbd}
+html.a-light #dock button:nth-child(4n+3):not(.on){background:var(--c-pur);color:var(--c-pur-i);border-color:#c3b3ee}
+html.a-light #dock button:nth-child(4n):not(.on){background:var(--c-pink);color:var(--c-pink-i);border-color:#f2a9c2}
+html.a-light .dyk{background:var(--c-yel);border-color:var(--c-yel-d)}
+html.a-light .dyk svg{color:var(--c-or-d);filter:none}
+html.a-light .dyk b{color:var(--c-or-i)}
+html.a-light .clues li{border-width:1.5px}
+html.a-light .clues li:nth-child(3n+1){background:var(--c-blue);border-color:#9fcdef}
+html.a-light .clues li:nth-child(3n+2){background:var(--c-green);border-color:#9fdcbd}
+html.a-light .clues li:nth-child(3n){background:var(--c-pink);border-color:#f2a9c2}
+html.a-light .clues li b{color:var(--txt)}
+html.a-light .btn.ghost{color:var(--c-blue-i);border:2px solid var(--c-blue-d);background:#fff}
+html.a-light .apanel label:has(input:checked){background:var(--c-green)}
+html.a-light .nextup{background:var(--c-or)}
+html.a-light .tpanel{border-top:5px solid var(--c-pur-d)}
+html.a-light details{border-inline-start:5px solid var(--c-green-d)}
+html.a-light .feedback{color:var(--c-green-i)}
+html.a-light .howto li:nth-child(3n+1){background:var(--c-blue);border-color:#9fcdef}
+html.a-light .howto li:nth-child(3n+2){background:var(--c-green);border-color:#9fdcbd}
+html.a-light .howto li:nth-child(3n){background:var(--c-pur);border-color:#c3b3ee}
+html.a-light .howto li:nth-child(3n+1) b{color:var(--c-blue-i)}
+html.a-light .howto li:nth-child(3n+2) b{color:var(--c-green-i)}
+html.a-light .howto li:nth-child(3n) b{color:var(--c-pur-i)}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -910,7 +990,7 @@ const A_OPTS=[
  ['notime','בלי לחץ זמן','השעון והדקה בכל דלת לא רצים. אפשר לחשוב ולענות בקצב שלכם.'],
  ['lit','החדר החשוך מואר','בחדר של מנשה אין חושך ואין צורך בפנס: כל מקומות המסתור מנצנצים.'],
  ['big','טקסט גדול','כל הכתוב במשחק גדל.'],
- ['light','מצב בהיר','רקע בהיר וטקסט כהה, במקום האווירה החשוכה. נוח בכיתה מוארת.'],
+ ['light','מצב בהיר וצבעוני','רקע בהיר וצבעוני עם טקסט כהה, במקום האווירה החשוכה. נוח לתלמידים צעירים ובכיתה מוארת.'],
  ['hc','ניגודיות גבוהה','רקע כהה ואחיד וטקסט לבן, בלי תמונות רקע מטושטשות.'],
  ['still','בלי אנימציות','בלי תנועה, הבהובים וקונפטי.']];
 function a11yPanel(){const back=document.activeElement;
