@@ -661,105 +661,68 @@ html.a-light .board p{color:#fbf1dc}
 html.a-light .nextup{color:var(--txt);background:#fff3e6;border-color:#e9b98a}
 html.a-light .nextup b,html.a-light .dyk b,html.a-light .clues li b,html.a-light .hs.next span{color:#a14a00}
 html.a-light .modeq,html.a-light .lockmsg,html.a-light .hintline,html.a-light .riddle{color:var(--txt)}
-/* ---- colorful light theme for young students ---- */
-html.a-light{--c-blue:#e3f2ff;--c-blue-d:#2f8fd8;--c-blue-i:#0b5a94;--c-green:#e0f6ea;--c-green-d:#34b27a;--c-green-i:#11704a;--c-yel:#fff5cf;--c-yel-d:#f5b800;--c-yel-i:#7a5600;--c-pink:#ffe6ef;--c-pink-d:#ec5b8d;--c-pink-i:#a51f52;--c-pur:#efe9ff;--c-pur-d:#8a6cd8;--c-pur-i:#5534a8;--c-or:#fff0e0;--c-or-d:#f58220;--c-or-i:#a14a00;
- --rainbow:linear-gradient(90deg,var(--c-blue-d),var(--c-green-d),var(--c-yel-d),var(--c-or-d),var(--c-pink-d),var(--c-pur-d))}
-html.a-light,html.a-light body{background:radial-gradient(circle at 8% 12%,rgba(47,143,216,.13) 0 90px,transparent 91px),radial-gradient(circle at 92% 22%,rgba(245,184,0,.16) 0 70px,transparent 71px),radial-gradient(circle at 85% 88%,rgba(236,91,141,.12) 0 110px,transparent 111px),radial-gradient(circle at 12% 80%,rgba(52,178,122,.14) 0 80px,transparent 81px),linear-gradient(180deg,#eaf6ff 0%,#fdf8ec 45%,#f3fbef 100%) fixed}
-html.a-light .hud::after{background:var(--rainbow);height:4px;opacity:1}
-html.a-light .brand{color:var(--c-blue-i)}
-html.a-light .hud .chip:nth-of-type(6n+1){background:var(--c-blue);border-color:#9fcdef}
-html.a-light .hud .chip:nth-of-type(6n+2){background:var(--c-green);border-color:#9fdcbd}
-html.a-light .hud .chip:nth-of-type(6n+3){background:var(--c-yel);border-color:#ecd27a}
-html.a-light .hud .chip:nth-of-type(6n+4){background:var(--c-pink);border-color:#f2a9c2}
-html.a-light .hud .chip:nth-of-type(6n+5){background:var(--c-pur);border-color:#c3b3ee}
-html.a-light .hud .chip:nth-of-type(6n){background:var(--c-or);border-color:#f2c08f}
-html.a-light .clock{background:var(--c-yel);border-color:#ecd27a}
-html.a-light .frag{background:#fff;border-color:#b7c4cf}
-html.a-light .frag.got:nth-child(1){background:var(--c-blue);border-color:var(--c-blue-d);color:var(--c-blue-i)}
-html.a-light .frag.got:nth-child(2){background:var(--c-pur);border-color:var(--c-pur-d);color:var(--c-pur-i)}
-html.a-light .frag.got:nth-child(3){background:var(--c-green);border-color:var(--c-green-d);color:var(--c-green-i)}
-html.a-light .frag.got:nth-child(4){background:var(--c-pink);border-color:var(--c-pink-d);color:var(--c-pink-i)}
-html.a-light .scene{border:3px solid transparent;background:linear-gradient(#fffdf8,#fffdf8) padding-box,var(--rainbow) border-box}
-html.a-light .scene>.in::before{border-color:rgba(47,143,216,.25)}
-html.a-light h2.title,html.a-light .stamp{color:var(--c-blue-i);-webkit-text-fill-color:var(--c-blue-i)}
-html.a-light .stamp span{background:var(--c-or);color:var(--c-or-i);-webkit-text-fill-color:var(--c-or-i);border-radius:999px;padding:2px 12px}
-html.a-light .rules li{border-width:0;border-top:5px solid}
-html.a-light .rules li:nth-child(6n+1){background:var(--c-blue);border-color:var(--c-blue-d)}
-html.a-light .rules li:nth-child(6n+2){background:var(--c-green);border-color:var(--c-green-d)}
-html.a-light .rules li:nth-child(6n+3){background:var(--c-yel);border-color:var(--c-yel-d)}
-html.a-light .rules li:nth-child(6n+4){background:var(--c-pink);border-color:var(--c-pink-d)}
-html.a-light .rules li:nth-child(6n+5){background:var(--c-pur);border-color:var(--c-pur-d)}
-html.a-light .rules li:nth-child(6n){background:var(--c-or);border-color:var(--c-or-d)}
-html.a-light .rules li:nth-child(6n+1) b{color:var(--c-blue-i)}
-html.a-light .rules li:nth-child(6n+2) b{color:var(--c-green-i)}
-html.a-light .rules li:nth-child(6n+3) b{color:var(--c-yel-i)}
-html.a-light .rules li:nth-child(6n+4) b{color:var(--c-pink-i)}
-html.a-light .rules li:nth-child(6n+5) b{color:var(--c-pur-i)}
-html.a-light .rules li:nth-child(6n) b{color:var(--c-or-i)}
-html.a-light .mode{border:2px solid}
-html.a-light .mode:nth-of-type(odd){background:var(--c-blue);border-color:var(--c-blue-d)}
-html.a-light .mode:nth-of-type(even){background:var(--c-green);border-color:var(--c-green-d)}
-html.a-light .mode:nth-of-type(odd) b,html.a-light .mode:nth-of-type(odd) svg{color:var(--c-blue-i)}
-html.a-light .mode:nth-of-type(even) b,html.a-light .mode:nth-of-type(even) svg{color:var(--c-green-i)}
-html.a-light .room{border-width:3px}
-html.a-light .room:not(.locked):nth-child(5n+1){border-color:var(--c-blue-d)}
-html.a-light .room:not(.locked):nth-child(5n+2){border-color:var(--c-green-d)}
-html.a-light .room:not(.locked):nth-child(5n+3){border-color:var(--c-pink-d)}
-html.a-light .room:not(.locked):nth-child(5n+4){border-color:var(--c-pur-d)}
-html.a-light .room:not(.locked):nth-child(5n){border-color:var(--c-yel-d)}
-html.a-light .qbtn{border-width:2px;color:var(--txt)}
-html.a-light .qbtn:nth-child(4n+1){background:var(--c-blue);border-color:#8fc4ec}
-html.a-light .qbtn:nth-child(4n+2){background:var(--c-yel);border-color:#e9cf73}
-html.a-light .qbtn:nth-child(4n+3){background:var(--c-pink);border-color:#f0a3be}
-html.a-light .qbtn:nth-child(4n){background:var(--c-green);border-color:#93d6b4}
-html.a-light .qbtn.right{background:#c9f0da;border-color:var(--c-green-i);color:var(--c-green-i)}
-html.a-light .qbtn.wrong{background:#ffd9d2;border-color:#c0392b;color:#8a1f12}
-html.a-light .mbox{border:0;background:var(--rainbow) top/100% 8px no-repeat,#fffdf8;padding-top:30px}
-html.a-light #dock{background:#fff;border:2px solid #cfe3f3}
-html.a-light #dock button:nth-child(4n+1):not(.on){background:var(--c-blue);color:var(--c-blue-i);border-color:#9fcdef}
-html.a-light #dock button:nth-child(4n+2):not(.on){background:var(--c-green);color:var(--c-green-i);border-color:#9fdcbd}
-html.a-light #dock button:nth-child(4n+3):not(.on){background:var(--c-pur);color:var(--c-pur-i);border-color:#c3b3ee}
-html.a-light #dock button:nth-child(4n):not(.on){background:var(--c-pink);color:var(--c-pink-i);border-color:#f2a9c2}
-html.a-light .dyk{background:var(--c-yel);border-color:var(--c-yel-d)}
-html.a-light .dyk svg{color:var(--c-or-d);filter:none}
-html.a-light .dyk b{color:var(--c-or-i)}
-html.a-light .clues li{border-width:1.5px}
-html.a-light .clues li:nth-child(3n+1){background:var(--c-blue);border-color:#9fcdef}
-html.a-light .clues li:nth-child(3n+2){background:var(--c-green);border-color:#9fdcbd}
-html.a-light .clues li:nth-child(3n){background:var(--c-pink);border-color:#f2a9c2}
+/* ---- daytime theme: the same castle, in warm daylight ---- */
+html.a-light{--f-display:'Assistant','Segoe UI',Arial,sans-serif;--f-paper:'Assistant','Segoe UI',Arial,sans-serif;--f-num:'Assistant','Segoe UI',Arial,sans-serif;--dim:#38443f;--teal:#0f4a43;--gold:#b98a2e;--gold-soft:rgba(185,138,46,.55);--ivory:#fffaf0;--ivory2:#f6ecd6;--sun:linear-gradient(90deg,transparent,#d9a845,#f58220,#d9a845,transparent)}
+html.a-light,html.a-light body{background:linear-gradient(180deg,#fbf4e4 0%,#f3ead3 55%,#e9efe2 100%) fixed}
+html.a-light .castlebg{display:block;filter:sepia(.75) saturate(1.5) hue-rotate(-8deg) brightness(1.35) contrast(.85) blur(3px);opacity:.28}
+html.a-light .hud{background:linear-gradient(180deg,#fffdf6,#f8eed8);box-shadow:0 1px 0 var(--gold-soft),0 8px 22px rgba(90,60,10,.14)}
+html.a-light .hud::after{background:var(--sun);height:2px}
+html.a-light .brand{color:var(--teal)}
+html.a-light .chip,html.a-light .clock{background:linear-gradient(180deg,#fffdf7,#f6ebd2);border-color:var(--gold-soft);color:var(--teal)}
+html.a-light .clock{border-color:#e0904a}
+html.a-light .clock b{color:var(--teal)}
+html.a-light .frag{background:#fffaf0;border-color:var(--gold-soft)}
+html.a-light .scene{background:var(--ivory);border:1px solid var(--gold);box-shadow:0 0 0 5px #fffaf0,0 0 0 6px var(--gold-soft),0 22px 50px rgba(90,60,10,.22)}
+html.a-light .scene::before{filter:sepia(.7) saturate(1.45) hue-rotate(-6deg) brightness(1.12) contrast(1.02)}
+html.a-light .scene::after{display:block;mix-blend-mode:normal;background:radial-gradient(circle at 82% 6%,rgba(255,214,140,.35),transparent 42%)}
+html.a-light .scene>.in{margin:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,rgba(255,250,238,.55) 0%,rgba(255,250,238,.80) 30%,rgba(255,248,232,.90) 60%,rgba(255,248,232,.94) 100%)}
+html.a-light .scene>.in::before{display:block;border-color:var(--gold-soft)}
+html.a-light .orn4 b{filter:sepia(.4) saturate(1.3) brightness(.85)}
+html.a-light .stamp,html.a-light h2.title,html.a-light .mbox h2{color:var(--teal);-webkit-text-fill-color:var(--teal)}
+html.a-light .stamp span{color:#a14a00;-webkit-text-fill-color:#a14a00}
+html.a-light .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(120,50,0,.35),0 2px 0 #b65a12,0 8px 18px rgba(180,90,20,.25)}
+html.a-light .btn.ghost{background:#fffaf0;color:var(--teal);border:1.5px solid var(--gold);box-shadow:none}
+html.a-light .rules li,html.a-light .mode,html.a-light .qcard,html.a-light details,html.a-light .plaque,html.a-light .tpanel{background:linear-gradient(180deg,#fffdf7,#fbf2de);border:1px solid var(--gold-soft);box-shadow:0 3px 12px rgba(90,60,10,.08)}
+html.a-light .rules b{color:var(--teal)}
+html.a-light .mode b{color:#a14a00}
+html.a-light .mode svg{color:var(--teal)}
+html.a-light .mode:hover{border-color:var(--orange);box-shadow:0 10px 24px rgba(180,90,20,.2)}
+html.a-light .roof{background:linear-gradient(180deg,#c4673f,#93432a);border-bottom:5px solid var(--gold)}
+html.a-light .roof::before{background:repeating-linear-gradient(135deg,rgba(255,230,200,.12) 0 10px,transparent 10px 22px)}
+html.a-light .body{background:linear-gradient(180deg,#f8ecd0,#efdcb4);border:4px solid var(--gold);border-top:0}
+html.a-light .floor{background:none;padding:0}
+html.a-light .floorlabel{color:#6b4f12;font-weight:700;letter-spacing:.04em;font-size:.8rem}
+html.a-light .house{filter:drop-shadow(0 18px 30px rgba(90,60,10,.25))}
+html.a-light .room{border:2px solid var(--gold)}
+html.a-light .room.open{border-color:var(--orange)}
+html.a-light .room h3{color:var(--teal)}
+html.a-light .room.locked{filter:saturate(.4) opacity(.75)}
+html.a-light .room::before{background:linear-gradient(180deg,transparent 35%,rgba(255,250,238,.96) 80%)}
+html.a-light .room{background-blend-mode:normal}
+html.a-light .qbtn{background:#fffaf0;border:1.5px solid var(--gold-soft);color:var(--txt)}
+html.a-light .qbtn:hover:not(:disabled){border-color:var(--orange);background:#fff3e2}
+html.a-light .qbtn.right{background:#dff3e8;border-color:#2e8a62;color:#0f4a33}
+html.a-light .qbtn.wrong{background:#fde3dc;border-color:#c0392b;color:#8a1f12}
+html.a-light .tile:not(.gap){background:#fffaf0;border:1.5px solid var(--gold);color:var(--teal);box-shadow:inset 0 -2px 0 rgba(185,138,46,.25)}
+html.a-light .tiles.ok .tile:not(.gap){background:#dff3e8;border-color:#2e8a62;color:#0f4a33}
+html.a-light .ansrow input{background:#fff;color:var(--txt);border:1.5px solid var(--gold)}
+html.a-light .ansrow input::placeholder{color:#6b6250}
+html.a-light .modal{background:radial-gradient(ellipse at 50% 40%,rgba(80,60,25,.30),rgba(40,30,12,.55))}
+html.a-light .mbox{background:linear-gradient(180deg,#fffdf6,#f8eed8);border:1px solid var(--gold);box-shadow:0 0 0 5px #fffaf0,0 0 0 6px var(--gold-soft),0 26px 60px rgba(60,40,10,.35);padding-top:26px}
+html.a-light .howto li{background:#fff7ea;border-color:#efc79a}
+html.a-light #dock{background:linear-gradient(180deg,#fffdf6,#f6ebd2);border:1px solid var(--gold-soft)}
+html.a-light #dock button:not(.on){background:#fffaf0;border-color:var(--gold-soft);color:var(--teal)}
+html.a-light .dyk{background:#fff4e3;border-color:#e0904a}
+html.a-light .dyk svg{color:#e07a1a;filter:none}
+html.a-light .dyk b{color:#a14a00}
+html.a-light .clues li{background:#fff7ea;border-color:#efc79a}
 html.a-light .clues li b{color:var(--txt)}
-html.a-light .btn.ghost{color:var(--c-blue-i);border:2px solid var(--c-blue-d);background:#fff}
-html.a-light .apanel label:has(input:checked){background:var(--c-green)}
-html.a-light .nextup{background:var(--c-or)}
-html.a-light .tpanel{border-top:5px solid var(--c-pur-d)}
-html.a-light details{border-inline-start:5px solid var(--c-green-d)}
-html.a-light .feedback{color:var(--c-green-i)}
-html.a-light .howto li:nth-child(3n+1){background:var(--c-blue);border-color:#9fcdef}
-html.a-light .howto li:nth-child(3n+2){background:var(--c-green);border-color:#9fdcbd}
-html.a-light .howto li:nth-child(3n){background:var(--c-pur);border-color:#c3b3ee}
-html.a-light .howto li:nth-child(3n+1) b{color:var(--c-blue-i)}
-html.a-light .howto li:nth-child(3n+2) b{color:var(--c-green-i)}
-html.a-light .howto li:nth-child(3n) b{color:var(--c-pur-i)}
-/* the house in full color */
-html.a-light .castlebg{display:none}
-html.a-light .house{filter:drop-shadow(0 18px 30px rgba(30,60,90,.25))}
-html.a-light .roof{background:linear-gradient(180deg,#ff7a59,#e8532f);border-bottom:6px solid #b8391c}
-html.a-light .roof::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 10px,transparent 10px 22px)}
-html.a-light .body{background:linear-gradient(180deg,#ffe38a,#ffd25e);border:6px solid #e0a92e;border-top:0}
-html.a-light .floor{background:rgba(255,255,255,.35);border-radius:12px;padding:8px}
-html.a-light .floor:nth-child(odd){background:rgba(120,200,255,.25)}
-html.a-light .floorlabel{color:#5c3d00;font-weight:800;letter-spacing:0;font-size:.85rem}
-html.a-light .tile:not(.gap){background:var(--c-blue);border:2px solid var(--c-blue-d);color:var(--c-blue-i);box-shadow:none}
-html.a-light .tiles.ok .tile:not(.gap){background:var(--c-green);border-color:var(--c-green-d);color:var(--c-green-i)}
-html.a-light .ansrow input{background:#fff;color:var(--txt);border:2px solid var(--c-pur-d)}
-html.a-light .ansrow input::placeholder{color:#5f6b72}
-html.a-light .scene::before{filter:saturate(1.2) brightness(1.05) contrast(1.02)}
-html.a-light .scene>.in{margin:clamp(10px,2.2vw,22px);border-radius:16px;background:rgba(255,253,248,.93);box-shadow:0 6px 24px rgba(30,60,90,.18)}
-html.a-light .scene>.in::before{display:none}
-html.a-light .pano img{filter:saturate(1.15) brightness(1.04)}
-html.a-light .room::before{background:linear-gradient(180deg,transparent 40%,rgba(255,253,248,.96) 82%)}
-html.a-light .room.locked{filter:saturate(.45) opacity(.8)}
-html.a-light .slot .ph img,html.a-light .pcard img,html.a-light .hobj img{filter:none}</style>
+html.a-light .nextup{background:#fff4e3;border-color:#efc79a}
+html.a-light .apanel label:has(input:checked){background:#fff1dd}
+html.a-light .slot .ph img,html.a-light .pcard img,html.a-light .hobj img{filter:sepia(.35) saturate(1.3)}
+html.a-light h1,html.a-light h2,html.a-light h3,html.a-light .stamp,html.a-light .rules b,html.a-light .mode b,html.a-light .dyk b,html.a-light .tile,html.a-light .brand{font-weight:800}
+html.a-light .stamp{letter-spacing:-.01em}
+html.a-light .pano img{filter:sepia(.6) saturate(1.4) hue-rotate(-6deg) brightness(1.1)}</style>
 
 <div id="app" dir="rtl" lang="he">
 <a class="skip" href="#stage" onclick="setTimeout(()=>focusHead(),0)">דילוג לתוכן המשחק</a>
@@ -1008,7 +971,7 @@ const A_OPTS=[
  ['notime','בלי לחץ זמן','השעון והדקה בכל דלת לא רצים. אפשר לחשוב ולענות בקצב שלכם.'],
  ['lit','החדר החשוך מואר','בחדר של מנשה אין חושך ואין צורך בפנס: כל מקומות המסתור מנצנצים.'],
  ['big','טקסט גדול','כל הכתוב במשחק גדל.'],
- ['light','מצב בהיר וצבעוני','רקע בהיר וצבעוני עם טקסט כהה, במקום האווירה החשוכה. נוח לתלמידים צעירים ובכיתה מוארת.'],
+ ['light','מצב יום','אותו בית סודי באור יום: רקע שמנת חמים, טקסט כהה ותמונות בגוון זהוב. נוח לתלמידים צעירים ובכיתה מוארת.'],
  ['hc','ניגודיות גבוהה','רקע כהה ואחיד וטקסט לבן, בלי תמונות רקע מטושטשות.'],
  ['still','בלי אנימציות','בלי תנועה, הבהובים וקונפטי.']];
 function a11yPanel(){const back=document.activeElement;
