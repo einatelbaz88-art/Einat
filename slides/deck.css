@@ -92,3 +92,5 @@ th{font-size:.78rem;color:var(--dim);font-weight:800}
   .nav{display:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+table.dense{font-size:.86rem}table.dense td,table.dense th{padding:3px 8px}

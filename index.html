@@ -180,6 +180,7 @@ h2.title{font-size:clamp(1.5rem,3.6vw,2.2rem);color:var(--brass-hi);text-shadow:
 .tapewin{flex:1;height:34px;background:#000;border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
 .tapewin i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,rgba(214,170,79,.15),rgba(214,170,79,.45))}
 .machine audio{width:100%}
+.machine .vmvid{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;border:1px solid var(--line);margin-top:12px}
 .caller{margin-top:10px;text-align:center;color:var(--dim);font-size:.92rem}
 .qcard{max-width:760px;margin:14px auto;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:14px;padding:18px}
 .qcard .q{font-size:1.15rem;color:var(--paper);margin-bottom:12px}
@@ -678,11 +679,11 @@ const DYK={
 const dyk=k=>`<div class="dyk" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><div><b>הידעתם?</b><p>${DYK[k]}</p></div></div>`;
 const SAFE_ORDER=['carton','plastic','phone','metal'];
 const MESSAGES=[
- {from:'מיאל סולטן, תלמידה',audio:'m1_hatif.mp3',q:'יש לי שקית חטיף משנת 2026. מתי היא תתכלה אם היא לא תמוחזר?',opts:['בשנת 2126','בשנת 2526','בשנת 2027','בשנת 3026'],correct:1,calc:true,why:'פלסטיק נשאר באדמה עד 500 שנה: 2026 ועוד 500 יוצא 2526.',journal:'זמני התכלות באדמה: קליפת פרי, שבועות עד חודשים. נייר וקרטון, חודשים עד שנה. קופסת שימורים, עשרות שנים. זכוכית, מאות עד אלפי שנים. פלסטיק, עד 500 שנה.'},
- {from:'יאיר בן חמו',audio:'m2_teba.mp3',q:'שמעתי שכל האריזות עשויות מחומרים שמקורם במשאבי טבע. מאיזה משאב טבע מיוצר רוב הפלסטיק?',opts:['מחול','ממים','מנפט','מאבן'],correct:2,why:'פלסטיק מיוצר מנפט, משאב טבע מתכלה, ולכן מיחזור כל כך חשוב.',journal:'וואו, גיליתי היום דבר מדהים! הפלסטיק עשוי מחומר שבאמצעותו נוסעים רכבים...'},
- {from:'ים אופק',audio:'m3_glass.mp3',q:'בבית נגמרה לי צנצנת הדבש מזכוכית. לאן צריך להשליך אותה?',opts:['לפח הכתום','לפח הסגול','לפח הירוק','לפח החום'],correct:1,why:'זכוכית מושלכת לפח הסגול, ואפשר למחזר אותה שוב ושוב.',journal:'מה משליכים לפח הסגול: בקבוקי שמן זית, יין ובירה ללא פיקדון, בקבוקי בושם. צנצנות של ריבה, דבש, קפה נמס, רטבים ומזון לתינוקות. כלי הגשה מזכוכית או זכוכית שנשברה.'},
- {from:'דדי החתול',audio:'m4_driver.mp3',q:'מה המצב משפחה? כל היום אני בין הפחים הכתומים. איך אני יודע מתי להגיע לאסוף את הפח הכתום?',opts:['לפי הריח מהפח','חיישן חכם בפח','לוח זמנים שנתי','שיחה מהשכנים'],correct:1,why:'חיישנים בפח מודדים את כמות הפסולת ומתריעים למשאית מתי להגיע, וכך האיסוף חכם ויעיל יותר.',journal:'שמתי לב שב־32 פחים כתומים בארץ, לפני שהפח מתמלא לגמרי הוא כבר "יודע" שמשהו משתנה. כאילו יש בתוכו עין קטנה שמודדת ומדווחת.'},
- {from:'שי-לי אליהו',audio:'m5_magnet.mp3',q:'קראתי שבתחנת המיון משתמשים בטכנולוגיות מדהימות. מה מפריד את אריזות המתכת שמכילות ברזל?',opts:['מים רותחים','מגנט חזק','רוח חזקה','אור סגול'],correct:1,why:'מגנט חזק מושך אליו רק אריזות מתכת שמכילות ברזל ומפריד אותן משאר הפסולת.',journal:'גלאי המתכת מזהה ומושך רק אריזות העשויות ממתכת, כמו קופסאות שימורים, דאודורנט ותרסיס נגד חרקים.'}
+ {from:'מיאל סולטן, תלמידה',audio:'m1_hatif.mp3',video:'q1_miel.mp4',q:'יש לי שקית חטיף משנת 2026. מתי היא תתכלה אם היא לא תמוחזר?',opts:['בשנת 2126','בשנת 2526','בשנת 2027','בשנת 3026'],correct:1,calc:true,why:'פלסטיק נשאר באדמה עד 500 שנה: 2026 ועוד 500 יוצא 2526.',journal:'זמני התכלות באדמה: קליפת פרי, שבועות עד חודשים. נייר וקרטון, חודשים עד שנה. קופסת שימורים, עשרות שנים. זכוכית, מאות עד אלפי שנים. פלסטיק, עד 500 שנה.'},
+ {from:'יאיר בן חמו',audio:'m2_teba.mp3',video:'q2_yair.mp4',q:'שמעתי שכל האריזות עשויות מחומרים שמקורם במשאבי טבע. מאיזה משאב טבע מיוצר רוב הפלסטיק?',opts:['מחול','ממים','מנפט','מאבן'],correct:2,why:'פלסטיק מיוצר מנפט, משאב טבע מתכלה, ולכן מיחזור כל כך חשוב.',journal:'וואו, גיליתי היום דבר מדהים! הפלסטיק עשוי מחומר שבאמצעותו נוסעים רכבים...'},
+ {from:'ים אופק',audio:'m3_glass.mp3',video:'q3_yam.mp4',q:'בבית נגמרה לי צנצנת הדבש מזכוכית. לאן צריך להשליך אותה?',opts:['לפח הכתום','לפח הסגול','לפח הירוק','לפח החום'],correct:1,why:'זכוכית מושלכת לפח הסגול, ואפשר למחזר אותה שוב ושוב.',journal:'מה משליכים לפח הסגול: בקבוקי שמן זית, יין ובירה ללא פיקדון, בקבוקי בושם. צנצנות של ריבה, דבש, קפה נמס, רטבים ומזון לתינוקות. כלי הגשה מזכוכית או זכוכית שנשברה.'},
+ {from:'דדי החתול',audio:'m4_driver.mp3',video:'q4_dedi.mp4',q:'מה המצב משפחה? כל היום אני בין הפחים הכתומים. איך אני יודע מתי להגיע לאסוף את הפח הכתום?',opts:['לפי הריח מהפח','חיישן חכם בפח','לוח זמנים שנתי','שיחה מהשכנים'],correct:1,why:'חיישנים בפח מודדים את כמות הפסולת ומתריעים למשאית מתי להגיע, וכך האיסוף חכם ויעיל יותר.',journal:'שמתי לב שב־32 פחים כתומים בארץ, לפני שהפח מתמלא לגמרי הוא כבר "יודע" שמשהו משתנה. כאילו יש בתוכו עין קטנה שמודדת ומדווחת.'},
+ {from:'שי-לי אליהו',audio:'m5_magnet.mp3',video:'q5_shili.mp4',q:'קראתי שבתחנת המיון משתמשים בטכנולוגיות מדהימות. מה מפריד את אריזות המתכת שמכילות ברזל?',opts:['מים רותחים','מגנט חזק','רוח חזקה','אור סגול'],correct:1,why:'מגנט חזק מושך אליו רק אריזות מתכת שמכילות ברזל ומפריד אותן משאר הפסולת.',journal:'גלאי המתכת מזהה ומושך רק אריזות העשויות ממתכת, כמו קופסאות שימורים, דאודורנט ותרסיס נגד חרקים.'}
 ];
 const STAGES=[['מיון בבית','אנחנו זורקים כל אריזה לפח המתאים: כתום, סגול או רגיל. כאן הכול מתחיל.','stage_girl.jpg'],['איסוף חכם מהפחים','פחים (לעיתים חכמים) מודדים מתי הם מתמלאים, ומתריעים למשאית המיחזור מתי להגיע.','sensor.jpg'],['הובלה לתחנת המיון','המשאית מעבירה את הפסולת שנאספה לתחנות מיון ייעודיות.','stage_truck.jpg'],['מיון לפי חומרים','מפרידים בין פלסטיק, מתכת, נייר וזכוכית בעזרת אנשים, מכונות ומגנטים.','stage_bales.jpg'],['עיבוד ושימוש מחדש','החומרים עוברים עיבוד והופכים לחומרי גלם שמהם מייצרים מוצרים חדשים.','stage_planters.jpg']];
 const PHOTO_SPOTS=[[45,31],[46,60],[52,80],[92,26],[9,40]];
@@ -906,7 +907,7 @@ const DEDI_HINTS={
  riddle1:['כשאני מפיל פחית טונה היא עושה קלנג! ממה היא עשויה?','מגנט נדבק לזה, ואפשר למחזר את זה שוב ושוב בלי סוף.'],
  riddle2:['החלב שלי מגיע באריזה שנראית כמו נייר, אבל יש בה עוד שכבות בפנים...','שתי מילים! הראשונה היא "קרטון", והשנייה קשורה לשתייה.'],
  hunt:['רק אריזות מהחומר של החדר הזה! שאריות אוכל, נייר וזכוכית לא נכנסים לכאן.','תסתכלו טוב על כל אריזה ותשאלו: ממה היא עשויה?','מהר, מהר! הדלת נסגרת אחרי דקה.'],
- vm:['תקשיבו להודעה עד הסוף. התשובה מסתתרת בתוכה.','תקועים? היומן של סבא סמואל יודע הכול. פעם ישנתי עליו.'],
+ vm:['תצפו בהודעה עד הסוף. התשובה מסתתרת בתוכה.','תקועים? היומן של סבא סמואל יודע הכול. פעם ישנתי עליו.'],
  photo:['תזיזו את הפנס לאט. איפה שמנצנץ, יש תמונה!','אני פיזרתי את התמונות, אני מודה... תבדקו גם בפינות החדר.'],
  sort:['מה קורה קודם: זורקים לפח בבית, או שהמשאית מגיעה לאסוף?','התהליך מתחיל בבית שלכם ונגמר במוצר חדש. כל השאר באמצע.'],
  safe:['על כל גלגל יש סמל. תמצאו בסרגל למעלה את התג עם אותו סמל.','ארבעה סמלים, ארבעה תגים. כל סמל והספרה שלו.']
@@ -1203,17 +1204,17 @@ function phoneChapter(){setCtx('scene');SFX.ring();
  <p class="lead">בפינה שליד המדרגות מצלצל טלפון עתיק. מי מעז להתקשר אל הבית הסודי אחרי כל השנים האלה?</p>
  <div class="row"><button class="btn alarmglow" onclick="playClip('c6_phone.mp4','הטלפון המסתורי',vmIntro)">עונים לטלפון</button><button class="btn ghost" onclick="mapScreen()">חזרה לתוכנית הבית</button></div>`))}
 function vmIntro(){setCtx('scene');show(scene('bg_phone.jpg',`<span class="eyebrow">פרק 3 • המשיבון הסודי</span><h2 class="title">1854 הודעות מחכות במשיבון</h2>
- <p class="lead">שומרי המיחזור ענו במשך שנים לשאלות של תלמידים מכל הארץ. עכשיו תורכם: הקשיבו לכל הודעה עד הסוף, וענו על השאלה. היומן של סבא סמואל יעזור אם תתקעו.</p>
- <div class="row"><button class="btn" onclick="msg=0;voicemail()">מאזינים להודעה הראשונה</button></div>`))}
+ <p class="lead">שומרי המיחזור ענו במשך שנים לשאלות של תלמידים מכל הארץ. עכשיו תורכם: צפו בכל הודעת וידאו עד הסוף, וענו על השאלה של התלמיד או התלמידה. היומן של סבא סמואל יעזור אם תתקעו.</p>
+ <div class="row"><button class="btn" onclick="msg=0;voicemail()">צופים בהודעה הראשונה</button></div>`))}
 function voicemail(){setCtx('vm');const m=MESSAGES[msg];
  show(`<span class="eyebrow">פרק 3 • הודעה ${msg+1} מתוך 5</span><h2 class="title">המשיבון הסודי</h2>
  <div class="machine" id="machine"><div class="mtop"><span class="led"></span><b>משיבון הבית הסודי</b><span class="counter">0${msg+1} / 05</span></div>
   <div class="tape"><div class="reel"></div><div class="tapewin"><i id="tapei"></i></div><div class="reel"></div></div>
-  <audio id="maudio" controls preload="auto" src="assets/${m.audio}"></audio>
+  <video id="maudio" class="vmvid" controls playsinline preload="auto" poster="assets/${m.video.replace('.mp4','.jpg')}" src="clips/${m.video}" aria-label="הודעת וידאו מ${m.from}, עם כתוביות"></video>
   <div class="caller">מתקשר/ת: ${m.from}</div></div>
  <div class="qcard"><div class="q">${m.q}</div>
   <div class="qgrid locked" id="qgrid">${m.opts.map((v,i)=>`<button class="qbtn" disabled onclick="reply(${i},this)">${v}</button>`).join('')}</div>
-  <div class="lockmsg" id="lockmsg">הקשיבו להודעה עד הסוף כדי לענות. אם אי אפשר לשמוע, פתחו את התמליל.</div>
+  <div class="lockmsg" id="lockmsg">צפו בהודעה עד הסוף כדי לענות. אם אי אפשר לשמוע, פתחו את התמליל.</div>
   ${m.calc?`<button class="toolcue" onclick="toolToggle('calc')">${ICON_CALC}צריך לחשב? פותחים את המחשבון</button>`:''}</div>
  <details id="trans"><summary>תמליל ההודעה</summary><div class="paper"><p>${m.from}: ${m.q}</p></div></details>
  <details id="journal"><summary>היומן של סבא סמואל (רמז, −30 שניות)</summary><div class="paper"><p>${m.journal}</p></div></details>
@@ -1222,7 +1223,7 @@ function voicemail(){setCtx('vm');const m=MESSAGES[msg];
  au.addEventListener('play',()=>mc.classList.add('playing'));au.addEventListener('pause',()=>mc.classList.remove('playing'));
  au.addEventListener('timeupdate',()=>{if(au.duration)$('tapei').style.width=(au.currentTime/au.duration*100)+'%'});
  au.addEventListener('ended',unlockAnswers);
- au.addEventListener('error',()=>{toast('ההקלטה לא נטענה. אפשר לקרוא את התמליל',true);unlockAnswers()});
+ au.addEventListener('error',()=>{toast('ההודעה לא נטענה. אפשר לקרוא את התמליל',true);unlockAnswers()});
  $('trans').addEventListener('toggle',e=>{if(e.target.open)unlockAnswers()});
  let jUsed=false;$('journal').addEventListener('toggle',e=>{if(e.target.open&&!jUsed){jUsed=true;useHint()}});
  if(m.calc)dediTool('calc','שימו לב! בשאלה הזאת צריך לחשב שנים. תוכלו להשתמש במחשבון שבכלי החוקרים, בפינה למטה.','bCalc')}
