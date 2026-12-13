@@ -574,6 +574,7 @@ footer{border-top-color:rgba(140,111,52,.5)}
 .apanel input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--orange);grid-row:span 2}
 .apanel b{font-size:1rem}
 .apanel small{color:var(--dim);font-size:.88rem;line-height:1.4}
+.mbox a{color:var(--orange-hi);font-weight:700}
 .apanel .stmt{display:block;margin-top:10px;color:var(--orange-hi);font-weight:700}
 .vpause{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:18px;z-index:3}
 /* large text */
@@ -597,6 +598,69 @@ html.a-hc a{color:#ffd29e}
 /* no animation */
 html.a-still *,html.a-still *::before,html.a-still *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 html.a-still .motes,html.a-still .fog,html.a-still .confetti{display:none}
+/* ================= light mode =================
+   The same game on a light paper background with dark text, for classrooms with bright light
+   and for students who read better on light backgrounds. Turned on from the accessibility menu,
+   or by opening the game with ?light in the address. */
+html.a-light{--ink:#f3eee2;--wood:#fffdf8;--panel:#ffffff;--line:#b9ad90;--brass:#8a6a25;--brass-hi:#6b4f12;--brass-lo:#a8925e;
+ --orange-hi:#a14a00;--txt:#1b2a26;--dim:#4a5a55;--mist:#4a5a55;--green-ink:#16403a;color-scheme:light}
+html.a-light,html.a-light body{background:var(--ink);color:var(--txt)}
+html.a-light::after,html.a-light::before,html.a-light .fog,html.a-light .motes{display:none}
+html.a-light .castlebg{filter:grayscale(.5) sepia(.25) brightness(1.2) blur(3px);opacity:.18}
+html.a-light *{text-shadow:none!important}
+html.a-light .hud{background:#fffdf8;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(60,50,20,.12)}
+html.a-light .hud::after{background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+html.a-light .brand{color:var(--green-ink)}
+html.a-light .chip{background:#fff;color:var(--txt);border-color:var(--line)}
+html.a-light .frag{background:#fff;color:var(--dim);border-color:var(--line)}
+html.a-light .clock{background:#fff;color:var(--txt);border-color:var(--line)}
+html.a-light .clock small{color:var(--dim)}
+html.a-light .scene{background:#fffdf8;border-color:var(--line);box-shadow:0 10px 30px rgba(60,50,20,.14)}
+html.a-light .scene::before{filter:grayscale(.3) sepia(.15) brightness(1.08)}
+html.a-light .scene::after{display:none}
+html.a-light .scene>.in{background:linear-gradient(180deg,rgba(255,253,248,.84),rgba(255,253,248,.94))}
+html.a-light .scene>.in::before{border-color:rgba(138,106,37,.35)}
+html.a-light .stamp,html.a-light h2.title,html.a-light .mbox h2{background:none;color:var(--green-ink);-webkit-text-fill-color:var(--green-ink);filter:none}
+html.a-light .stamp span{color:#a14a00;-webkit-text-fill-color:#a14a00}
+html.a-light .lead,html.a-light p{color:var(--txt)}
+html.a-light .dim,html.a-light small{color:var(--dim)}
+html.a-light .btn.ghost{background:#fff;color:var(--green-ink);border:1px solid var(--green-ink);box-shadow:none}
+html.a-light .rules li,html.a-light .mode,html.a-light .qcard,html.a-light details,html.a-light .plaque,html.a-light .tpanel{background:#fff;border-color:var(--line);color:var(--txt);box-shadow:0 2px 10px rgba(60,50,20,.08)}
+html.a-light .rules b,html.a-light .mode b,html.a-light .room h3,html.a-light .floorlabel{color:var(--green-ink)}
+html.a-light .roof,html.a-light .body{background:#efe8d6;border-color:var(--line)}
+html.a-light .room.locked{filter:grayscale(1) opacity(.55)}
+html.a-light .room::before{background:linear-gradient(180deg,rgba(255,253,248,.1),rgba(255,253,248,.95))}
+html.a-light .room small{color:var(--dim)}
+html.a-light .modal{background:rgba(40,36,24,.45)}
+html.a-light .mbox{background:#fffdf8;color:var(--txt);border-color:var(--line);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+html.a-light #dock{background:#fffdf8;border-color:var(--line)}
+html.a-light #dock button{background:#fff;border-color:var(--line);color:var(--green-ink)}
+html.a-light #dock button.on{background:var(--orange);color:#1b1206}
+html.a-light #toast{background:#fff;color:var(--txt);border-color:var(--line)}
+html.a-light footer{color:var(--dim)}
+html.a-light .apanel label{background:#fff}
+html.a-light .apanel label:has(input:checked){background:#fff3e6}
+html.a-light .a11ylink,html.a-light .guidelink,html.a-light .apanel .stmt,html.a-light a{color:#a14a00}
+html.a-light .hs span{background:#fffdf8;color:var(--txt);border-color:var(--line)}
+html.a-light .teach ol li::marker{color:#a14a00}
+html.a-light .feedback{color:var(--txt)}
+html.a-light .draghint{background:rgba(255,253,248,.94);color:var(--txt);border-color:var(--line)}
+html.a-light .room h3{color:var(--green-ink)}
+html.a-light .room .st{background:#fff;color:var(--txt);border-color:var(--line)}
+html.a-light .room .st.open,html.a-light .room .st b{color:#a14a00}
+html.a-light .machine{color:#f1e8d6}
+html.a-light .machine b{color:#f4dfa6}
+html.a-light .machine .counter,html.a-light .machine .caller{color:#d9cfb8}
+html.a-light .pcard{background:#fff;color:var(--txt)}
+html.a-light .darkmsg p{color:#fff}
+html.a-light #dock button.on small{color:#1b1206}
+html.a-light .paper p{color:var(--paper-ink)}
+html.a-light .clock b{color:var(--green-ink)}
+html.a-light .tnum,html.a-light .qcard .q{color:var(--txt)}
+html.a-light .board p{color:#fbf1dc}
+html.a-light .nextup{color:var(--txt);background:#fff3e6;border-color:#e9b98a}
+html.a-light .nextup b,html.a-light .dyk b,html.a-light .clues li b,html.a-light .hs.next span{color:#a14a00}
+html.a-light .modeq,html.a-light .lockmsg,html.a-light .hintline,html.a-light .riddle{color:var(--txt)}
 </style>
 
 <div id="app" dir="rtl" lang="he">
@@ -833,10 +897,12 @@ function say(t){const r=$('sr');if(!r)return;r.textContent='';setTimeout(()=>{r.
 
 /* ---- accessibility settings, saved in this browser ---- */
 const A_KEY='baitsodui-a11y';
-let A={notime:false,lit:false,big:false,hc:false,still:false};
+let A={notime:false,lit:false,big:false,hc:false,still:false,light:false};
 try{Object.assign(A,JSON.parse(localStorage.getItem(A_KEY)||'{}'))}catch(e){}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!('stillSet' in A))A.still=true;
-function applyA11y(){const h=document.documentElement;h.classList.toggle('a-big',A.big);h.classList.toggle('a-hc',A.hc);h.classList.toggle('a-still',A.still);
+if(/[?&]light\b/.test(location.search)){A.light=true;A.hc=false}
+if(/[?&]dark\b/.test(location.search))A.light=false;
+function applyA11y(){const h=document.documentElement;h.classList.toggle('a-big',A.big);h.classList.toggle('a-hc',A.hc);h.classList.toggle('a-still',A.still);h.classList.toggle('a-light',A.light);
  const hu=$('hunt');if(hu){hu.classList.toggle('alllit',A.lit);if(A.lit){huntLight=true;hu.classList.remove('off')}}
  const c=$('clock');if(c)c.classList.toggle('free',A.notime);drawClockLabel()}
 function drawClockLabel(){const s=$('clock')?.querySelector('small');if(s)s.textContent=A.notime?'בלי הגבלת זמן':'הדחפורים מגיעים בעוד'}
@@ -844,6 +910,7 @@ const A_OPTS=[
  ['notime','בלי לחץ זמן','השעון והדקה בכל דלת לא רצים. אפשר לחשוב ולענות בקצב שלכם.'],
  ['lit','החדר החשוך מואר','בחדר של מנשה אין חושך ואין צורך בפנס: כל מקומות המסתור מנצנצים.'],
  ['big','טקסט גדול','כל הכתוב במשחק גדל.'],
+ ['light','מצב בהיר','רקע בהיר וטקסט כהה, במקום האווירה החשוכה. נוח בכיתה מוארת.'],
  ['hc','ניגודיות גבוהה','רקע כהה ואחיד וטקסט לבן, בלי תמונות רקע מטושטשות.'],
  ['still','בלי אנימציות','בלי תנועה, הבהובים וקונפטי.']];
 function a11yPanel(){const back=document.activeElement;
@@ -851,7 +918,8 @@ function a11yPanel(){const back=document.activeElement;
  <div class="opts">${A_OPTS.map(([k,t,d])=>`<label><input type="checkbox" data-k="${k}" ${A[k]?'checked':''}><b>${t}</b><small>${d}</small></label>`).join('')}</div>
  <p class="dim" style="font-size:.88rem">המשחק עובד גם עם מקלדת (Tab, Enter והחצים) ועם קורא מסך. בסרטונים יש כתוביות בעברית.</p>
  <a class="stmt" href="accessibility.html" target="_blank">הצהרת הנגישות של המשחק</a></div>`,[['סגירה',()=>{back?.focus?.()}]]);
- document.querySelectorAll('.apanel input').forEach(i=>i.onchange=()=>{A[i.dataset.k]=i.checked;if(i.dataset.k==='still')A.stillSet=1;try{localStorage.setItem(A_KEY,JSON.stringify(A))}catch(e){}applyA11y();
+ document.querySelectorAll('.apanel input').forEach(i=>i.onchange=()=>{A[i.dataset.k]=i.checked;if(i.dataset.k==='still')A.stillSet=1;
+  if(i.checked&&(i.dataset.k==='light'||i.dataset.k==='hc')){const o=i.dataset.k==='light'?'hc':'light';A[o]=false;const oi=document.querySelector('.apanel input[data-k='+o+']');if(oi)oi.checked=false}try{localStorage.setItem(A_KEY,JSON.stringify(A))}catch(e){}applyA11y();
   say((i.checked?'הופעל: ':'בוטל: ')+A_OPTS.find(o=>o[0]===i.dataset.k)[1])})}
 function scene(bg,inner){return `<section class="scene" style="--bg:url('assets/${bg}')"><div class="in"><div class="orn4" aria-hidden="true"><b></b><b></b><b></b><b></b></div>${inner}</div></section>`}
 /* floating magic dust in the background */
@@ -964,21 +1032,17 @@ function intro(){setCtx('intro');const sv=loadSave();
  </div>
  <div class="links"><a class="guidelink" href="teacher.html" target="_blank">מורים? מדריך קצר להנחיית המסע עם הכיתה (להדפסה)</a><button class="a11ylink" onclick="a11yPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7" r="1.3" fill="currentColor"/><path d="M7 10l5 1 5-1M12 11v4M9.5 19l2.5-4 2.5 4"/></svg>התאמות נגישות</button></div>
  ${sv?`<div class="row"><button class="btn ghost" onclick="resumeGame()">ממשיכים מאיפה שעצרנו (${fmt(sv.clock)} נותרו)</button></div>`:''}`))}
-function startGame(mode){ac();S=S0();S.mode=mode==='solo'?'solo':'class';clearSave();drawHud();if(solo())beginStory();else teacherWelcome()}
+function startGame(mode){ac();S=S0();S.mode=mode==='solo'?'solo':'class';clearSave();drawHud();if(!solo()){S.tnote='welcome';S.tnoteNew=true;drawNote()}beginStory()}
 function beginStory(){playClip('c1_intro.mp4','האגדה על הבית הסודי',()=>playClip('c2_welcome.mp4','גיוס צוות החוקרים',esther))}
 /* class mode: a welcome page for the teacher before the story starts: what the journey holds and how to lead it */
-function teacherWelcome(){setCtx('intro');
- show(scene('bg_forest.jpg',`<span class="eyebrow">לפני שיוצאים לדרך • למורה</span>
- <h1 class="stamp" style="font-size:clamp(1.9rem,5vw,3rem)">ברוכים הבאים לבית הסודי!</h1>
- <p class="lead">אנחנו שמחים מאוד שהצטרפתם אלינו עם הכיתה. לפניכם הזדמנות ללמידה מהנה וחווייתית: התלמידים הופכים לצוות חוקרים אחד, פותרים יחד חידות ומשימות, ובדרך מגלים איך הפרדה נכונה בבית מאפשרת את תהליך המיחזור.</p>
- <ul class="rules">
-  <li><b>מה עוברים במסע</b>סרטון פתיחה, שלוש דלתות עם חידות, משיבון סודי, חיפוש בחדר חשוך, לוח תהליך המיחזור, ולבסוף הכספת. כ־40 דקות.</li>
-  <li><b>מה התלמידים לומדים</b>מה זורקים לפח הכתום ולאיזה פח הולך כל דבר אחר, למה חשוב למחזר, ואיך אריזה הופכת למוצר חדש.</li>
-  <li><b>התפקיד שלכם</b>להקריא, לשאול ולתת לכיתה להחליט. לאורך המסע ההערות שלכם לא קופצות על המסך: נקודה כתומה על הכפתור הקטן "למורה" בסרגל העליון מסמנת שיש שאלות לדיון, ואתם בוחרים מתי לפתוח.</li>
+function welcomeHtml(){return `<div class="teach"><span class="eyebrow">למורה • לפני שיוצאים לדרך</span><h2>ברוכים הבאים לבית הסודי!</h2>
+ <p>אנחנו שמחים מאוד שהצטרפתם אלינו עם הכיתה. לפניכם הזדמנות ללמידה מהנה וחווייתית: התלמידים הופכים לצוות חוקרים אחד, פותרים יחד חידות ומשימות, ובדרך מגלים איך הפרדה נכונה בבית מאפשרת את תהליך המיחזור.</p>
+ <ul class="howto">
+  <li><b>מה עוברים במסע:</b> סרטון פתיחה, שלוש דלתות עם חידות, משיבון סודי, חיפוש בחדר חשוך, לוח תהליך המיחזור, ולבסוף הכספת. כ־40 דקות.</li>
+  <li><b>מה התלמידים לומדים:</b> מה זורקים לפח הכתום ולאיזה פח הולך כל דבר אחר, למה חשוב למחזר, ואיך אריזה הופכת למוצר חדש.</li>
+  <li><b>התפקיד שלכם:</b> להקריא, לשאול ולתת לכיתה להחליט. ההערות שלכם לא קופצות על המסך: נקודה כתומה על הכפתור הזה מסמנת שיש משהו חדש, ואתם בוחרים מתי לפתוח.</li>
  </ul>
- <p class="dim" style="margin-top:14px">כדאי להקרין על מסך גדול עם רמקולים. דדי החתול יעזור לכיתה כשהיא נתקעת, וכלי החוקרים מחכים בפינה למטה.</p>
- <div class="row"><button class="btn" onclick="beginStory()">יוצאים לדרך עם הכיתה</button><a class="btn ghost" href="teacher.html" target="_blank" style="text-decoration:none">המדריך המלא למורה</a></div>`))}
-function resumeGame(){ac();const sv=loadSave();if(sv){S=Object.assign(S0(),sv);S.clockOn=true}drawHud();mapScreen()}
+ <p class="dim" style="margin-top:8px">כדאי להקרין על מסך גדול עם רמקולים. דדי החתול יעזור לכיתה כשהיא נתקעת, וכלי החוקרים מחכים בפינה למטה.</p></div>`}function resumeGame(){ac();const sv=loadSave();if(sv){S=Object.assign(S0(),sv);S.clockOn=true}drawHud();mapScreen()}
 
 function esther(){setCtx('scene');
  show(scene('bg_tv.jpg',`<span class="eyebrow">פרק 1 • ההודעה של אסתר</span><h2 class="title">הטלוויזיה בסלון נדלקת מעצמה</h2>
@@ -1015,6 +1079,7 @@ function setNote(k){S.tnote=k;S.tnoteNew=true;save();drawNote()}
 function drawNote(){const b=$('tnotebtn');if(!b)return;b.hidden=solo()||!S.tnote;b.classList.toggle('new',!!S.tnoteNew);
  b.setAttribute('aria-label',S.tnoteNew?'הערה חדשה למורה':'הערה למורה')}
 function noteHtml(k){
+ if(k==='welcome')return welcomeHtml();
  if(k==='tip')return `<div class="teach"><span class="eyebrow">למורה • איך מנחים את הכיתה</span><h2>כמה טיפים לדרך</h2>${CLASS_TIP}</div>`;
  if(k==='end')return TEACH_END.replace('<div class="teach endteach"><span class="eyebrow">רגע למורה • שיחת סיכום</span>','<div class="teach"><span class="eyebrow">למורה • בסוף המסע</span><h2>שיחת סיכום עם הכיתה</h2>');
  const t=TEACH[k];return `<div class="teach"><span class="eyebrow">למורה • אחרי ${t.after}</span><h2>שאלות לשיחה קצרה</h2><ol>${t.qs.map(q=>`<li>${q}</li>`).join('')}</ol><p class="tip"><b>הצעה:</b> ${t.tip}</p></div>`}
