@@ -123,7 +123,9 @@ footer img{height:34px;width:auto}
 }
 @page{size:A4;margin:10mm}
 @media print{
- body{background:#fff;font-size:12.4px;line-height:1.45}
+ body{background:#fff;font-size:16px;line-height:1.45}
+ /* Ministry of Education procedure: printed and PDF text at least 12pt (16px) */
+ .kick,.chips span,.ch .th span,.ch p,.talk,.talk b,.tool p,.closing li::before,.learn>div,.bins span,footer,p,li,td,th,small,.sub{font-size:max(16px,1em)}
  .sh h2{font-size:1.3rem}.hero .sub{font-size:1rem}.chips{margin-top:12px}.chips span{padding:2px 12px}.learn>div{padding:9px 11px}.note{margin-bottom:8px}
  .page{box-shadow:none;margin:0;max-width:none;border-radius:0}
  .fab,.back{display:none}
@@ -133,6 +135,7 @@ footer img{height:34px;width:auto}
  .ch{padding:7px}.ch .th{height:62px}
  .ch,.card,.closing,.step,.welcome,.learn>div{break-inside:avoid}
  .page,.hero{overflow:visible}.ch{grid-template-columns:70px 1fr minmax(0,1.1fr);gap:12px}.ch .th{width:70px;height:52px}.journey{gap:7px}.two{gap:12px}.card{padding:12px 14px}.welcome{padding:12px 16px}.welcome img{width:64px;height:64px}.steps{gap:10px}.step{padding:12px}.opener{padding:10px 16px}.closing{padding:14px 18px}
+ .sh{break-after:avoid;page-break-after:avoid}section:has(.learn){break-inside:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 /* Ministry of Education usability rules: sans-serif headings, screen text at least 15px */
