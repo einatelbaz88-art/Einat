@@ -11,7 +11,7 @@
 :root{
  --ink:#14302a;--dim:#5a6b65;--line:#e6e0d3;--paper:#fffdf8;--bg:#efe9dc;
  --green:#122823;--green2:#1d4038;--brass:#c9a35a;--orange:#f58220;--orange-hi:#ff9a3c;--orange-soft:#fff0e1;--mint:#e8f1ec;
- --f-d:'Suez One',Georgia,serif;--f-b:'Assistant','Segoe UI',Arial,sans-serif;color-scheme:light}
+ --f-d:'Assistant','Segoe UI',Arial,sans-serif;--f-b:'Assistant','Segoe UI',Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b)}
 h1,h2,h3{font-family:var(--f-d);font-weight:400;margin:0;line-height:1.2}
@@ -135,6 +135,9 @@ footer img{height:34px;width:auto}
  .page,.hero{overflow:visible}.ch{grid-template-columns:70px 1fr minmax(0,1.1fr);gap:12px}.ch .th{width:70px;height:52px}.journey{gap:7px}.two{gap:12px}.card{padding:12px 14px}.welcome{padding:12px 16px}.welcome img{width:64px;height:64px}.steps{gap:10px}.step{padding:12px}.opener{padding:10px 16px}.closing{padding:14px 18px}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Ministry of Education usability rules: sans-serif headings, screen text at least 15px */
+h1,h2,h3,.ch .th b{font-weight:800}
+@media screen{.kick,.chips span,.ch .th span,.ch p,.talk,.talk b,.tool p,.learn>div,.bins span,footer{font-size:max(15.5px,.97rem)}}
 </style>
 </head>
 <body>
