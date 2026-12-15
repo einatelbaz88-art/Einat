@@ -145,6 +145,8 @@ h2.title{font-size:clamp(1.5rem,3.6vw,2.2rem);color:var(--brass-hi);text-shadow:
 
 /* ===== packaging hunt ===== */
 .huntbar{display:flex;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}
+.xtime{padding:7px 14px;font-size:.9rem}
+.xtime:disabled{opacity:1;cursor:default;border-style:dashed}
 .timer{flex:1;min-width:160px;height:14px;background:#000;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--orange),var(--brass));transition:width 1s linear}
 .timer.low i{background:var(--danger)}
@@ -1300,7 +1302,7 @@ function checkRiddle(){const r=RIDDLES[door],v=$('answer').value;if(!v.trim())re
  else{SFX.bad();addScore(-2);dediMiss();toast('המנעול לא זז. נסו שוב או קחו רמז',true);$('answer').select()}}
 
 /* ---- packaging hunt ---- */
-let roomTimer=null,roomLeft=0,roomGot=[],roomPts=0;
+let roomTimer=null,roomLeft=0,roomMax=60,roomGot=[],roomPts=0;
 function roomItems(r){const correct=Object.keys(MAT).filter(k=>MAT[k]===r.mat);
  const orangeOther=shuffle(Object.keys(MAT).filter(k=>MATNAME[MAT[k]]&&MAT[k]!==r.mat),r.seed).slice(0,3);
  const rest=shuffle(Object.keys(MAT).filter(k=>!MATNAME[MAT[k]]),r.seed+1).slice(0,12-correct.length-3);
@@ -1311,13 +1313,15 @@ function roomHunt(i){setCtx('hunt');const r=ROOMS[i];const {correct,all}=roomIte
   return `<button class="hobj" style="right:calc((100% - var(--hw)) * ${Math.min(1,Math.max(0,x)).toFixed(3)});top:calc((100% - var(--hh)) * ${Math.min(1,Math.max(0,y)).toFixed(3)});--rot:${(j%5-2)*3}deg" onclick="pickItem('${k}',this)"><img src="assets/${p[0]}" alt=""><span>${p[1]}</span></button>`}).join('');
  show(`<span class="eyebrow">דלת ${i+1} • ${r.name}</span><h2 class="title">${r.name}</h2>
  <p>הדלת פתוחה לדקה אחת בלבד. אספו לפח הכתום את <b>${correct.length}</b> האריזות העשויות <b>${MATNAME[r.mat]}</b>. אריזה שלא שייכת לפח הכתום מורידה 5 שניות.${A.notime?' <b>במצב "בלי לחץ זמן" הדלת לא נסגרת.</b>':''}</p>
- <div class="huntbar"><div class="timer" id="rt"><i id="rti"></i></div><span class="tnum" id="rtn">60</span><span>שניות</span>
+ <div class="huntbar"><div class="timer" id="rt"><i id="rti"></i></div><span class="tnum" id="rtn">60</span><span>שניות</span>${A.notime?'':'<button class="btn ghost xtime" id="xtime" onclick="moreTime()">⏱ אני זקוק/ה לזמן נוסף</button>'}
   <div class="bin" id="bin">${ICON.bin}<span>הפח הכתום</span><span class="tnum" id="binc">0 / ${correct.length}</span></div></div>
  <div class="hunt" style="--bg:url('assets/${r.bg}.jpg')">${items}</div>
  <div class="feedback" id="fb" aria-live="polite">לחצו על אריזה כדי להעביר אותה לפח.</div>`);
- roomLeft=60;drawRoomTimer();clearInterval(roomTimer);
+ roomLeft=60;roomMax=60;drawRoomTimer();clearInterval(roomTimer);
  roomTimer=setInterval(()=>{if(modalOpen||document.hidden||A.notime||!$('rt')){if(!$('rt'))clearInterval(roomTimer);return}roomLeft--;drawRoomTimer();if(roomLeft<=10&&roomLeft>0)SFX.tick();if(roomLeft<=0){clearInterval(roomTimer);roomTimeout()}},1000)}
-function drawRoomTimer(){const i=$('rti');if(!i)return;i.style.width=Math.max(0,roomLeft/60*100)+'%';$('rt').classList.toggle('low',roomLeft<=15);$('rtn').textContent=Math.max(0,roomLeft)}
+function drawRoomTimer(){const i=$('rti');if(!i)return;i.style.width=Math.max(0,Math.min(100,roomLeft/roomMax*100))+'%';$('rt').classList.toggle('low',roomLeft<=15);$('rtn').textContent=Math.max(0,roomLeft)}
+/* extra time for anyone who needs it: doubles the door's time, once per door, no penalty */
+function moreTime(){const b=$('xtime');if(!b||b.disabled)return;roomMax=120;roomLeft+=60;drawRoomTimer();b.disabled=true;b.textContent='⏱ הזמן הוכפל: עוד 60 שניות';SFX.pick();say('הזמן הוכפל. נוספו 60 שניות, ועכשיו נשארו '+roomLeft+' שניות.')}
 function pickItem(k,el){const r=ROOMS[door];const m=MAT[k],fb=$('fb');const need=Object.keys(MAT).filter(x=>MAT[x]===r.mat).length;
  if(m===r.mat){SFX.pick();el.classList.add('got');roomGot.push(k);roomPts+=5;$('binc').textContent=roomGot.length+' / '+need;const b=$('bin');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
   fb.className='feedback ok';fb.textContent='נכון! '+PROD[k][1]+': '+MATNAME[m]+', לפח הכתום.';
@@ -1326,7 +1330,7 @@ function pickItem(k,el){const r=ROOMS[door];const m=MAT[k],fb=$('fb');const need
   fb.className='feedback near';fb.textContent=PROD[k][1]+': נכון, זה הולך לפח הכתום! אבל זה '+MATNAME[m]+', והחדר הזה של '+MATNAME[r.mat]+'. (−2 שניות)'}
  else{SFX.bad();dediMiss();el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),450);roomLeft=Math.max(1,roomLeft-5);drawRoomTimer();addScore(-1);
   fb.className='feedback bad';fb.textContent='את ה'+PROD[k][1]+' לא זורקים לפח הכתום. '+ELSEWHERE[m]+'. (−5 שניות)'}}
-function roomSolved(i){const r=ROOMS[i];const bonus=20+roomLeft;addScore(roomPts+bonus);S.bag.push(...roomGot);mark('d'+i);
+function roomSolved(i){const r=ROOMS[i];const bonus=20+Math.max(0,roomLeft-(roomMax-60));addScore(roomPts+bonus);S.bag.push(...roomGot);mark('d'+i);
  if(!S.frags.includes(r.mat))S.frags.push(r.mat);save();drawHud();SFX.fanfare();
  addClue('tag_'+r.mat,`${ICON[r.mat]}<span><b>תג ${MATNAME[r.mat]} = ${FRAG[r.mat].d}</b> ${FRAG[r.mat].why}</span>`);
  dediTool('note','שימו לב! מעכשיו כל תג שתמצאו נרשם לבד במחברת, בכלי החוקרים שבפינה למטה. היא תעזור לכם מול הכספת.','bNote');
