@@ -308,6 +308,13 @@ summary{cursor:pointer;color:var(--brass);font-weight:700}
 @keyframes swing{0%{transform:rotate(-25deg) scale(.4);opacity:0}40%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}100%{transform:none}}
 #toast{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:75;background:rgba(20,14,9,.97);border:1px solid var(--brass-lo);color:var(--paper);border-radius:12px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:min(560px,calc(100vw - 32px));text-align:center;animation:enter .25s}
 #toast.bad{border-color:var(--danger)}
+#locknote{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:76;width:min(560px,calc(100vw - 24px));background:linear-gradient(180deg,#1d2e2b,#0f1918);border:2px solid var(--orange);color:var(--txt);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.65)}
+#locknote p{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-weight:700;font-size:1.05rem;line-height:1.45}
+#locknote p svg{flex:none;width:24px;height:24px;color:var(--orange);margin-top:2px}
+#locknote .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start}
+#locknote .btn{padding:9px 18px;font-size:max(15.5px,.95rem)}
+html.a-light #locknote{background:linear-gradient(180deg,#fffdf6,#f8eed8);color:var(--txt);box-shadow:0 14px 40px rgba(60,40,10,.3)}
+html.a-light #locknote p svg{color:#a14a00}
 .confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:85;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(106vh) rotate(720deg)}}
 
@@ -958,8 +965,8 @@ function clockOut(){SFX.bad();modal(`<h2 style="color:var(--danger)">הדחפו�
 /* ================= helpers ================= */
 function shuffle(a,seed){let x=seed,r=[...a];for(let i=r.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
 let toastT=null;
-function toast(t,bad){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.className=bad?'bad':'';d.style.animation='none';void d.offsetWidth;d.style.animation='';clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3200)}
-function show(html){ambStop();const m=$('stage');m.classList.remove('enter');void m.offsetWidth;m.innerHTML=html;m.classList.add('enter');window.scrollTo({top:0,behavior:A.still?'auto':'smooth'});
+function toast(t,bad){say(t);let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.className=bad?'bad':'';d.style.animation='none';void d.offsetWidth;d.style.animation='';clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3200)}
+function show(html){ambStop();$('locknote')?.remove();const m=$('stage');m.classList.remove('enter');void m.offsetWidth;m.innerHTML=html;m.classList.add('enter');window.scrollTo({top:0,behavior:A.still?'auto':'smooth'});
  /* a screen reader starts reading each new screen from its title */
  if(!modalOpen&&!$('vscreen'))focusHead()}
 function focusHead(){const h=$('stage').querySelector('h1,h2');if(!h)return;h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
@@ -1179,7 +1186,7 @@ function roomCard(s){const st=has(s.id)?'done':avail(s)?'open':'locked';const lb
  return `<button class="room ${st}" style="--img:url('assets/${s.img}')" onclick="goSpot('${s.id}')" aria-label="${s.name}, ${sub}, ${lbl}"><span class="st">${ic}${lbl}</span><h3>${s.name}</h3><small>${sub}</small></button>`}
 function goSpot(id){const s=spot(id);SFX.pick();if(avail(s)&&!has(id))S.room=TASK_ROOM[id];if(has(id)&&id.startsWith('d')){toast('החדר הזה כבר נפרץ. התג הכתום שלו אצלכם.');return}
  if(has(id)){toast('כבר סיימתם כאן. המשיכו לחדר הבא');return}
- if(!avail(s)){SFX.bad();toast(s.why||'החדר נעול',true);return}s.go()}
+ if(!avail(s)){SFX.bad();lockedNote(s.why||'החדר נעול');return}s.go()}
 /* ================= room route: walk through the house from the broadcast ================= */
 /* Each room is a wide frame from the broadcast. Drag (or use the arrows) to look around,
    tap a glowing spot to walk to another room or to start the task that waits there.
@@ -1263,10 +1270,21 @@ function panTo(x,smooth){const p=$('pano');if(!p)return;
  p.style.transition=smooth?'transform .5s ease':'none';p.style.transform=`translateX(${pan.x}px)`;
  $('view')?.classList.toggle('atl',!pan.loop&&pan.x>=pan.max-1);$('view')?.classList.toggle('atr',!pan.loop&&pan.x<=pan.min+1)}
 function panBy(dir){const v=$('view');if(!v)return;panTo(pan.x+dir*v.clientWidth*.6,true);$('draghint')?.classList.add('gone')}
+/* a locked place: a message that stays until closed, is read by screen readers, and points to the open way */
+function lockedNote(t){$('locknote')?.remove();dediHide();const from=document.activeElement;
+ const nx=[...document.querySelectorAll('.hs.next,.room.open,.hs.go:not(.locked),.hs.task.open')].find(b=>b.getAttribute('aria-hidden')!=='true'&&b.offsetParent);
+ const lbl=nx?(nx.querySelector('h3')?.textContent||nx.querySelector('span b')?.textContent||nx.querySelector('span')?.textContent||nx.getAttribute('aria-label')||'').trim():'';
+ const d=document.createElement('div');d.id='locknote';d.setAttribute('role','group');d.setAttribute('aria-labelledby','locknote-t');
+ d.innerHTML=`<p>${ICON.lock}<span id="locknote-t">${t}</span></p><div class="row">${nx?`<button class="btn" id="lnGo">לכיוון הפתוח: ${lbl}</button>`:''}<button class="btn ghost" id="lnOk">הבנתי</button></div>`;
+ document.body.appendChild(d);say(t+(nx?'. הכיוון הפתוח: '+lbl+'.':''));
+ const close=back=>{d.remove();if(back&&from&&from.isConnected)from.focus()};
+ $('lnOk').onclick=()=>close(true);if(nx)$('lnGo').onclick=()=>{close(false);nx.focus();nx.click()};
+ d.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
+ ($('lnGo')||$('lnOk')).focus({preventScroll:true})}
 function hsGo(i){const R=PLACES[S.room||'hall'],h=R.hs[i];
- if(h.kind==='go'){if(!roomOpen(h.to)){SFX.locked();toast(ROOM_WHY[h.to]||'הדלת נעולה',true);dediMiss();return}walkTo(h.to,h);return}
+ if(h.kind==='go'){if(!roomOpen(h.to)){SFX.locked();dediHide();lockedNote(ROOM_WHY[h.to]||'הדלת נעולה');return}walkTo(h.to,h);return}
  const s=spot(h.spot);if(has(s.id)){SFX.pick();toast(s.id.startsWith('d')?'הדלת הזאת כבר נפרצה. התג הכתום שלה אצלכם.':'כבר סיימתם כאן. המשיכו בדרך הבאה');return}
- if(!avail(s)){SFX.locked();toast(s.why||'נעול',true);return}
+ if(!avail(s)){SFX.locked();lockedNote(s.why||'המקום הזה עוד נעול');return}
  zoomInto(h,()=>{SFX.pick();s.go()})}
 /* walk: zoom toward the spot that was clicked, fade, then show the next room */
 function zoomInto(h,then){const p=$('pano'),f=$('walkfade');if(!p){then();return}
