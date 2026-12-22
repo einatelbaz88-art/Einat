@@ -815,8 +815,8 @@ const ICON={
 };
 
 /* ================= content ================= */
-const PROD={yogurt:['prod_yogurt.jpg','גביע יוגורט'],shampoo:['prod_shampoo.jpg','בקבוק שמפו'],hatif:['prod_hatif.jpg','שקית חטיפים'],shkikot:['prod_shkikot.jpg','שקיות פלסטיק'],ketchup:['prod_ketchup.jpg','בקבוק קטשופ'],dganim:['prod_dganim.jpg','אריזת דגני בוקר'],iton:['prod_iton.jpg','עיתון'],riva:['prod_riva.jpg','צנצנת ריבה'],migvon:['prod_migvon.jpg','מגבון משומש'],tapuah:['prod_tapuah.jpg','תפוח אכול'],banana:['prod_banana.jpg','קליפת בננה'],beitzim:['prod_beitzim.jpg','קרטון ביצים'],mashke:['prod_mashke.jpg','קרטון משקה'],tuna:['prod_tuna.jpg','קופסת שימורים'],alum:['prod_alum.jpg','מגש אלומיניום'],tea:['prod_tea.jpg','קופסת תה ממתכת'],milk:['prod_milk.jpg','קרטון חלב'],juice:['prod_juice.jpg','קרטון מיץ'],tiras:['prod_tiras.jpg','קופסת תירס'],shokolad:['prod_shokolad.jpg','עטיפת שוקולד'],abaka:['prod_abaka.jpg','קופסת אבקת כביסה']};
-const MAT={yogurt:'plastic',shampoo:'plastic',hatif:'plastic',shkikot:'plastic',ketchup:'plastic',shokolad:'plastic',tuna:'metal',alum:'metal',tea:'metal',tiras:'metal',mashke:'carton',milk:'carton',juice:'carton',dganim:'paper',iton:'paper',beitzim:'paper',abaka:'paper',riva:'glass',tapuah:'organic',banana:'organic',migvon:'general'};
+const PROD={yogurt:['prod_yogurt.jpg','גביע יוגורט'],shampoo:['prod_shampoo.jpg','בקבוק שמפו'],hatif:['prod_hatif.jpg','שקית חטיפים'],shkikot:['prod_shkikot.jpg','שקיות פלסטיק'],ketchup:['prod_ketchup.jpg','בקבוק קטשופ'],dganim:['prod_dganim.jpg','אריזת דגני בוקר'],iton:['prod_iton.jpg','עיתון'],riva:['prod_riva.jpg','צנצנת ריבה'],migvon:['prod_migvon.jpg','מגבון משומש'],tapuah:['prod_tapuah.jpg','תפוח אכול'],banana:['prod_banana.jpg','קליפת בננה'],beitzim:['prod_beitzim.jpg','קרטון ביצים'],mashke:['prod_mashke.jpg','קרטון משקה'],tuna:['prod_tuna.jpg','קופסת שימורים'],alum:['prod_alum.jpg','מגש אלומיניום'],tea:['prod_tea.jpg','קופסת תה ממתכת'],milk:['prod_milk.jpg','קרטון חלב'],juice:['prod_juice.jpg','קרטון מיץ'],tiras:['prod_tiras.jpg','קופסת תירס'],merakech:['prod_merakech.jpg','מרכך כביסה'],abaka:['prod_abaka.jpg','קופסת אבקת כביסה']};
+const MAT={yogurt:'plastic',shampoo:'plastic',hatif:'plastic',shkikot:'plastic',ketchup:'plastic',merakech:'plastic',tuna:'metal',alum:'metal',tea:'metal',tiras:'metal',mashke:'carton',milk:'carton',juice:'carton',dganim:'paper',iton:'paper',beitzim:'paper',abaka:'paper',riva:'glass',tapuah:'organic',banana:'organic',migvon:'general'};
 const MATNAME={plastic:'פלסטיק',metal:'מתכת',carton:'קרטון משקה'};
 const ELSEWHERE={paper:'נייר וקרטון הולכים לפח הכחול',glass:'זכוכית הולכת לפח הסגול',organic:'שאריות מזון הולכות לפח החום',general:'זה לא ממוחזר. הוא הולך לפח הירוק הרגיל'};
 const ROOMS=[
@@ -867,7 +867,7 @@ const solo=()=>S.mode==='solo';
 let S=S0();
 const KEY='baitsodui-quest-v1';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function loadSave(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.done&&s.done.includes('tv')?s:null}catch(e){return null}}
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.bag)s.bag=s.bag.map(b=>b==='shokolad'?'merakech':b).filter(b=>PROD[b]);return s&&s.done&&s.done.includes('tv')?s:null}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem(KEY)}catch(e){}}
 const has=id=>S.done.includes(id);
 function mark(id){if(!has(id))S.done.push(id);save()}
